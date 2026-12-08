@@ -7,7 +7,7 @@
     "description": "",
     "owner": "BESSER User",
     "createdAt": "2026-12-08T13:52:11.861Z",
-    "currentDiagramType": "GUINoCodeDiagram",
+    "currentDiagramType": "ClassDiagram",
     "currentDiagramIndices": {
       "ClassDiagram": 0,
       "ObjectDiagram": 0,
@@ -31,7 +31,7 @@
             "version": "3.0.0",
             "type": "ClassDiagram",
             "size": {
-              "width": 951.0052083333333,
+              "width": 1033.3333333333335,
               "height": 794
             },
             "interactive": {
@@ -189,14 +189,15 @@
                   "x": -303.33333333333326,
                   "y": -67.5,
                   "width": 220,
-                  "height": 165
+                  "height": 190
                 },
                 "attributes": [
                   "a617a1d5-02a3-4338-b739-07ca84024fa8",
                   "b83d612b-d90e-478f-bc46-7683dff10b79",
                   "58ed59f1-1430-4523-8b38-f446e9601630",
                   "4e84cf42-0051-430b-ab56-5aa9a6ae9c95",
-                  "4a789737-9e1e-4f5a-9064-d2a8a6f24359"
+                  "4a789737-9e1e-4f5a-9064-d2a8a6f24359",
+                  "attr_6r0x2qdid_mxeso22m_23k"
                 ],
                 "methods": []
               },
@@ -315,6 +316,29 @@
                 "isId": false,
                 "isExternalId": false
               },
+              "attr_6r0x2qdid_mxeso22m_23k": {
+                "id": "attr_6r0x2qdid_mxeso22m_23k",
+                "name": "genre",
+                "type": "ClassAttribute",
+                "owner": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                "bounds": {
+                  "x": -302.83333333333326,
+                  "y": 98,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "Genre",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
               "bc7f3145-d636-491f-a4e1-5f48ecf2c97a": {
                 "id": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a",
                 "name": "Loan",
@@ -398,6 +422,141 @@
                 "quantumCircuitId": "",
                 "neuralNetworkId": "",
                 "isOptional": true,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "class_q3v6ktr5t_mxeso22m_df8": {
+                "id": "class_q3v6ktr5t_mxeso22m_df8",
+                "name": "Genre",
+                "type": "Enumeration",
+                "owner": null,
+                "bounds": {
+                  "x": 276.6666666666667,
+                  "y": -17.5,
+                  "width": 220,
+                  "height": 175
+                },
+                "attributes": [
+                  "attr_fek136ow1_mxeso22m_1e3",
+                  "attr_a8zie8410_mxeso22m_k3e",
+                  "attr_7bqvytjfq_mxeso22m_cs0",
+                  "attr_3og6nqafz_mxeso22m_reh",
+                  "attr_eb5waf0lf_mxeso22m_dqq"
+                ],
+                "methods": []
+              },
+              "attr_fek136ow1_mxeso22m_1e3": {
+                "id": "attr_fek136ow1_mxeso22m_1e3",
+                "name": "novel",
+                "type": "ClassAttribute",
+                "owner": "class_q3v6ktr5t_mxeso22m_df8",
+                "bounds": {
+                  "x": 277.1666666666667,
+                  "y": 33,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "attr_a8zie8410_mxeso22m_k3e": {
+                "id": "attr_a8zie8410_mxeso22m_k3e",
+                "name": "science",
+                "type": "ClassAttribute",
+                "owner": "class_q3v6ktr5t_mxeso22m_df8",
+                "bounds": {
+                  "x": 277.1666666666667,
+                  "y": 58,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "attr_7bqvytjfq_mxeso22m_cs0": {
+                "id": "attr_7bqvytjfq_mxeso22m_cs0",
+                "name": "history",
+                "type": "ClassAttribute",
+                "owner": "class_q3v6ktr5t_mxeso22m_df8",
+                "bounds": {
+                  "x": 277.1666666666667,
+                  "y": 83,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "attr_3og6nqafz_mxeso22m_reh": {
+                "id": "attr_3og6nqafz_mxeso22m_reh",
+                "name": "children",
+                "type": "ClassAttribute",
+                "owner": "class_q3v6ktr5t_mxeso22m_df8",
+                "bounds": {
+                  "x": 277.1666666666667,
+                  "y": 108,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "attr_eb5waf0lf_mxeso22m_dqq": {
+                "id": "attr_eb5waf0lf_mxeso22m_dqq",
+                "name": "other",
+                "type": "ClassAttribute",
+                "owner": "class_q3v6ktr5t_mxeso22m_df8",
+                "bounds": {
+                  "x": 277.1666666666667,
+                  "y": 133,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
                 "isDerived": false,
                 "isId": false,
                 "isExternalId": false
@@ -543,7 +702,7 @@
                   "x": -455.50260416666663,
                   "y": -230,
                   "width": 492.79427083333337,
-                  "height": 284.5
+                  "height": 297
                 },
                 "path": [
                   {
@@ -564,11 +723,11 @@
                   },
                   {
                     "x": 412.16927083333337,
-                    "y": 245
+                    "y": 257.5
                   },
                   {
                     "x": 372.16927083333337,
-                    "y": 245
+                    "y": 257.5
                   }
                 ],
                 "source": {
@@ -708,7 +867,7 @@
             },
             "assessments": {}
           },
-          "lastUpdate": "2026-12-08T14:14:34.591Z"
+          "lastUpdate": "2026-12-08T14:28:25.854Z"
         }
       ],
       "GUINoCodeDiagram": [
@@ -3937,25 +4096,83 @@
           "role": "assistant",
           "content": "Spec-Driven Agent finished updating your application. 2 checks could not be confirmed.",
           "at": "2026-12-08T14:21:26.780Z"
+        },
+        {
+          "role": "user",
+          "content": "The class diagram does not have the genre yet. Add an enumeration Genre (novel, science, history, children, other) and an attribute genre of type Genre to Book.",
+          "at": "2026-12-08T14:28:16.813Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applied 2 changes:\n- Added the **Genre** class with attributes: `novel`, `science`, `history`, `children`, `other`.\n- Added attribute **genre** to **Book**.",
+          "at": "2026-12-08T14:28:25.360Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 10586,
+            "outputTokens": 738,
+            "cachedTokens": 9467,
+            "costUsd": 0.000576
+          }
+        },
+        {
+          "role": "user",
+          "content": "Update the generated app with these model changes.",
+          "at": "2026-12-08T14:29:24.049Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'll update your existing app to make that change. It uses the free model by default \u2014 [set up your own API key](wme:add-key) for higher quality.\n\nDo you want to continue?",
+          "at": "2026-12-08T14:29:27.223Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 5501,
+            "outputTokens": 322,
+            "cachedTokens": 4936,
+            "costUsd": 0.000267
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T14:29:41.133Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applying your requested changes to your application\u2026",
+          "at": "2026-12-08T14:29:41.292Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Updated **6** files of your application. **80%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T14:34:06.421Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent finished updating your application.",
+          "at": "2026-12-08T14:34:06.430Z"
         }
       ],
-      "updatedAt": "2026-12-08T14:21:28.282Z"
+      "updatedAt": "2026-12-08T14:34:08.520Z"
     },
     "assistantUsage": {
       "c3cac08f-c1c9-4bff-b36e-94a9b7184fac": {
-        "turns": 5,
-        "inputTokens": 60295,
-        "outputTokens": 13561,
-        "cachedTokens": 19744,
-        "costUsd": 0.085394,
+        "turns": 7,
+        "inputTokens": 76382,
+        "outputTokens": 14621,
+        "cachedTokens": 34147,
+        "costUsd": 0.086237,
         "unpricedTurns": 0,
         "byModel": {
           "gpt-6-luna": {
-            "turns": 5,
-            "inputTokens": 41882,
-            "outputTokens": 2609,
-            "cachedTokens": 19744,
-            "costUsd": 0.003716,
+            "turns": 7,
+            "inputTokens": 57969,
+            "outputTokens": 3669,
+            "cachedTokens": 34147,
+            "costUsd": 0.004559,
             "unpricedTurns": 0,
             "provider": "openai"
           },
@@ -3978,7 +4195,7 @@
             "provider": "openai"
           }
         },
-        "updatedAt": "2026-12-08T14:14:51.886Z"
+        "updatedAt": "2026-12-08T14:29:27.223Z"
       }
     },
     "attribution": {
@@ -4038,6 +4255,30 @@
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T14:11:43Z"
       },
+      "attr_3og6nqafz_mxeso22m_reh": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:36:14Z"
+      },
+      "attr_6r0x2qdid_mxeso22m_23k": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:36:14Z"
+      },
+      "attr_7bqvytjfq_mxeso22m_cs0": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:36:14Z"
+      },
+      "attr_a8zie8410_mxeso22m_k3e": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:36:14Z"
+      },
+      "attr_eb5waf0lf_mxeso22m_dqq": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:36:14Z"
+      },
+      "attr_fek136ow1_mxeso22m_1e3": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:36:14Z"
+      },
       "b83d612b-d90e-478f-bc46-7683dff10b79": {
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T14:11:43Z"
@@ -4053,6 +4294,10 @@
       "c0759f9c-2a20-4557-8e8a-110e8ea37410": {
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "class_q3v6ktr5t_mxeso22m_df8": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:36:14Z"
       },
       "d177698d-924d-4e41-9d05-9f2d0cc6562c": {
         "addedBy": "ArmenSl",
@@ -4072,7 +4317,7 @@
       }
     }
   },
-  "exportedAt": "2026-12-08T14:26:43.032Z",
+  "exportedAt": "2026-12-08T14:36:09.720Z",
   "version": "2.0.0",
   "editorVersion": "8.11.0",
   "besserVersion": "8.11.0",

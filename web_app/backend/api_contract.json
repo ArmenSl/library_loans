@@ -27,8 +27,8 @@
     }
   ],
   "enums": {
-    "BookGenre": {
-      "name": "BookGenre",
+    "Genre": {
+      "name": "Genre",
       "attribute": "genre",
       "entity": "Book",
       "literals": [
@@ -84,7 +84,7 @@
         },
         {
           "name": "genre",
-          "type": "str",
+          "type": "Genre",
           "many": false,
           "nullable": false
         },
@@ -125,7 +125,7 @@
         },
         {
           "name": "genre",
-          "type": "str",
+          "type": "Genre",
           "many": false,
           "nullable": false,
           "required": false

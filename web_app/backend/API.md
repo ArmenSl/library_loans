@@ -11,17 +11,21 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
   request validation (422) is `{"detail": [{"loc": [..., field], "msg": str, "type": str}]}`;
   an unexpected failure is a plain-text 500 `Internal Server Error`.
 
+## Enumerations
+
+- `Genre`: "novel" | "science" | "history" | "children" | "other"
+
 ## Book
 
 - Primary key `id` (int); path parameter `book_id` (int).
-- Record (what reads return): `id` int, `ISBN` str, `author` str, `copiesAvailable` int, `genre` str, `publicationYear` int, `title` str
-- `BookCreate` (POST and PUT body; PUT replaces every field): `ISBN` (str, required), `author` (str, required), `copiesAvailable` (int, required), `publicationYear` (int, required), `title` (str, required), `genre` (str, optional, nullable; one of `novel`, `science`, `history`, `children`, `other`; defaults to `other`), `loans` (int[], optional, nullable), `managers` (int[], optional, nullable)
+- Record (what reads return): `id` int, `ISBN` str, `author` str, `copiesAvailable` int, `genre` "novel" | "science" | "history" | "children" | "other", `publicationYear` int, `title` str
+- `BookCreate` (POST and PUT body; PUT replaces every field): `ISBN` (str, required), `author` (str, required), `copiesAvailable` (int, required), `publicationYear` (int, required), `title` (str, required), `genre` ("novel" | "science" | "history" | "children" | "other", optional, nullable; defaults to `other`), `loans` (int[], optional, nullable), `managers` (int[], optional, nullable)
 - `?detailed=true` adds: `managers` Librarian[], `loans` Loan[]
 
 - `GET /book/`; query `detailed` bool = false -> `Book[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)
 - `GET /book/count/` -> `{"count": int}`
 - `GET /book/paginated/`; query `skip` int = 0, `limit` int = 100, `detailed` bool = false -> `{"total": int, "skip": int, "limit": int, "data": Book[]}`; with `detailed=true` and relations each item of `data` is shaped like GET by id
-- `GET /book/search/`; query `ISBN` str (substring match), `author` str (substring match), `copiesAvailable` int, `genre` str, `publicationYear` int, `title` str (substring match) -> `Book[]` (a JSON array)
+- `GET /book/search/`; query `ISBN` str (substring match), `author` str (substring match), `copiesAvailable` int, `genre` "novel" | "science" | "history" | "children" | "other", `publicationYear` int, `title` str (substring match) -> `Book[]` (a JSON array)
 - `GET /book/{book_id}/` -> `{"book": Book, "librarian_ids": int[], "loans_ids": int[]}` (the record is under `"book"`)
 - `POST /book/`; body `BookCreate` -> `{"book": Book, "librarian_ids": int[], "loans_ids": int[]}` (the record is under `"book"`)
 - `POST /book/bulk/`; body `BookCreate[]` (a JSON array) -> `{"created_count": int, "created_ids": int[], "message": str}`

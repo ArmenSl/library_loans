@@ -13,6 +13,18 @@ from besser.BUML.metamodel.structural import (
 )
 import datetime
 
+# Enumerations
+Genre: Enumeration = Enumeration(
+    name="Genre",
+    literals={
+            EnumerationLiteral(name="novel"),
+			EnumerationLiteral(name="science"),
+			EnumerationLiteral(name="history"),
+			EnumerationLiteral(name="children"),
+			EnumerationLiteral(name="other")
+    }
+)
+
 # Classes
 Person = Class(name="Person", is_abstract=True)
 Member = Class(name="Member")
@@ -39,7 +51,8 @@ Book_author: Property = Property(name="author", type=StringType)
 Book_ISBN: Property = Property(name="ISBN", type=StringType)
 Book_publicationYear: Property = Property(name="publicationYear", type=IntegerType)
 Book_copiesAvailable: Property = Property(name="copiesAvailable", type=IntegerType)
-Book.attributes={Book_ISBN, Book_author, Book_copiesAvailable, Book_publicationYear, Book_title}
+Book_genre: Property = Property(name="genre", type=Genre)
+Book.attributes={Book_ISBN, Book_author, Book_copiesAvailable, Book_genre, Book_publicationYear, Book_title}
 
 # Loan class attributes and methods
 Loan_loanDate: Property = Property(name="loanDate", type=DateType)
@@ -77,7 +90,7 @@ gen_Librarian_Person = Generalization(general=Person, specific=Librarian)
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Person, Member, Librarian, Book, Loan},
+    types={Person, Member, Librarian, Book, Loan, Genre},
     associations={managedBooks, member, book},
     generalizations={gen_Member_Person, gen_Librarian_Person},
     metadata=None

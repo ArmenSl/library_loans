@@ -62,6 +62,15 @@ class Base(DeclarativeBase):
     pass
 
 
+# Definitions of Enumerations
+class Genre(enum.Enum):
+    novel = "novel"
+    science = "science"
+    history = "history"
+    children = "children"
+    other = "other"
+
+
 # The genres a book may carry. The vocabulary is fixed: a book is either a
 # novel, science, history, children's title, or none of those ("other").
 BOOK_GENRES = ("novel", "science", "history", "children", "other")

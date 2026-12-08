@@ -11,6 +11,13 @@ from sql_alchemy import BOOK_GENRES
 # Enumerations are defined here
 ############################################
 
+class Genre(Enum):
+    novel = "novel"
+    science = "science"
+    history = "history"
+    children = "children"
+    other = "other"
+
 ############################################
 # Classes are defined here
 ############################################
@@ -71,9 +78,9 @@ class BookCreate(BaseModel):
     ISBN: str
     publicationYear: int
     title: str
-    # The genre a book belongs to; one of the five of the vocabulary. A book
+    # The genre a book belongs to: one of the five of the vocabulary. A book
     # created without one is an "other".
-    genre: str = "other"
+    genre: Genre = Genre.other
     loans: Optional[List[int]] = None  # 1:N Relationship
     managers: Optional[List[int]] = None  # N:M Relationship (optional)
 
@@ -85,14 +92,18 @@ class BookCreate(BaseModel):
             raise ValueError("must not be empty")
         return v
 
-    @field_validator('genre')
+    @field_validator('genre', mode='before')
     @classmethod
     def validate_Book_genre(cls, v):
         """A book's genre must be one of the five of the vocabulary."""
+        if isinstance(v, Genre):
+            return v
+        if v is None:
+            return Genre.other
         if v not in BOOK_GENRES:
             raise ValueError(
                 "must be one of " + ", ".join(BOOK_GENRES)
             )
-        return v
+        return Genre(v)
 
 

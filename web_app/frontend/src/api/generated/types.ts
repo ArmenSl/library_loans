@@ -7,13 +7,16 @@
 // column `<end>_id` of the side that holds it (`<Class>`). A name this file derives that is
 // already a class or enumeration of the model gets a number (`TaskCreate2`).
 
+/** The genre a book may carry: the model's Genre enumeration. */
+export type Genre = "novel" | "science" | "history" | "children" | "other";
+
 /** Book as every read returns it. */
 export interface Book {
   id: number;
   ISBN: string;
   author: string;
   copiesAvailable: number;
-  genre: string;
+  genre: Genre;
   publicationYear: number;
   title: string;
 }
@@ -25,7 +28,7 @@ export interface BookCreate {
   copiesAvailable: number;
   publicationYear: number;
   title: string;
-  genre?: string | null;
+  genre?: Genre | null;
   loans?: number[] | null;
   managers?: number[] | null;
 }
@@ -41,7 +44,7 @@ export interface BookSearch {
   ISBN?: string;
   author?: string;
   copiesAvailable?: number;
-  genre?: string;
+  genre?: Genre;
   publicationYear?: number;
   title?: string;
 }

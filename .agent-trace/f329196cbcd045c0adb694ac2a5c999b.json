@@ -1,0 +1,3179 @@
+{
+  "version": "0.1",
+  "id": "0fafbf68-7997-49a1-88e3-4c9d3b456fca",
+  "timestamp": "2026-12-08T14:34:06+00:00",
+  "tool": {
+    "name": "BESSER Spec-Driven Agent",
+    "version": "8.11.0"
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "gitignore",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 20,
+              "content_hash": "sha256:0f28dc29979a49dd45c6946077089c231420c6a521516e4fe6a37b416c4476c1"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:gitignore@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "README.md",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "frontend_scaffold_repair",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 27,
+              "content_hash": "sha256:1565c4ee4f61e72be6ffa21f353fccdcc68bee9aa02e1e8e5e12f09dc12aa205"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:frontend_scaffold_repair@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/README.md",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 53,
+              "content_hash": "sha256:756f281ca7bd024ec761b8dd67488a7a7fdb27dcffa756a630d104a640e991b9"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/.dockerignore",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "frontend_scaffold_repair",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 17,
+              "content_hash": "sha256:97fbf046c24a199815c055fd2ac4426934a407ed9efb3bbabe3d786724468e9d"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:frontend_scaffold_repair@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/API.md",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 13,
+              "content_hash": "sha256:00896f609049eb4437dbccf2126bf5ec79c0941776da1fbaac568b460f6d918e"
+            },
+            {
+              "start_line": 18,
+              "end_line": 20,
+              "content_hash": "sha256:8c1b0ddb8a10c5908abe19e75b13bd773532af00508525e0c085b62a88384de7"
+            },
+            {
+              "start_line": 23,
+              "end_line": 27,
+              "content_hash": "sha256:4701207494fff0dc92bc5566be223db42bc854a82b8f8b4d29482a1364148fa1"
+            },
+            {
+              "start_line": 29,
+              "end_line": 116,
+              "content_hash": "sha256:e07933861a3dde9753f6a8bcc37b466622bc2894b1513fda103fa3e0a8d638be"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 14,
+              "end_line": 17,
+              "content_hash": "sha256:fa281dd65efa23977cf595094afe3f666c1ed319d04d194c5ac481ac365d9391"
+            },
+            {
+              "start_line": 21,
+              "end_line": 22,
+              "content_hash": "sha256:e1672f8b2c6e91b7afb886b3853a7af12b7520aee8e66a5ec1dcba72b496bb5b"
+            },
+            {
+              "start_line": 28,
+              "end_line": 28,
+              "content_hash": "sha256:1dbdf7bd31b0d22cd399f8bfa16cb51cd5ce284b891bdacc6f51dd380117e891"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:f329196cbcd045c0adb694ac2a5c999b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/Dockerfile",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 16,
+              "content_hash": "sha256:12384eecf413bbaec3629fd4f4f4e197fc045aa6517020af85954fa84fa84c3f"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/api_contract.json",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 28,
+              "content_hash": "sha256:a463669090b86e51f36e424736f7efd003bf002e8e671e61021853f526e5d065"
+            },
+            {
+              "start_line": 44,
+              "end_line": 85,
+              "content_hash": "sha256:f450ac8db8d379b8b6773943bf6334ed626aded19d6efa7d64ee5c05863bf5ad"
+            },
+            {
+              "start_line": 92,
+              "end_line": 124,
+              "content_hash": "sha256:e55d0de9540f9c7545b175fa73c7019828512caac7b8449d6b3aff5963fc515c"
+            },
+            {
+              "start_line": 132,
+              "end_line": 617,
+              "content_hash": "sha256:653cd5dda70e2a9ecb4182dc7762f421c3e2b2675853fb02eee7972af9eb8bcf"
+            },
+            {
+              "start_line": 624,
+              "end_line": 1743,
+              "content_hash": "sha256:2b3f845209ca62b48476c9a5f05832b96a3bf7462e2a76d6c87d84aabb201388"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 29,
+              "end_line": 29,
+              "content_hash": "sha256:c3dd9d2eb539160026a742eab6c6e66abc5ad2df2dfcba932c70bdd466f85d44"
+            },
+            {
+              "start_line": 32,
+              "end_line": 43,
+              "content_hash": "sha256:f2254e90d5626aa8d0d676a37eeb2d012772ea1cb4857d26f2c068f016234bd3"
+            },
+            {
+              "start_line": 86,
+              "end_line": 86,
+              "content_hash": "sha256:1f4ebaea15390321146fa901a14bb778d69851f41589c14e12f218c7bd3c57af"
+            },
+            {
+              "start_line": 88,
+              "end_line": 91,
+              "content_hash": "sha256:1047d7bb03c40f2a69de8943da142a990413f89171fef44767184248b36fd5f5"
+            },
+            {
+              "start_line": 125,
+              "end_line": 127,
+              "content_hash": "sha256:c841b10010ff49fe6c6ecf5d6ccdc4650e6b50ee8805bf769040a15f66600622"
+            },
+            {
+              "start_line": 129,
+              "end_line": 131,
+              "content_hash": "sha256:376e2253f053916affa6741b359bd7603c9b0f6fc4317c35125126f40f851f2c"
+            },
+            {
+              "start_line": 618,
+              "end_line": 623,
+              "content_hash": "sha256:9060fe6bae62492acf29e4e3e78adc49abf69bb324a80ee12133e4d63c252f16"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:79402053c7724da6881913f315e04592"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 30,
+              "end_line": 31,
+              "content_hash": "sha256:3e9c8a1164cb579139f6e773ddb923b5be0e6f65b8486f8616f507fd5c0ae0ae"
+            },
+            {
+              "start_line": 87,
+              "end_line": 87,
+              "content_hash": "sha256:553bf67365ea2a26ec5c58ebb069d4b59b4972f93b3fdd46fa0387b96b198368"
+            },
+            {
+              "start_line": 128,
+              "end_line": 128,
+              "content_hash": "sha256:553bf67365ea2a26ec5c58ebb069d4b59b4972f93b3fdd46fa0387b96b198368"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:f329196cbcd045c0adb694ac2a5c999b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/auth.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 52,
+              "content_hash": "sha256:b7e1f92de9671ac33b8485cb6154e0896ba807844c9a59234cdc642c38944ebb"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/bal_stdlib.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 145,
+              "content_hash": "sha256:1ada1c3c57ec21b2bddf4e08f90fa26ffdcc42021e98f133adbaa78fee4f8b42"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/database.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 5,
+              "content_hash": "sha256:21cd44b8a3295e8cffbee71ebe2ff6fa12e434f7e062efb4a1e090ae5eaf72c1"
+            },
+            {
+              "start_line": 7,
+              "end_line": 7,
+              "content_hash": "sha256:1693bf4dcca393ea95d7d55b4caeefb92f268d464579770ba5e3245ade5dcfdb"
+            },
+            {
+              "start_line": 9,
+              "end_line": 16,
+              "content_hash": "sha256:61801d0ca743ed6d5bcfcbc338aacba8be068219a02f6792fd9cc9f794518f9b"
+            },
+            {
+              "start_line": 88,
+              "end_line": 106,
+              "content_hash": "sha256:a792393045c3f7dbeaa004ca1104066af8be7173d96808e040ab1aeade0d1508"
+            },
+            {
+              "start_line": 110,
+              "end_line": 110,
+              "content_hash": "sha256:df6f29fd1da79e36e16e2f7b00966eec50b39e7e053a441299ab67f8113a4653"
+            },
+            {
+              "start_line": 131,
+              "end_line": 177,
+              "content_hash": "sha256:32cbd45722a54d62dc2dc63b87327692a6ad3d0ee00a1dc03dd42d72aff11a85"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 6,
+              "end_line": 6,
+              "content_hash": "sha256:f9b6c4e0612c0ffe69136c742a0be332b55d31c02f11cad5d3332497498fc32a"
+            },
+            {
+              "start_line": 8,
+              "end_line": 8,
+              "content_hash": "sha256:1dce61bbbc7738d6e38bfaf7e46a5f4b7e461b7d05c951c4115768b7e64d5c51"
+            },
+            {
+              "start_line": 17,
+              "end_line": 87,
+              "content_hash": "sha256:46e2d3b79809d3c91ce006589c933f546ff696a7e1b00ce86b9b406e6a16e98f"
+            },
+            {
+              "start_line": 107,
+              "end_line": 108,
+              "content_hash": "sha256:3f85a0a40548d7decd50357d39aa124852fe5d5b3651b652fadc631c9c7966a1"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:79402053c7724da6881913f315e04592"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 109,
+              "end_line": 109,
+              "content_hash": "sha256:f3221b70c55a1955e8f9b2372d857bac947b4576d815ac08632d15fb28779810"
+            },
+            {
+              "start_line": 111,
+              "end_line": 130,
+              "content_hash": "sha256:a683644da6015cbd7dfa54e8ab041dd4d4b26fb2e2f5a318b8b433331782057d"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/loan_availability.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 70,
+              "content_hash": "sha256:a23fef234d77c08a09687f97bd3bd7c3fec725d7b9f3844f78cbbab870c3696a"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/main_api.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 213,
+              "content_hash": "sha256:d04a5163afef3fb28e43b506b3ef44ff8fd71685be53c1de7d2541194b49e893"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/pydantic_classes.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 3,
+              "content_hash": "sha256:94c0ad5a4335cccddde534d9b6d3c4a2f08f040b95fd335e1e44353b4b24d617"
+            },
+            {
+              "start_line": 5,
+              "end_line": 6,
+              "content_hash": "sha256:110fb57c97b0882e8bae754e8a1a4bb1de237fdb9305cdeffd68cb973dd2e571"
+            },
+            {
+              "start_line": 9,
+              "end_line": 48,
+              "content_hash": "sha256:6410689af3953f68e1cbf4e20957547c90f945112b311a7c2b4f03fe0cf73471"
+            },
+            {
+              "start_line": 69,
+              "end_line": 80,
+              "content_hash": "sha256:a802a6ec8de917c6ec9fcbb42ccdca946ce3eb72d9e130e0a4479b5eba8abc70"
+            },
+            {
+              "start_line": 84,
+              "end_line": 94,
+              "content_hash": "sha256:1eed0249a6856b95f47920b6ec9f30036dfc58d7c6a3956ddc38cdc99845177d"
+            },
+            {
+              "start_line": 108,
+              "end_line": 108,
+              "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 4,
+              "end_line": 4,
+              "content_hash": "sha256:f17ae972b4a14653bfc71059ce29e5c21cd6de88006fc472c5e491d2d9ae6cdf"
+            },
+            {
+              "start_line": 49,
+              "end_line": 68,
+              "content_hash": "sha256:4dc08c9980fa0d27b001b00aa95e7dac704a307469e6e27844aaf68daec79b22"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 7,
+              "end_line": 8,
+              "content_hash": "sha256:abd6b8f05cdb429c0f42dd99b548b124d038dd1ba1d2182a3dcbd72b3f9c67ed"
+            },
+            {
+              "start_line": 82,
+              "end_line": 82,
+              "content_hash": "sha256:6db685c71932194587b3f06715eeeea4e055a9bb62b4b1acc68057eb8f5e7dcb"
+            },
+            {
+              "start_line": 96,
+              "end_line": 98,
+              "content_hash": "sha256:739e39b37c6208fb0da1e02289f2272ebb32efb8097f815399335415b6ebac36"
+            },
+            {
+              "start_line": 103,
+              "end_line": 106,
+              "content_hash": "sha256:5becbdafb0146e5a67bda22dd88574740bd6dc1b535affc96c1299ecd75ea59a"
+            },
+            {
+              "start_line": 109,
+              "end_line": 109,
+              "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:79402053c7724da6881913f315e04592"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 81,
+              "end_line": 81,
+              "content_hash": "sha256:d4e7bb18e3a7c16c6c68844d5bfeb890b3e145741546789271aa77c4dfe5f434"
+            },
+            {
+              "start_line": 83,
+              "end_line": 83,
+              "content_hash": "sha256:e60aedf267db5a116c728e1d38d514d0fdaafe4fcabd56d63b03cde9a8d5a96d"
+            },
+            {
+              "start_line": 95,
+              "end_line": 95,
+              "content_hash": "sha256:3e5b5e3ce0e27a72991fee975d9e967bd23acfd9bb90020511057ec85f192de2"
+            },
+            {
+              "start_line": 99,
+              "end_line": 102,
+              "content_hash": "sha256:b57eab49325a94c8d7e4dd1759e7694e1d27741cc9d3355e006d82baaa5021ab"
+            },
+            {
+              "start_line": 107,
+              "end_line": 107,
+              "content_hash": "sha256:fe7b7998a0dfbbfe565479ed976f7814ca599cc3daea86dcd9018dfc9ef02e4c"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:f329196cbcd045c0adb694ac2a5c999b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/requirements.txt",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 6,
+              "content_hash": "sha256:659bd56f8b8150701992e4a514a04ba61d2b591066be3c86b5915beb1f26f28d"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/routers/book.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 9,
+              "content_hash": "sha256:cc89a5b1f589dd4f35609deaded71d4d045d140335e773937598198c702e6ab6"
+            },
+            {
+              "start_line": 12,
+              "end_line": 95,
+              "content_hash": "sha256:183c8f854934ec409c51ce09ac47bdb59e3e631bcb5b63aa84d717d08a9372be"
+            },
+            {
+              "start_line": 97,
+              "end_line": 108,
+              "content_hash": "sha256:410a46b8261f17c63538287ca51265ed820764487f7892a9cbec7629352056c6"
+            },
+            {
+              "start_line": 111,
+              "end_line": 138,
+              "content_hash": "sha256:1a870a765154084035ad24379371336f5d617cb858314a3d475d7775ff0c468d"
+            },
+            {
+              "start_line": 140,
+              "end_line": 148,
+              "content_hash": "sha256:27b1e71ddf4cff301ee7e6a8cfc2368cf19e54635867384c416438bc6e6d6190"
+            },
+            {
+              "start_line": 150,
+              "end_line": 162,
+              "content_hash": "sha256:c276ee9eb7455478c58daba8aad1bc0a4d4e6cc73adc691875e034c1ea365a2c"
+            },
+            {
+              "start_line": 167,
+              "end_line": 191,
+              "content_hash": "sha256:84b7a9e71903fb1685ec3f3e36dbc7588535ca997b1b3bb81ac7fec55e237401"
+            },
+            {
+              "start_line": 193,
+              "end_line": 203,
+              "content_hash": "sha256:9f156d555c64f880ff289cc4bdfc2ea597dba77fb1b59b20c14e0ecd1120cd0e"
+            },
+            {
+              "start_line": 205,
+              "end_line": 228,
+              "content_hash": "sha256:21ed696940544d0f2f937baf9de0c1836da1b3fc0447586a9cf815f5052821f9"
+            },
+            {
+              "start_line": 230,
+              "end_line": 257,
+              "content_hash": "sha256:2ac976653ed53543b5578331e2fdc03693d5f7c9b30d5094049d4158085fd8b8"
+            },
+            {
+              "start_line": 259,
+              "end_line": 266,
+              "content_hash": "sha256:3be84988785f6470357371ca17d7223fe6f4eb39ed4429d63f78a4d4732e8a0a"
+            },
+            {
+              "start_line": 280,
+              "end_line": 294,
+              "content_hash": "sha256:0e5e32fc3540243533d55ba5670de9349c02ee795c540a8e0cabad661cdefe23"
+            },
+            {
+              "start_line": 300,
+              "end_line": 345,
+              "content_hash": "sha256:f99b1db354be857be464cb1df116a63a75f387cb09887c6cc700d2327766b7aa"
+            },
+            {
+              "start_line": 347,
+              "end_line": 364,
+              "content_hash": "sha256:12c729b7f742a55bd0e5dadc70ae452bb0eaee8fea34ee72d92f6bf470902b80"
+            },
+            {
+              "start_line": 366,
+              "end_line": 392,
+              "content_hash": "sha256:756bcaab3d262184ae921328b75e8598d2b1d8dc1c071a7aec9dab957706aaa9"
+            },
+            {
+              "start_line": 394,
+              "end_line": 452,
+              "content_hash": "sha256:bd59883d15c6cf5fb101c163b7464a7ad543543dc82a2a9d579a33431396f86a"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 10,
+              "end_line": 11,
+              "content_hash": "sha256:cfc758a09cad17fcbdfe073e104a63977384425dfc9f7b052839457a83e9312c"
+            },
+            {
+              "start_line": 139,
+              "end_line": 139,
+              "content_hash": "sha256:4a4ca0b7fe6f7ea2e6c424103d8eb678144e30f21144fb4fee4a924459b734f1"
+            },
+            {
+              "start_line": 163,
+              "end_line": 166,
+              "content_hash": "sha256:f4b5f95b1c5e081818f18ede8f1899fa9d5d1a54a29345461abf8fa8b6f419fc"
+            },
+            {
+              "start_line": 192,
+              "end_line": 192,
+              "content_hash": "sha256:1e40178bd6081fe621532b6839ccb3ad9316630f5da86fa8d20c01d275651e67"
+            },
+            {
+              "start_line": 229,
+              "end_line": 229,
+              "content_hash": "sha256:ed0397a8282eaf01bb07ca38bf70223c5b43e1a492bfed0f61bd435fd3117a90"
+            },
+            {
+              "start_line": 258,
+              "end_line": 258,
+              "content_hash": "sha256:77943ef5d90e733e5a18805ff3b50360ef247e8a6420a114660158001a5f8140"
+            },
+            {
+              "start_line": 268,
+              "end_line": 279,
+              "content_hash": "sha256:c63acbc3cd141177b5602aacfbb3f8013f8c845a9916080c96a38afc3d9b7f89"
+            },
+            {
+              "start_line": 295,
+              "end_line": 299,
+              "content_hash": "sha256:5765eb5aa25418939c07aa9387b1b8d4d29b799721d2b315bf69e1e58c8a2716"
+            },
+            {
+              "start_line": 346,
+              "end_line": 346,
+              "content_hash": "sha256:2c489c038a00f37b1aa0b8031de9cd7dbe4e8a22d77d92359eaac13e3b856a84"
+            },
+            {
+              "start_line": 365,
+              "end_line": 365,
+              "content_hash": "sha256:f0f8490eca0c6d449a77cd5ad441d34c0bad2bc824344a574a5275d74a902cd8"
+            },
+            {
+              "start_line": 393,
+              "end_line": 393,
+              "content_hash": "sha256:4294713485965beda142317505b4b46c2e1a97216177c78e64ee839515845f56"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 96,
+              "end_line": 96,
+              "content_hash": "sha256:983e26b03c50a9bd3086f2e4f755e533eef5e9d0a1b12f3992755212f6c2d06d"
+            },
+            {
+              "start_line": 109,
+              "end_line": 110,
+              "content_hash": "sha256:f0a62dfaf74900f5419d3040e1abe90a778006500bee5d1c83be1dd336f3ce1a"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:79402053c7724da6881913f315e04592"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 149,
+              "end_line": 149,
+              "content_hash": "sha256:66b948c08ac4896b6de9f5ded32be286cb87149a54dc5a480b6e5cfa66f81b73"
+            },
+            {
+              "start_line": 204,
+              "end_line": 204,
+              "content_hash": "sha256:2f8a704ca556c82af476f56c2c4ae24378c5c6d0353f2f910dfaa6ad53da4126"
+            },
+            {
+              "start_line": 267,
+              "end_line": 267,
+              "content_hash": "sha256:cb0bcf8e2d5b3948f02f6c959ec72722582feec62cbb58d1c8ceecdf3e66851e"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:f329196cbcd045c0adb694ac2a5c999b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/routers/librarian.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 360,
+              "content_hash": "sha256:3b3bcf97ba531ed04b7047c6e9e9b20617bf7a96ef225dd1359a7309f4c31dfb"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/routers/loan.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 9,
+              "content_hash": "sha256:cc89a5b1f589dd4f35609deaded71d4d045d140335e773937598198c702e6ab6"
+            },
+            {
+              "start_line": 12,
+              "end_line": 15,
+              "content_hash": "sha256:e78fdd193ba4b9e4fe8e1cbe5f596ed3ac5ca95205371c9693101add1588cdd9"
+            },
+            {
+              "start_line": 40,
+              "end_line": 107,
+              "content_hash": "sha256:5f31a32d6d60f52e98c2e9ffbf15e5dc7a9a15797146cc4fb94f23973c01d4db"
+            },
+            {
+              "start_line": 110,
+              "end_line": 110,
+              "content_hash": "sha256:91d6913460b9493775239ad38c95b06451f169a3a97f7c22719dc5489844b681"
+            },
+            {
+              "start_line": 112,
+              "end_line": 117,
+              "content_hash": "sha256:aebf853bcd61c96ef6d46dd8389e56c7825477cb32105672efb2da21a62b076a"
+            },
+            {
+              "start_line": 119,
+              "end_line": 132,
+              "content_hash": "sha256:e5f40a229ce508188f9bb9ca048429ba86287a0fcbc2f1dc04ef2a1ffc8401d7"
+            },
+            {
+              "start_line": 137,
+              "end_line": 148,
+              "content_hash": "sha256:d7644d130958ff6518f640eee9b1ab2b7dcb833fde5332d86b8af5dd767efc97"
+            },
+            {
+              "start_line": 150,
+              "end_line": 152,
+              "content_hash": "sha256:bd66989ac0d359b7a256a9ad144b59620a778f118f855c408e86dbe7b803934a"
+            },
+            {
+              "start_line": 154,
+              "end_line": 165,
+              "content_hash": "sha256:7e382f239d0e0943ce1b6b946395d1f2e1421bf2b89e199c2e1260d219ac0189"
+            },
+            {
+              "start_line": 176,
+              "end_line": 182,
+              "content_hash": "sha256:40fe6c4955218ce90a42757222d2e501f2f309e93cd5dfba536cf3c9bb45affd"
+            },
+            {
+              "start_line": 185,
+              "end_line": 203,
+              "content_hash": "sha256:405e574729450a30922c884fbe7be86b109fd9d622328f4e84af7df531d8eda4"
+            },
+            {
+              "start_line": 205,
+              "end_line": 214,
+              "content_hash": "sha256:519e6ed9c131c5ab785394ce113c134a63f16aaa4e903a1455dca6d8e61b4674"
+            },
+            {
+              "start_line": 220,
+              "end_line": 233,
+              "content_hash": "sha256:2b4c29f1b33a334424d22cc187fa38b81680eb7d033e446307ec9e2f23be86b9"
+            },
+            {
+              "start_line": 235,
+              "end_line": 238,
+              "content_hash": "sha256:d415b21fa80a1bfaeb9647bf6f299fe0a67c99aba8ec859dd64d28e70abec861"
+            },
+            {
+              "start_line": 243,
+              "end_line": 246,
+              "content_hash": "sha256:d0c7d72a173948b80ab527eb9f5e7b1cce206346c254298a70f645358d6cd671"
+            },
+            {
+              "start_line": 251,
+              "end_line": 254,
+              "content_hash": "sha256:1cdcbe3c996ee7096755d131836aa38eec45fb779863f018b2d9d939a75a48b9"
+            },
+            {
+              "start_line": 281,
+              "end_line": 283,
+              "content_hash": "sha256:d2ed61f5781f3255db99bea4b78ca40453e8a0c3f6d9f07ea92a9ba61f83b6d3"
+            },
+            {
+              "start_line": 285,
+              "end_line": 298,
+              "content_hash": "sha256:e35ce7ec30dc5502b59b9cf2d1d1ffb709b392e06d725b2c553a17fecf2a1454"
+            },
+            {
+              "start_line": 300,
+              "end_line": 305,
+              "content_hash": "sha256:826b87939ba5695d86cae6ab234c567e618b6d57ff8d24ab648f22d106e33609"
+            },
+            {
+              "start_line": 311,
+              "end_line": 323,
+              "content_hash": "sha256:724de12f2aca672b8e87ea6b474cfa2bacf1682ddb620c06a3d83ac67d7fbd62"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 10,
+              "end_line": 11,
+              "content_hash": "sha256:8150e19975437290cbd09def16d61c82105df2e4fbbcd341e46776ad29f6e5e9"
+            },
+            {
+              "start_line": 16,
+              "end_line": 39,
+              "content_hash": "sha256:495d1e2071e5e929907053585f1bc95cf47d19aab9e95b74f0d9a1554e77c705"
+            },
+            {
+              "start_line": 108,
+              "end_line": 109,
+              "content_hash": "sha256:8c0581b1315bfbc11e2a823cf8cd51a9f3aee519971d036345a1bd37f22a4aba"
+            },
+            {
+              "start_line": 111,
+              "end_line": 111,
+              "content_hash": "sha256:2f9c9a4328145bbc4abe503621626dc142f9f1f95d968c29fe474186981a1222"
+            },
+            {
+              "start_line": 118,
+              "end_line": 118,
+              "content_hash": "sha256:c97e1d0c9212d5dcdec1664533c1a05bc62ad0f35c1af67172fd7df584088532"
+            },
+            {
+              "start_line": 133,
+              "end_line": 136,
+              "content_hash": "sha256:af51682c80c2bd50c2a02467afca91ab2bfa6e47aa38f9782956a342eaa650c3"
+            },
+            {
+              "start_line": 149,
+              "end_line": 149,
+              "content_hash": "sha256:ca480745c749cabd9ad922370c77cb3723cfcc0f11778de5371a78578dfbddce"
+            },
+            {
+              "start_line": 153,
+              "end_line": 153,
+              "content_hash": "sha256:a3cad9e5ed321030a9a50dea46680807a80b834ed7409bfafee427e80468c3f2"
+            },
+            {
+              "start_line": 166,
+              "end_line": 175,
+              "content_hash": "sha256:ac602cce6fb2499cfb64279b7314c895c41352f081158ecbb2abf3de945a9e5e"
+            },
+            {
+              "start_line": 183,
+              "end_line": 184,
+              "content_hash": "sha256:b3382f453a2eeb76a284108739cf260a1fae0b8b987bae228c8eb02d42330436"
+            },
+            {
+              "start_line": 204,
+              "end_line": 204,
+              "content_hash": "sha256:152ede416e8e8fdaac1edd283c2c9eaf268f620cf77fcc850d03edbd3a2fdf87"
+            },
+            {
+              "start_line": 215,
+              "end_line": 219,
+              "content_hash": "sha256:6224f7ea9cada1db2f7fef63ec72bab652a482b06dce2f57dff2a403360a0ecb"
+            },
+            {
+              "start_line": 234,
+              "end_line": 234,
+              "content_hash": "sha256:1959ea1f0e1057fc270c005c114235e59ec87bc5fa96bd5426c977af2e2f6ec8"
+            },
+            {
+              "start_line": 239,
+              "end_line": 242,
+              "content_hash": "sha256:d6ea905520dfc91b68b79f2d2eb121f0de14a984a8782e1251a8a5abf10631cf"
+            },
+            {
+              "start_line": 247,
+              "end_line": 250,
+              "content_hash": "sha256:a3d2930138720ee2e43d02e1ff1008265f8799a637da14ddebcc076b946b510a"
+            },
+            {
+              "start_line": 255,
+              "end_line": 280,
+              "content_hash": "sha256:b58be772dfaeef03a04c9af0212a092203fa7a99b352b6d9f99da254c5898ca0"
+            },
+            {
+              "start_line": 284,
+              "end_line": 284,
+              "content_hash": "sha256:ca480745c749cabd9ad922370c77cb3723cfcc0f11778de5371a78578dfbddce"
+            },
+            {
+              "start_line": 299,
+              "end_line": 299,
+              "content_hash": "sha256:0eba23441fbf10279730dba4aa62c08213362ab8766d46854c757d2e12093635"
+            },
+            {
+              "start_line": 306,
+              "end_line": 310,
+              "content_hash": "sha256:e0c79e8c24177a7660c195a0e9394fbba09becd8e6d05987ca6e951c35d754c1"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/routers/member.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 9,
+              "content_hash": "sha256:cc89a5b1f589dd4f35609deaded71d4d045d140335e773937598198c702e6ab6"
+            },
+            {
+              "start_line": 11,
+              "end_line": 115,
+              "content_hash": "sha256:1f62f7126984a768328173e19ba3b5a655eafec7ce3313a6d764a269d346a3a4"
+            },
+            {
+              "start_line": 117,
+              "end_line": 151,
+              "content_hash": "sha256:f63db6df98b2a135153ea5c937c965d1c34e3a0f4b214cc8578125afef8ca2c2"
+            },
+            {
+              "start_line": 153,
+              "end_line": 188,
+              "content_hash": "sha256:793581a501b669e915d44e96bbba2b73584003d59d0ec7998621239ed27f3209"
+            },
+            {
+              "start_line": 190,
+              "end_line": 217,
+              "content_hash": "sha256:e1546c1d21518c14360d64a2732569eff3dc058c5f08f825efd84b571b97172a"
+            },
+            {
+              "start_line": 219,
+              "end_line": 270,
+              "content_hash": "sha256:726c9b547cf04ef975b4f45e44a2bac083ac787666653a5135554ce305578bac"
+            },
+            {
+              "start_line": 272,
+              "end_line": 305,
+              "content_hash": "sha256:ed3aa92322e5e1ce2d184b95339f1a7e3919bfc85324ae2c62a21177215ccf6d"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 10,
+              "end_line": 10,
+              "content_hash": "sha256:c2500f387603923e334d356ee7efa98963a617873a7a4afc043634ff3ac30ae2"
+            },
+            {
+              "start_line": 116,
+              "end_line": 116,
+              "content_hash": "sha256:13613c972b7c2539af7f60e84a2e4a9040f7105fccbc3248121e6d66e44b29b4"
+            },
+            {
+              "start_line": 152,
+              "end_line": 152,
+              "content_hash": "sha256:bb6fcef06e15079cf3df371a62017385519ffb4a5bccb6a78ef19e568a4a88cf"
+            },
+            {
+              "start_line": 189,
+              "end_line": 189,
+              "content_hash": "sha256:8b794c6bf4f69f22e0817b11ae25ddb255f821d14f9112be1d409b75eab6fd51"
+            },
+            {
+              "start_line": 218,
+              "end_line": 218,
+              "content_hash": "sha256:b9b20f98bffebcaf1b0623950b8b9c37f14334eba881fbdc41541f99b2e4a85c"
+            },
+            {
+              "start_line": 271,
+              "end_line": 271,
+              "content_hash": "sha256:628afd531badd8c45c2436330fb4590e39ef6f4140385aa9b7e539b6fd2ee806"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/routers/person.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 143,
+              "content_hash": "sha256:56ea8ab197f4772975ff978a10b81c6a05201b5550e06e8846dc0d343f421da0"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/backend/sql_alchemy.py",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 16,
+              "content_hash": "sha256:9858ea9d147402f8b6aaab6506ce01284c74245332dbb31532df6448a8912c7e"
+            },
+            {
+              "start_line": 19,
+              "end_line": 22,
+              "content_hash": "sha256:74308f5e6769ce21cd69d32843baa0481482c6635abeaa15176882815d637393"
+            },
+            {
+              "start_line": 24,
+              "end_line": 62,
+              "content_hash": "sha256:14f93311270029e4c463a20eb2e887c9b42915623321e7ddc35fea61d3498c2f"
+            },
+            {
+              "start_line": 79,
+              "end_line": 131,
+              "content_hash": "sha256:a1b30f0968bdf594cb973b51b19e884e5d41ead6615dd72b9abbacb2480d9fd1"
+            },
+            {
+              "start_line": 146,
+              "end_line": 174,
+              "content_hash": "sha256:3e1409b46e5e2db7a22d48d6587d2679a91a0fab094876cc662f0e36cabf56d4"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 17,
+              "end_line": 18,
+              "content_hash": "sha256:1f9e2929b6d2266287007b7d187cb8131f5501e88810f5d6ef7269509cc9270e"
+            },
+            {
+              "start_line": 23,
+              "end_line": 23,
+              "content_hash": "sha256:51edd48833f11cf88b70968da43218599e9adb914a6952c72e04bb9c0059d2cb"
+            },
+            {
+              "start_line": 72,
+              "end_line": 78,
+              "content_hash": "sha256:add25a1cda73b1c1b4bfef7eb69c4464ad3d2b8dc1cc48b7c4567f96efcaa249"
+            },
+            {
+              "start_line": 132,
+              "end_line": 145,
+              "content_hash": "sha256:2e74f65c6c7f2774c0c0992f6a20e031cd736a468f57d2b7df6499d6acf09f89"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:79402053c7724da6881913f315e04592"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 63,
+              "end_line": 71,
+              "content_hash": "sha256:eac83f8f57eadb60c158b3be6447920cb886ca4623fa2acc07ffec3db85e80f0"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:f329196cbcd045c0adb694ac2a5c999b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/docker-compose.yml",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 29,
+              "content_hash": "sha256:c07ca1e520bdb03f2000ce7161e7c0110c6619509b60cdfb2df6cd62f0f10629"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/.dockerignore",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "frontend_scaffold_repair",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 17,
+              "content_hash": "sha256:df58296ad3e5262c9004d72974e4779709c187c96e5cda4731d3cb4acfa08160"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:frontend_scaffold_repair@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/.gitignore",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 23,
+              "content_hash": "sha256:e4cbbecb6adb9db745352546bfb9723f1c5c53bb4f7e07be128198540ecbc08e"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/Dockerfile",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 20,
+              "content_hash": "sha256:41076adc5e6b07ee7ae1373ebb14031507568c7b00d23fabfb9013f44234f723"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/README.md",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 28,
+              "content_hash": "sha256:f494b3cdb19a83ddbea575749a0400c79d2dbd2bbe6ff0f7a9109a7f9ddaab27"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/index.html",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 17,
+              "content_hash": "sha256:7574d78884e0218e00120c94b796ca3ec312857236b01858e1e986fda2448121"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/package-lock.json",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "package_manager",
+              "generator": "package_manager"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 3158,
+              "content_hash": "sha256:1d612165807da771dd8e24ed1225ab2e104b7e26fd9fd5670ef20354a7ad9f0f"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:package_manager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/package.json",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 41,
+              "content_hash": "sha256:e34a36d648fa907cb7a3a62a7e61c04bd97265257db61720dfb68325fec108be"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/App.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 1,
+              "content_hash": "sha256:9abf3e6700d98954fe8bbe11cbda048f525400b21632402972b47c423c1be127"
+            },
+            {
+              "start_line": 3,
+              "end_line": 3,
+              "content_hash": "sha256:ddee6d0d2efd6f7d518850f88879ac050361efa7f183cc50fafcd8a643721977"
+            },
+            {
+              "start_line": 5,
+              "end_line": 10,
+              "content_hash": "sha256:9cf64ae0ea1b98a390849429e6d74a580276d62a993357dc089b356e5f05c4d6"
+            },
+            {
+              "start_line": 57,
+              "end_line": 58,
+              "content_hash": "sha256:bb45213a766c444c8913de2842c53cde579da46b2108f90bca9b4a1bad4b5d1a"
+            },
+            {
+              "start_line": 82,
+              "end_line": 84,
+              "content_hash": "sha256:ffcde7956846f0a32755ef2e4faa35b8d276bbd39636f98d3de5859ce180e001"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 2,
+              "end_line": 2,
+              "content_hash": "sha256:efb412009ef96ddb5096cd4127424cd1a3078bf8e3ceec7aa9def1736ec833a2"
+            },
+            {
+              "start_line": 4,
+              "end_line": 4,
+              "content_hash": "sha256:dc67c2c4fcf1219e3b13031f9cc13623016c5f48613c586572aa589e919bace7"
+            },
+            {
+              "start_line": 11,
+              "end_line": 56,
+              "content_hash": "sha256:ca24aac78fbcfeb597b20422aec9911a116cb64be9b1fc660b29d0b9983775f9"
+            },
+            {
+              "start_line": 59,
+              "end_line": 81,
+              "content_hash": "sha256:4b779130d09ede87e2f50ca30288198a126349f14aa1bf0334a8d96c498ab097"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/api/generated/client.ts",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 328,
+              "content_hash": "sha256:7cee0287b7ce6c98035f9513ec78bccfe36264d27a878e192d32733ef210183f"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/api/generated/types.ts",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 9,
+              "content_hash": "sha256:9ad7b8086880b7802dec845cbd71ea1a8f0f1f761f84d7ba2fe80bc61ca44840"
+            },
+            {
+              "start_line": 13,
+              "end_line": 18,
+              "content_hash": "sha256:509ff29b2ce71de680cf27cc1b03fba5f4b811225a664efe165ba44169a1440c"
+            },
+            {
+              "start_line": 20,
+              "end_line": 30,
+              "content_hash": "sha256:575a915e909e50e2bccaac81f5588ecbad9aa721e193fce7d2d03e670f9e8979"
+            },
+            {
+              "start_line": 32,
+              "end_line": 46,
+              "content_hash": "sha256:5eb6802e7dd4b20783e1b5aa8a58c6dbf01bf3e0fbd4c641bade093cc8a84d42"
+            },
+            {
+              "start_line": 48,
+              "end_line": 150,
+              "content_hash": "sha256:6ece382a380ef9df0334c94bbb819c1e08b8ad03e26af5063d1239ada99a239c"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 10,
+              "end_line": 12,
+              "content_hash": "sha256:e085e9b8d296f2a96239f7c55e4d184de401b36a9dfad01117f0d9fda0b0cbf4"
+            },
+            {
+              "start_line": 19,
+              "end_line": 19,
+              "content_hash": "sha256:40e1d366488812b56ddaff83093b0c70189fa1b62215d5a5d58e1a586193ee54"
+            },
+            {
+              "start_line": 31,
+              "end_line": 31,
+              "content_hash": "sha256:7d386b160491e3733dab28f845bcd24072678fd97f2300f3acede396180bea08"
+            },
+            {
+              "start_line": 47,
+              "end_line": 47,
+              "content_hash": "sha256:049db96527887420d0db7064629132582f373ff88cca11568184825cdf5242a8"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:f329196cbcd045c0adb694ac2a5c999b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/InputComponents.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 423,
+              "content_hash": "sha256:f8b1fde65bd51d1b1a14c689888bb0038dda84b4f311322cb314c1bd98b044c9"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/LibrarianSession.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 183,
+              "content_hash": "sha256:02e6004ce28be898049556a40e85af4921fc92f076671186a8c7ae785d0d0679"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/MethodButton.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 901,
+              "content_hash": "sha256:b85d5d3b268a9408489a84cf12e45b8c0b81aaf4b2be2811377ee7331606a8a8"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/charts/BarChartComponent.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 220,
+              "content_hash": "sha256:97ecbd77cc42c5d6e223c9cd0fe4df53f0c9809efbfbb3b79211e80eb9842ec6"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/charts/LineChartComponent.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 258,
+              "content_hash": "sha256:0f25bc6dd1b66fc0c3374346f05381079475fd7d37e893639267daaa70d63ad0"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/charts/MetricCardComponent.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 126,
+              "content_hash": "sha256:ca7a6892a83e344ac09fa1ae21bac99fa4e948fb1d181eb930b9ba1188e71316"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/charts/PieChartComponent.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 175,
+              "content_hash": "sha256:da40604336fb71e99632a47df4c30aed4f8511b4864efa140024b2e8b3238422"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/charts/RadarChartComponent.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 176,
+              "content_hash": "sha256:2385024dd3435aad9ba322c6217591265d614f1136cd30662e26308acf96e0e9"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/charts/RadialBarChartComponent.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 138,
+              "content_hash": "sha256:2ef4ff810061f2b8ef510bef08eecfdaaf5d677c418985cfd1ff1697b67926b1"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/ChartBlock.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 315,
+              "content_hash": "sha256:67873d6542b75b3051cf993bf911057218eca07521b63df828b8d4cdd6be9934"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/CrudButton.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 70,
+              "content_hash": "sha256:c89487c2c4178824bc1edd1122ecf8b85c4ccb0e69f45db9836f76e41134a9ca"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/DataListBlock.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 48,
+              "content_hash": "sha256:5716584aaa19a16df26f8a910c7193faa8ae71f23ac52a4003e083949ab9c520"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/FormBlock.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 127,
+              "content_hash": "sha256:e66161f993417858c7d2a159e5397fb89adec0dfeb650bea647b8d6ae1e70b24"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/LookupSelect.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 48,
+              "content_hash": "sha256:523feb8c6856e53f0e29d5a819a77b11a44d582329ac353000d445a84854a418"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/MetricCardBlock.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 70,
+              "content_hash": "sha256:f99158bcc72f32caf867d56bc8a3f87a865d41c8a6bd7ebc430e2d30cf6e667c"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/ReadAloud.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 29,
+              "content_hash": "sha256:d96307dd64fe29da5a597da4601a9a0a89cd09bd3549be5f1a45fc5f946350ca"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/TableBlock.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 77,
+              "content_hash": "sha256:959d0e9c40e3eec83cec003f24fce877c92dfd4047feeafc727c90c7bef11dd9"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/aggregate.ts",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 55,
+              "content_hash": "sha256:d3a6440992c30da1bfae9c85d38ba4afb040cf993d834b034db3b53a297d1677"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/bindingData.ts",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 399,
+              "content_hash": "sha256:36e50e614126401a9493f36cd0c1f80829cdfc1faf3be82a1e826944a52a6b50"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/dataVersion.ts",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 23,
+              "content_hash": "sha256:222fc375ce67794d3043ae7e8a96d3a0c6e85fe485bf75536f684cde597f9b8b"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/humanize.ts",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 14,
+              "content_hash": "sha256:fdd7594613755af3d28c825c74058662a8ad7f70de932fdd356ec9e2a1c65c43"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/runtime/lookup.ts",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 46,
+              "content_hash": "sha256:1bc183189071deb93c866089696136599911a797d7a84b3adaae582a00dc9d13"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/table/ColumnFilter.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 346,
+              "content_hash": "sha256:e08c85dd0f96f4ecdc3d589e9a1cf16f37a04c7f2cd0dde0e1d1ce8fbb96e727"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/table/ColumnSort.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 41,
+              "content_hash": "sha256:ecb3c72ce4ddcedacbda6ec440e85bc9e75f797b5391da866926cfbbe9a6aff1"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/table/TableComponent.css",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 70,
+              "content_hash": "sha256:8d1a300d78a686babb865636851652b9e52d2701d3fb0fc370221d8c15beadbe"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 1930,
+              "content_hash": "sha256:cf6155b170beb5a91ee36ed0ed6d0b74b623e259db63b28866f7caf4a0c9202e"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/contexts/TableContext.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 117,
+              "content_hash": "sha256:5e369e9f6fb88402f30a855413a349933ecb264903bda3ba6ec58bed095b813d"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/design.css",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 85,
+              "content_hash": "sha256:b604317968af717d3970d78944f57d40391c99a76db78b297827d2aeba74e6ee"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/index.css",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 29,
+              "content_hash": "sha256:bcbfd4cf1882bce883288c7042f1400e8e13ea526913275d1c896941d3e640da"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/index.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 17,
+              "content_hash": "sha256:9124114820611d3b2af7c6764320a6538fa86e84af2581012deb1a72a15de50c"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/pages/Books.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 142,
+              "content_hash": "sha256:13fca0fdf61e03419a19ec184124294433d5f2fca15c5f213f18a619ffd63782"
+            },
+            {
+              "start_line": 152,
+              "end_line": 193,
+              "content_hash": "sha256:e11a56179ab0e3c4a992c0a6705026d1bf7f9260f5948a56ceadd6a4e7e343ea"
+            },
+            {
+              "start_line": 204,
+              "end_line": 253,
+              "content_hash": "sha256:9f57e27ad56d88cf0401459beaedc702ec1cc44c6de822d10c44231a97d1575b"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 143,
+              "end_line": 151,
+              "content_hash": "sha256:9cb8c77dbe401be7753c853e2fcf2d0f64625d8943771b8035636ca34aff14a0"
+            },
+            {
+              "start_line": 194,
+              "end_line": 203,
+              "content_hash": "sha256:4d432e9bc0486540d293672c7ce199c995514f71102a5b6c96f3b6a594705059"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:79402053c7724da6881913f315e04592"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/pages/Dashboard.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 290,
+              "content_hash": "sha256:dac330bd6d8dcce8eecbc4ef7ceb563571355fdb30e9066a49bfdabf6d4b749c"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/pages/Librarians.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 183,
+              "content_hash": "sha256:fba6163e38c1ad6aea733a8d723504de1a31c50d96e42986b2cf1e44ecd3338f"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/pages/Loans.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 132,
+              "content_hash": "sha256:e4ea76f0b4ee86517f0479897ac6c6a4f112349146f0ad6c1c07b0481f2c443a"
+            },
+            {
+              "start_line": 156,
+              "end_line": 189,
+              "content_hash": "sha256:d516cb90d5b663837f4dfd92fba68cacb8916c6365c2dd0e3ed706a205a98c07"
+            },
+            {
+              "start_line": 191,
+              "end_line": 224,
+              "content_hash": "sha256:253b86adbf63911d5dfec0fed64f0337e4efd5cbdef86db6474cbf25ecd592bc"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        },
+        {
+          "contributor": {
+            "type": "ai",
+            "model_id": "free/MiniMaxAI/MiniMax-M3"
+          },
+          "ranges": [
+            {
+              "start_line": 133,
+              "end_line": 155,
+              "content_hash": "sha256:874614db3d3ba3b34c9e208cfb6642592bf1539d05fbf9e7ef50eff517d753d5"
+            },
+            {
+              "start_line": 190,
+              "end_line": 190,
+              "content_hash": "sha256:d412bc939a3df9903a5d68ccc0bed054d42b1fdcc046094462897e6a7f1acc4a"
+            }
+          ],
+          "related": [
+            {
+              "type": "session",
+              "url": "urn:besser:run:7fcbbddd1a9945d8a4393d653254275b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/pages/Members.tsx",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 183,
+              "content_hash": "sha256:cd56aef68457eab9a7e6c5e12b30b256e57b9e2c1cd20805dafa108d4f4a4c3c"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/src/react-app-env.d.ts",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 9,
+              "content_hash": "sha256:fd0952353637e6a2d34aa53c167f5fc0f5968bec87eae6c9a0870715882f8b9d"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/tsconfig.json",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 29,
+              "content_hash": "sha256:4b89e13060d4c38e47802e571d1c98729de0dc8806c3a4a8ef10e505270fcc1b"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "web_app/frontend/vite.config.ts",
+      "conversations": [
+        {
+          "contributor": {
+            "type": "unknown",
+            "org.besser-pearl": {
+              "kind": "generator",
+              "generator": "web_app",
+              "besser_version": "8.11.0"
+            }
+          },
+          "ranges": [
+            {
+              "start_line": 1,
+              "end_line": 14,
+              "content_hash": "sha256:f5af9e4652479e7acb2779ddc180fd386e57e912e90659793955467a5239e353"
+            }
+          ],
+          "related": [
+            {
+              "type": "generator",
+              "url": "urn:besser:generator:web_app@8.11.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "org.besser-pearl": {
+      "run_id": "f329196cbcd045c0adb694ac2a5c999b",
+      "lines": {
+        "generator": 12226,
+        "ai": 773,
+        "human": 0,
+        "unknown": 0,
+        "package_manager": 3158,
+        "ai_external": 0
+      },
+      "bytes": {
+        "generator": 445497,
+        "ai": 32351,
+        "human": 0,
+        "unknown": 0,
+        "package_manager": 107902,
+        "ai_external": 0
+      },
+      "files": {
+        "generator": 53,
+        "ai": 3,
+        "human": 0,
+        "unknown": 0,
+        "package_manager": 1,
+        "ai_external": 0,
+        "mixed": 12
+      },
+      "churn": {
+        "added": {
+          "generator": 7,
+          "ai": 37,
+          "human": 0,
+          "unknown": 0,
+          "package_manager": 0,
+          "ai_external": 0
+        },
+        "removed_from": {
+          "generator": 0,
+          "ai": 17,
+          "human": 0,
+          "unknown": 0,
+          "package_manager": 0,
+          "ai_external": 0
+        },
+        "files_added": 0,
+        "files_deleted": 0,
+        "files_modified": 6
+      },
+      "base_generator": "generate_web_app",
+      "model_id": "free/MiniMaxAI/MiniMax-M3",
+      "run": {
+        "mode": "modify",
+        "mode_reason": "edit of a previous result",
+        "base_run_id": "79402053c7724da6881913f315e04592",
+        "target": "web_app",
+        "target_decided_by": "selector",
+        "frontend_requested": true,
+        "generator": "generate_web_app",
+        "generator_id": "web_app",
+        "generators": [],
+        "input_diagrams": [
+          {
+            "diagram_type": "ClassDiagram",
+            "diagram_id": "fd5a64ab-0883-41dd-a873-c8454e901fc0",
+            "title": "Class Diagram",
+            "sha256": "sha256:6e4c8824790dbfe50e7531b3d052e053b71e20c5e26ce147ee82a0c857baf284"
+          },
+          {
+            "diagram_type": "GUINoCodeDiagram",
+            "diagram_id": "bcedcf5d-0b4f-435b-a148-3fa38b856dfe",
+            "title": "GUI Diagram",
+            "sha256": "sha256:64887b4c7e98ca53d3029632fbc116a6c834fef10cc8e26b0ef74585d20057dc"
+          }
+        ],
+        "app_name": {
+          "name": "library loans",
+          "source": "project"
+        },
+        "key_tier": "free",
+        "payer": "org",
+        "models": [
+          "free/MiniMaxAI/MiniMax-M3"
+        ],
+        "limits": {
+          "time_seconds": 2400,
+          "cost_usd": 5.0,
+          "turns": 120
+        },
+        "stopped_by": "finished",
+        "stop_message": null,
+        "outcome": "completed",
+        "outcome_before_no_change": null,
+        "warnings": [],
+        "duration_seconds": 264.8,
+        "phase_seconds": {
+          "select": 11.5,
+          "plan": 4.1,
+          "customise": 223.4,
+          "validate": 25.6
+        },
+        "estimated_cost_usd": 0.2262,
+        "counts": {
+          "turns": 48,
+          "tool_calls": 62,
+          "files_written": 0,
+          "files_edited": 6,
+          "blockers": 0,
+          "not_confirmed": 0
+        },
+        "changed_files": 6,
+        "not_verified": [],
+        "lines": {
+          "total": 16157,
+          "generator": 12226,
+          "ai": 773,
+          "human": 0,
+          "unknown": 0,
+          "package_manager": 3158,
+          "ai_external": 0,
+          "ai_this_run": 37
+        },
+        "attribution": {
+          "status": "ok",
+          "reason": null,
+          "previous_state_run_id": "79402053c7724da6881913f315e04592"
+        },
+        "besser_version": "8.11.0",
+        "besser_build": "7732389f426f7afb25ff78ccbfd3d5ee528f62df",
+        "request_chars": 1046,
+        "request_sha256": "sha256:8a2e538bfbc5d760b860d1e2ca57e86534b4dca57f3a6a7e07831e96930f6c2a",
+        "run_id": "f329196cbcd045c0adb694ac2a5c999b",
+        "started_at": "2026-12-08T14:29:41+00:00",
+        "ended_at": "2026-12-08T14:34:06+00:00",
+        "seed_source": {
+          "kind": "workspace",
+          "run_id": "79402053c7724da6881913f315e04592",
+          "commit_sha": null
+        },
+        "excluded_from_delivery": {
+          "paths": [
+            "web_app/backend/data/Class_Diagram.db",
+            "web_app/frontend/build/",
+            "web_app/frontend/node_modules/"
+          ],
+          "count": 3
+        }
+      },
+      "usage": {
+        "api_calls": 52,
+        "input_tokens": 131436,
+        "output_tokens": 19760,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 2717217,
+        "total_tokens": 2868413,
+        "estimated_cost_usd": 0.2262,
+        "billed_to_user": false,
+        "model": "free/MiniMaxAI/MiniMax-M3",
+        "pricing": {
+          "input": 0.3,
+          "output": 1.2,
+          "cache_write": 0.0,
+          "cache_read": 0.06,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "source": "route_prices",
+          "table_sha256": "sha256:8a4f7b3674c23ee9676c002c4dd6d372f2a19bf1f4326bcf0ca89a53d958caa6"
+        },
+        "cost_kind": "estimate",
+        "token_basis": "input_tokens excludes cache reads and cache writes; total_tokens is the sum of the four counters"
+      }
+    }
+  }
+}

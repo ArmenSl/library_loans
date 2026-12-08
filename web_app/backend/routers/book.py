@@ -146,7 +146,7 @@ async def create_book(book_data: BookCreate, database: Session = Depends(get_db)
                 raise HTTPException(status_code=404, detail=f"Librarian with ID {id} not found")
 
     db_book = Book(
-        author=book_data.author,        copiesAvailable=book_data.copiesAvailable,        ISBN=book_data.ISBN,        publicationYear=book_data.publicationYear,        title=book_data.title,        genre=book_data.genre        )
+        author=book_data.author,        copiesAvailable=book_data.copiesAvailable,        ISBN=book_data.ISBN,        publicationYear=book_data.publicationYear,        title=book_data.title,        genre=book_data.genre.value        )
 
     database.add(db_book)
     database.flush()
@@ -201,7 +201,7 @@ async def bulk_create_book(items: list[BookCreate], database: Session = Depends(
             # Basic validation for each item
 
             db_book = Book(
-                author=item_data.author,                copiesAvailable=item_data.copiesAvailable,                ISBN=item_data.ISBN,                publicationYear=item_data.publicationYear,                title=item_data.title,                genre=item_data.genre            )
+                author=item_data.author,                copiesAvailable=item_data.copiesAvailable,                ISBN=item_data.ISBN,                publicationYear=item_data.publicationYear,                title=item_data.title,                genre=item_data.genre.value            )
             database.add(db_book)
             database.flush()  # Get ID without committing
             created_items.append(db_book.id)
@@ -264,7 +264,7 @@ async def update_book(book_id: int, book_data: BookCreate, database: Session = D
     setattr(db_book, 'ISBN', book_data.ISBN)
     setattr(db_book, 'publicationYear', book_data.publicationYear)
     setattr(db_book, 'title', book_data.title)
-    setattr(db_book, 'genre', book_data.genre)
+    setattr(db_book, 'genre', book_data.genre.value)
     # The copies the librarian declares are the stock of the title; the copies
     # that are out on loan are not on the shelf, so they come off it.
     outstanding = count_outstanding_loans(database, db_book.id)
