@@ -71,11 +71,24 @@ class Genre(enum.Enum):
     other = "other"
 
 
+class ReservationStatus(enum.Enum):
+    pending = "pending"
+    fulfilled = "fulfilled"
+    cancelled = "cancelled"
+
+
 # The genres a book may carry. The vocabulary is fixed: a book is either a
 # novel, science, history, children's title, or none of those ("other").
 BOOK_GENRES = ("novel", "science", "history", "children", "other")
 # The genre a book gets when none is declared.
 BOOK_GENRE_DEFAULT = "other"
+
+# The states a reservation may be in. The vocabulary is fixed: a reservation
+# waits for its title ("pending"), has been handed over ("fulfilled"), or was
+# given up ("cancelled").
+RESERVATION_STATUSES = ("pending", "fulfilled", "cancelled")
+# The state a reservation gets when none is declared.
+RESERVATION_STATUS_DEFAULT = "pending"
 
 
 
@@ -144,6 +157,27 @@ class Book(Base):
         ),
     )
 
+class Reservation(Base):
+    __tablename__ = "reservation"
+    id: Mapped_[int] = mapped_column(primary_key=True)
+    reservationDate: Mapped_[dt_date] = mapped_column(Date_)
+    status: Mapped_[str] = mapped_column(
+        Text_().with_variant(String_(4000), "oracle"),
+        nullable=False,
+        default=RESERVATION_STATUS_DEFAULT,
+        server_default=RESERVATION_STATUS_DEFAULT,
+    )
+    book_id: Mapped_[int] = mapped_column(ForeignKey_("book.id"))
+    member_id: Mapped_[int] = mapped_column(ForeignKey_("member.id"))
+    __table_args__ = (
+        # Only the three states of the vocabulary are stored; the database
+        # refuses anything else, whatever the application allows through.
+        CheckConstraint_(
+            "status IN ('pending', 'fulfilled', 'cancelled')",
+            name="reservation_status_check",
+        ),
+    )
+
 
 #--- Relationships of the member table
 Member.loans: Mapped_[List_["Loan"]] = relationship("Loan", back_populates="member", foreign_keys=[Loan.member_id])
@@ -160,6 +194,14 @@ Librarian.managedBooks: Mapped_[List_["Book"]] = relationship("Book", secondary=
 #--- Relationships of the book table
 Book.loans: Mapped_[List_["Loan"]] = relationship("Loan", back_populates="book", foreign_keys=[Loan.book_id])
 Book.managers: Mapped_[List_["Librarian"]] = relationship("Librarian", secondary=managedbooks, back_populates="managedBooks")
+Book.reservation: Mapped_[List_["Reservation"]] = relationship("Reservation", back_populates="book", foreign_keys=[Reservation.book_id])
+
+#--- Relationships of the member table
+Member.reservation: Mapped_[List_["Reservation"]] = relationship("Reservation", back_populates="member", foreign_keys=[Reservation.member_id])
+
+#--- Relationships of the reservation table
+Reservation.book: Mapped_["Book"] = relationship("Book", back_populates="reservation", uselist=False, foreign_keys=[Reservation.book_id])
+Reservation.member: Mapped_["Member"] = relationship("Member", back_populates="reservation", uselist=False, foreign_keys=[Reservation.member_id])
 
 # Database connection (override the default with the DATABASE_URL environment variable)
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./data/Class_Diagram.db")  # SQLite connection

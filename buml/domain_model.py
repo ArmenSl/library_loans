@@ -25,12 +25,22 @@ Genre: Enumeration = Enumeration(
     }
 )
 
+ReservationStatus: Enumeration = Enumeration(
+    name="ReservationStatus",
+    literals={
+            EnumerationLiteral(name="pending"),
+			EnumerationLiteral(name="fulfilled"),
+			EnumerationLiteral(name="cancelled")
+    }
+)
+
 # Classes
 Person = Class(name="Person", is_abstract=True)
 Member = Class(name="Member")
 Librarian = Class(name="Librarian")
 Book = Class(name="Book")
 Loan = Class(name="Loan")
+Reservation = Class(name="Reservation")
 
 # Person class attributes and methods
 Person_name: Property = Property(name="name", type=StringType)
@@ -60,6 +70,11 @@ Loan_dueDate: Property = Property(name="dueDate", type=DateType)
 Loan_returnDate: Property = Property(name="returnDate", type=DateType, is_optional=True)
 Loan.attributes={Loan_dueDate, Loan_loanDate, Loan_returnDate}
 
+# Reservation class attributes and methods
+Reservation_reservationDate: Property = Property(name="reservationDate", type=DateType)
+Reservation_status: Property = Property(name="status", type=ReservationStatus)
+Reservation.attributes={Reservation_reservationDate, Reservation_status}
+
 # Relationships
 managedBooks: BinaryAssociation = BinaryAssociation(
     name="managedBooks",
@@ -82,6 +97,20 @@ book: BinaryAssociation = BinaryAssociation(
         Property(name="book", type=Book, multiplicity=Multiplicity(1, 1))
     }
 )
+member_1: BinaryAssociation = BinaryAssociation(
+    name="member_1",
+    ends={
+        Property(name="reservation", type=Reservation, multiplicity=Multiplicity(0, 9999)),
+        Property(name="member", type=Member, multiplicity=Multiplicity(1, 1))
+    }
+)
+book_1: BinaryAssociation = BinaryAssociation(
+    name="book_1",
+    ends={
+        Property(name="reservation", type=Reservation, multiplicity=Multiplicity(0, 9999)),
+        Property(name="book", type=Book, multiplicity=Multiplicity(1, 1))
+    }
+)
 
 # Generalizations
 gen_Member_Person = Generalization(general=Person, specific=Member)
@@ -90,8 +119,8 @@ gen_Librarian_Person = Generalization(general=Person, specific=Librarian)
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Person, Member, Librarian, Book, Loan, Genre},
-    associations={managedBooks, member, book},
+    types={Person, Member, Librarian, Book, Loan, Reservation, Genre, ReservationStatus},
+    associations={managedBooks, member, book, member_1, book_1},
     generalizations={gen_Member_Person, gen_Librarian_Person},
     metadata=None
 )

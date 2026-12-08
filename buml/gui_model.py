@@ -25,12 +25,22 @@ Genre: Enumeration = Enumeration(
     }
 )
 
+ReservationStatus: Enumeration = Enumeration(
+    name="ReservationStatus",
+    literals={
+            EnumerationLiteral(name="pending"),
+			EnumerationLiteral(name="fulfilled"),
+			EnumerationLiteral(name="cancelled")
+    }
+)
+
 # Classes
 Person = Class(name="Person", is_abstract=True)
 Member = Class(name="Member")
 Librarian = Class(name="Librarian")
 Book = Class(name="Book")
 Loan = Class(name="Loan")
+Reservation = Class(name="Reservation")
 
 # Person class attributes and methods
 Person_name: Property = Property(name="name", type=StringType)
@@ -60,6 +70,11 @@ Loan_dueDate: Property = Property(name="dueDate", type=DateType)
 Loan_returnDate: Property = Property(name="returnDate", type=DateType, is_optional=True)
 Loan.attributes={Loan_dueDate, Loan_loanDate, Loan_returnDate}
 
+# Reservation class attributes and methods
+Reservation_reservationDate: Property = Property(name="reservationDate", type=DateType)
+Reservation_status: Property = Property(name="status", type=ReservationStatus)
+Reservation.attributes={Reservation_reservationDate, Reservation_status}
+
 # Relationships
 managedBooks: BinaryAssociation = BinaryAssociation(
     name="managedBooks",
@@ -82,6 +97,20 @@ book: BinaryAssociation = BinaryAssociation(
         Property(name="book", type=Book, multiplicity=Multiplicity(1, 1))
     }
 )
+member_1: BinaryAssociation = BinaryAssociation(
+    name="member_1",
+    ends={
+        Property(name="reservation", type=Reservation, multiplicity=Multiplicity(0, 9999)),
+        Property(name="member", type=Member, multiplicity=Multiplicity(1, 1))
+    }
+)
+book_1: BinaryAssociation = BinaryAssociation(
+    name="book_1",
+    ends={
+        Property(name="reservation", type=Reservation, multiplicity=Multiplicity(0, 9999)),
+        Property(name="book", type=Book, multiplicity=Multiplicity(1, 1))
+    }
+)
 
 # Generalizations
 gen_Member_Person = Generalization(general=Person, specific=Member)
@@ -90,8 +119,8 @@ gen_Librarian_Person = Generalization(general=Person, specific=Librarian)
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Person, Member, Librarian, Book, Loan, Genre},
-    associations={managedBooks, member, book},
+    types={Person, Member, Librarian, Book, Loan, Reservation, Genre, ReservationStatus},
+    associations={managedBooks, member, book, member_1, book_1},
     generalizations={gen_Member_Person, gen_Librarian_Person},
     metadata=None
 )
@@ -127,1227 +156,469 @@ from besser.utilities.buml_code_builder.common import (
 
 # Module: GUI_Module
 
-# Screen: wrapper
-wrapper = Screen(name="wrapper", description="Dashboard", view_elements=set(), is_main_page=True, route_path="/dashboard", screen_size="Medium")
-wrapper_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_styling_pos = Position()
-wrapper_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_styling = Styling(size=wrapper_styling_size, position=wrapper_styling_pos, color=wrapper_styling_color)
-wrapper.styling = wrapper_styling
-wrapper.component_id = "page-dashboard"
-text = Text(
-    name="text",
+# Screen: i3lqxj
+i3lqxj = Screen(name="i3lqxj", description="Reservations", view_elements=set(), route_path="/reservations", screen_size="Medium")
+i3lqxj_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+i3lqxj_styling_pos = Position()
+i3lqxj_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+i3lqxj_styling = Styling(size=i3lqxj_styling_size, position=i3lqxj_styling_pos, color=i3lqxj_styling_color)
+i3lqxj.styling = i3lqxj_styling
+i3lqxj.component_id = "page-reservations"
+izgy9j = Text(
+    name="izgy9j",
     content="Library Loans Admin",
     description="Text element",
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
+    component_id="izgy9j",
+    display_order=0,
+    custom_attributes={"id": "izgy9j"}
 )
-link = Link(
-    name="link",
+i5jge7 = Link(
+    name="i5jge7",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i5jge7",
     tag_name="a",
     display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "i5jge7"}
 )
-link_2 = Link(
-    name="link_2",
+i5n2va = Link(
+    name="i5n2va",
     description="Link element",
     label="Books",
     url="/books",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i5n2va",
     tag_name="a",
     display_order=1,
-    custom_attributes={"href": "/books", "data-navigate-to": "books"}
+    custom_attributes={"href": "/books", "data-navigate-to": "books", "id": "i5n2va"}
 )
-link_3 = Link(
-    name="link_3",
+in9ant = Link(
+    name="in9ant",
     description="Link element",
     label="Members",
     url="/members",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="in9ant",
     tag_name="a",
     display_order=2,
-    custom_attributes={"href": "/members", "data-navigate-to": "members"}
+    custom_attributes={"href": "/members", "data-navigate-to": "members", "id": "in9ant"}
 )
-link_4 = Link(
-    name="link_4",
+icl3bt = Link(
+    name="icl3bt",
     description="Link element",
     label="Loans",
     url="/loans",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="icl3bt",
     tag_name="a",
     display_order=3,
-    custom_attributes={"href": "/loans", "data-navigate-to": "loans"}
+    custom_attributes={"href": "/loans", "data-navigate-to": "loans", "id": "icl3bt"}
 )
-link_5 = Link(
-    name="link_5",
+ir07so = Link(
+    name="ir07so",
     description="Link element",
     label="Librarians",
     url="/librarians",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ir07so",
     tag_name="a",
     display_order=4,
-    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians"}
+    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians", "id": "ir07so"}
 )
-component = ViewContainer(
-    name="Component",
-    description=" component",
-    view_elements={link, link_2, link_3, link_4, link_5},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
-)
-component_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component.layout = component_layout
-nav = ViewContainer(
-    name="nav",
-    description="nav container",
-    view_elements={text, component},
-    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav",
-    tag_name="nav",
-    display_order=0,
-    css_classes=["assistant-nav-header"]
-)
-nav_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav.layout = nav_layout
-h1 = Text(
-    name="h1",
-    content="Library Loans Admin",
-    description="Text element",
-    tag_name="h1",
-    display_order=0
-)
-p = Text(
-    name="p",
-    content="Operations overview",
-    description="Text element",
-    tag_name="p",
-    display_order=1,
-    css_classes=["app-kicker"]
-)
-p_2 = Text(
-    name="p_2",
-    content="Review the collection, membership and lending activity from one workspace.",
-    description="Text element",
-    tag_name="p",
-    display_order=2
-)
-a = Text(
-    name="a",
-    content="Record loan",
-    description="Text element",
+iuigwg = Link(
+    name="iuigwg",
+    description="Link element",
+    label="Reservations",
+    url="/reservations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="iuigwg",
     tag_name="a",
-    display_order=0,
-    css_classes=["app-action"],
-    custom_attributes={"href": "/loans"}
-)
-a_2 = Text(
-    name="a_2",
-    content="Manage books",
-    description="Text element",
-    tag_name="a",
-    display_order=1,
-    css_classes=["app-action", "app-action-secondary"],
-    custom_attributes={"href": "/books"}
-)
-a_3 = Text(
-    name="a_3",
-    content="Manage members",
-    description="Text element",
-    tag_name="a",
-    display_order=2,
-    css_classes=["app-action", "app-action-secondary"],
-    custom_attributes={"href": "/members"}
-)
-div = ViewContainer(
-    name="div",
-    description="div container",
-    view_elements={a, a_2, a_3},
-    component_id="container_div",
-    tag_name="div",
-    display_order=3,
-    css_classes=["app-actions"]
-)
-section = ViewContainer(
-    name="section",
-    description="section container",
-    view_elements={h1, p, p_2, div},
-    component_id="container_section",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-intro"]
-)
-h2 = Text(
-    name="h2",
-    content="Workspace",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-a_4 = Text(
-    name="a_4",
-    content="Dashboard",
-    description="Text element",
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "aria-current": "page"}
-)
-a_5 = Text(
-    name="a_5",
-    content="Books",
-    description="Text element",
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/books"}
-)
-a_6 = Text(
-    name="a_6",
-    content="Members",
-    description="Text element",
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/members"}
-)
-a_7 = Text(
-    name="a_7",
-    content="Loans",
-    description="Text element",
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/loans"}
-)
-a_8 = Text(
-    name="a_8",
-    content="Librarians",
-    description="Text element",
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/librarians"}
-)
-div_3 = ViewContainer(
-    name="div_3",
-    description="div container",
-    view_elements={a_4, a_5, a_6, a_7, a_8},
-    component_id="container_div_3",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-rail"]
-)
-p_3 = Text(
-    name="p_3",
-    content="Use the navigation to open a record table and manage its entries.",
-    description="Text element",
-    tag_name="p",
-    display_order=0
-)
-div_4 = ViewContainer(
-    name="div_4",
-    description="div container",
-    view_elements={p_3},
-    component_id="container_div_4",
-    tag_name="div",
-    display_order=1,
-    css_classes=["app-panel"]
-)
-div_2 = ViewContainer(
-    name="div_2",
-    description="div container",
-    view_elements={div_3, div_4},
-    component_id="container_div_2",
-    tag_name="div",
-    display_order=1,
-    css_classes=["app-layout"]
-)
-section_2 = ViewContainer(
-    name="section_2",
-    description="section container",
-    view_elements={h2, div_2},
-    component_id="container_section_2",
-    tag_name="section",
-    display_order=1,
-    css_classes=["app-workspace"]
-)
-h2_2 = Text(
-    name="h2_2",
-    content="Lending at a glance",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-p_4 = Text(
-    name="p_4",
-    content="Collection and loan figures below are drawn from the library records.",
-    description="Text element",
-    tag_name="p",
-    display_order=1
-)
-section_3 = ViewContainer(
-    name="section_3",
-    description="section container",
-    view_elements={h2_2, p_4},
-    component_id="container_section_3",
-    tag_name="section",
-    display_order=2,
-    css_classes=["app-feature"]
-)
-h2_3 = Text(
-    name="h2_3",
-    content="Books in the collection",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-metric_card = MetricCard(
-    name="metric_card",
-    metric_title="Book records",
-    format="number",
-    value_color="#2c3e50",
-    value_size=32,
-    show_trend=False,
-    positive_color="#27ae60",
-    negative_color="#e74c3c",
-    primary_color="#2c3e50",
-    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
-    display_order=0,
-    css_classes=["metric-card-component"],
-    custom_attributes={"metric-title": "Book records", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "format": "number", "data-source": "c0759f9c-2a20-4557-8e8a-110e8ea37410", "aggregation": "count"}
-)
-metric_card_binding = None
-try:
-    metric_card_binding = build_data_binding(domain_model, "Book", name="Book_records_binding", aggregation="count")
-except NameError:
-    pass
-metric_card.data_binding = metric_card_binding
-div_7 = ViewContainer(
-    name="div_7",
-    description="div container",
-    view_elements={metric_card},
-    component_id="container_div_7",
-    tag_name="div",
-    display_order=1,
-    css_classes=["ds-card"]
-)
-div_6 = ViewContainer(
-    name="div_6",
-    description="div container",
-    view_elements={h2_3, div_7},
-    component_id="container_div_6",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-workspace"]
-)
-h2_4 = Text(
-    name="h2_4",
-    content="Registered members",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-metric_card_2 = MetricCard(
-    name="metric_card_2",
-    metric_title="Members",
-    format="number",
-    value_color="#2c3e50",
-    value_size=32,
-    show_trend=False,
-    positive_color="#27ae60",
-    negative_color="#e74c3c",
-    primary_color="#2c3e50",
-    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
-    display_order=0,
-    css_classes=["metric-card-component"],
-    custom_attributes={"metric-title": "Members", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "format": "number", "data-source": "51de4dfc-9428-4155-9a5d-48f87576fb4e", "aggregation": "count"}
-)
-metric_card_2_binding = None
-try:
-    metric_card_2_binding = build_data_binding(domain_model, "Member", name="Members_binding", aggregation="count")
-except NameError:
-    pass
-metric_card_2.data_binding = metric_card_2_binding
-div_9 = ViewContainer(
-    name="div_9",
-    description="div container",
-    view_elements={metric_card_2},
-    component_id="container_div_9",
-    tag_name="div",
-    display_order=1,
-    css_classes=["ds-card"]
-)
-div_8 = ViewContainer(
-    name="div_8",
-    description="div container",
-    view_elements={h2_4, div_9},
-    component_id="container_div_8",
-    tag_name="div",
-    display_order=1,
-    css_classes=["app-workspace"]
-)
-div_5 = ViewContainer(
-    name="div_5",
-    description="div container",
-    view_elements={div_6, div_8},
-    component_id="container_div_5",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-grid-2"]
-)
-section_4 = ViewContainer(
-    name="section_4",
-    description="section container",
-    view_elements={div_5},
-    component_id="container_section_4",
-    tag_name="section",
-    display_order=3,
-    css_classes=["ds-section"]
-)
-available_copies_by_publication_year_series_0_binding = None
-try:
-    available_copies_by_publication_year_series_0_binding = build_data_binding(domain_model, "Book", label_field="publicationYear", data_field="copiesAvailable", name="BookDataBinding", aggregation="sum")
-except NameError:
-    pass
-available_copies_by_publication_year_series_0_styling_size = Size()
-available_copies_by_publication_year_series_0_styling_pos = Position()
-available_copies_by_publication_year_series_0_styling_color = Color(background_color="#3498db", bar_color="#3498db", color_palette="default", primary_color="#3498db")
-available_copies_by_publication_year_series_0_styling = Styling(size=available_copies_by_publication_year_series_0_styling_size, position=available_copies_by_publication_year_series_0_styling_pos, color=available_copies_by_publication_year_series_0_styling_color)
-available_copies_by_publication_year_series_0 = Series(name="Copies_available", label="Copies available", data_binding=available_copies_by_publication_year_series_0_binding, styling=available_copies_by_publication_year_series_0_styling)
-available_copies_by_publication_year = BarChart(
-    name="Available_copies_by_publication_year",
-    series=[available_copies_by_publication_year_series_0],
-    title="Available copies by publication year",
-    bar_width=30,
-    orientation="vertical",
-    show_grid=True,
-    show_legend=True,
-    show_tooltip=True,
-    stacked=False,
-    animate=True,
-    legend_position="top",
-    grid_color="#e0e0e0",
-    bar_gap=4,
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="400px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    display_order=0,
-    css_classes=["bar-chart-component"],
-    custom_attributes={"chart-title": "Available copies by publication year", "show-grid": "true", "show-legend": "true", "aggregation": "sum", "series": "[{\"name\": \"Copies available\", \"data-source\": \"c0759f9c-2a20-4557-8e8a-110e8ea37410\", \"color\": \"#3498db\", \"data\": [{\"name\": \"1999\", \"value\": 24, \"color\": null}, {\"name\": \"2005\", \"value\": 48, \"color\": null}, {\"name\": \"2018\", \"value\": 112, \"color\": null}, {\"name\": \"2021\", \"value\": 68, \"color\": null}], \"label-field\": \"4e84cf42-0051-430b-ab56-5aa9a6ae9c95\", \"data-field\": \"4a789737-9e1e-4f5a-9064-d2a8a6f24359\"}]", "bar-width": "30", "orientation": "vertical", "stacked": "false"}
-)
-div_10 = ViewContainer(
-    name="div_10",
-    description="div container",
-    view_elements={available_copies_by_publication_year},
-    component_id="container_div_10",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-card"]
-)
-section_5 = ViewContainer(
-    name="section_5",
-    description="section container",
-    view_elements={div_10},
-    component_id="container_section_5",
-    tag_name="section",
-    display_order=4,
-    css_classes=["app-workspace"]
-)
-loans_by_due_date_series_0_binding = None
-try:
-    loans_by_due_date_series_0_binding = build_data_binding(domain_model, "Loan", label_field="dueDate", name="LoanDataBinding", aggregation="count")
-except NameError:
-    pass
-loans_by_due_date_series_0_styling_size = Size()
-loans_by_due_date_series_0_styling_pos = Position()
-loans_by_due_date_series_0_styling_color = Color(background_color="#3498db", line_color="#3498db", color_palette="default", primary_color="#3498db")
-loans_by_due_date_series_0_styling = Styling(size=loans_by_due_date_series_0_styling_size, position=loans_by_due_date_series_0_styling_pos, color=loans_by_due_date_series_0_styling_color)
-loans_by_due_date_series_0 = Series(name="Loans_by_due_date", label="Loans by due date", data_binding=loans_by_due_date_series_0_binding, styling=loans_by_due_date_series_0_styling)
-loans_by_due_date = LineChart(
-    name="Loans_by_due_date",
-    series=[loans_by_due_date_series_0],
-    title="Loans by due date",
-    line_width=2,
-    show_grid=True,
-    show_legend=True,
-    show_tooltip=True,
-    curve_type="monotone",
-    animate=True,
-    legend_position="top",
-    grid_color="#e0e0e0",
-    dot_size=5,
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="400px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    display_order=0,
-    css_classes=["line-chart-component"],
-    custom_attributes={"chart-title": "Loans by due date", "show-grid": "true", "show-legend": "true", "aggregation": "count", "series": "[{\"name\": \"Loans by due date\", \"data-source\": \"bc7f3145-d636-491f-a4e1-5f48ecf2c97a\", \"color\": \"#3498db\", \"data\": [{\"name\": \"2026-12-04\", \"value\": 6, \"color\": null}, {\"name\": \"2026-12-11\", \"value\": 13, \"color\": null}, {\"name\": \"2026-12-18\", \"value\": 9, \"color\": null}, {\"name\": \"2026-12-25\", \"value\": 4, \"color\": null}], \"label-field\": \"85d9130c-375c-4e1b-88c9-08c3bf14d953\"}]", "line-width": "2", "curve-type": "monotone", "show-tooltip": "true", "animate": "true"}
-)
-div_11 = ViewContainer(
-    name="div_11",
-    description="div container",
-    view_elements={loans_by_due_date},
-    component_id="container_div_11",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-card"]
-)
-section_6 = ViewContainer(
-    name="section_6",
-    description="section container",
-    view_elements={div_11},
-    component_id="container_section_6",
-    tag_name="section",
     display_order=5,
-    css_classes=["app-workspace"]
+    custom_attributes={"href": "/reservations", "data-navigate-to": "reservations", "id": "iuigwg"}
 )
-h2_5 = Text(
-    name="h2_5",
-    content="Loan register",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-table_loan_dashboard_col_0 = FieldColumn(label="Loan date", field=Loan_loanDate)
-table_loan_dashboard_col_1 = FieldColumn(label="Due date", field=Loan_dueDate)
-table_loan_dashboard_col_2 = FieldColumn(label="Return date", field=Loan_returnDate)
-table_loan_dashboard = Table(
-    name="table_loan_dashboard",
-    title="Loan register overview",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=False,
-    columns=[table_loan_dashboard_col_0, table_loan_dashboard_col_1, table_loan_dashboard_col_2],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-loan-dashboard",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Loan register overview", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "false", "rows-per-page": "5", "data-source": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a", "columns": "[{\"field\": \"loanDate\", \"label\": \"Loan date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"dueDate\", \"label\": \"Due date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"returnDate\", \"label\": \"Return date\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-loan-dashboard", "data-method-buttons": ""}
-)
-table_loan_dashboard_binding = None
-try:
-    table_loan_dashboard_binding = build_data_binding(domain_model, "Loan", name="LoanDataBinding")
-except NameError:
-    pass
-table_loan_dashboard.data_binding = table_loan_dashboard_binding
-div_12 = ViewContainer(
-    name="div_12",
-    description="div container",
-    view_elements={table_loan_dashboard},
-    component_id="container_div_12",
-    tag_name="div",
-    display_order=1,
-    css_classes=["ds-card"]
-)
-section_7 = ViewContainer(
-    name="section_7",
-    description="section container",
-    view_elements={h2_5, div_12},
-    component_id="container_section_7",
-    tag_name="section",
-    display_order=6,
-    css_classes=["app-workspace"]
-)
-main = ViewContainer(
-    name="main",
-    description="main container",
-    view_elements={section, section_2, section_3, section_4, section_5, section_6, section_7},
-    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main",
-    tag_name="main",
-    display_order=1,
-    css_classes=["assistant-main"]
-)
-wrapper.view_elements = {nav, main}
-
-
-# Screen: wrapper_2
-wrapper_2 = Screen(name="wrapper_2", description="Books", view_elements=set(), route_path="/books", screen_size="Medium")
-wrapper_2_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_2_styling_pos = Position()
-wrapper_2_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_2_styling = Styling(size=wrapper_2_styling_size, position=wrapper_2_styling_pos, color=wrapper_2_styling_color)
-wrapper_2.styling = wrapper_2_styling
-wrapper_2.component_id = "page-books"
-text_2 = Text(
-    name="text_2",
-    content="Library Loans Admin",
-    description="Text element",
-    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
-)
-link_6 = Link(
-    name="link_6",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
-)
-link_7 = Link(
-    name="link_7",
-    description="Link element",
-    label="Books",
-    url="/books",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/books", "data-navigate-to": "books"}
-)
-link_8 = Link(
-    name="link_8",
-    description="Link element",
-    label="Members",
-    url="/members",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/members", "data-navigate-to": "members"}
-)
-link_9 = Link(
-    name="link_9",
-    description="Link element",
-    label="Loans",
-    url="/loans",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/loans", "data-navigate-to": "loans"}
-)
-link_10 = Link(
-    name="link_10",
-    description="Link element",
-    label="Librarians",
-    url="/librarians",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians"}
-)
-component_2 = ViewContainer(
-    name="Component_2",
+iwawid = ViewContainer(
+    name="iwawid",
     description=" component",
-    view_elements={link_6, link_7, link_8, link_9, link_10},
+    view_elements={i5jge7, i5n2va, in9ant, icl3bt, ir07so, iuigwg},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
+    component_id="iwawid",
+    display_order=1,
+    custom_attributes={"id": "iwawid"}
 )
-component_2_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_2.layout = component_2_layout
-nav_2 = ViewContainer(
-    name="nav_2",
+iwawid_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+iwawid.layout = iwawid_layout
+i41f7j = ViewContainer(
+    name="i41f7j",
     description="nav container",
-    view_elements={text_2, component_2},
+    view_elements={izgy9j, iwawid},
     styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_2",
+    component_id="i41f7j",
     tag_name="nav",
     display_order=0,
-    css_classes=["assistant-nav-header"]
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "i41f7j"}
 )
-nav_2_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_2.layout = nav_2_layout
-h1_2 = Text(
-    name="h1_2",
-    content="Books",
+i41f7j_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+i41f7j.layout = i41f7j_layout
+h1_6 = Text(
+    name="h1_6",
+    content="Reservations",
     description="Text element",
     tag_name="h1",
-    display_order=0
-)
-p_5 = Text(
-    name="p_5",
-    content="Collection management",
-    description="Text element",
-    tag_name="p",
-    display_order=1,
-    css_classes=["app-kicker"]
-)
-p_6 = Text(
-    name="p_6",
-    content="Maintain titles, bibliographic details and available-copy counts.",
-    description="Text element",
-    tag_name="p",
-    display_order=2
-)
-span = Text(
-    name="span",
-    content="Use Add in the table to create a book",
-    description="Text element",
-    tag_name="span",
     display_order=0,
-    css_classes=["app-chip"]
+    css_classes=["ds-heading"]
 )
-div_13 = ViewContainer(
-    name="div_13",
-    description="div container",
-    view_elements={span},
-    component_id="container_div_13",
-    tag_name="div",
-    display_order=3,
-    css_classes=["app-actions"]
-)
-section_8 = ViewContainer(
-    name="section_8",
-    description="section container",
-    view_elements={h1_2, p_5, p_6, div_13},
-    component_id="container_section_8",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-intro"]
-)
-h2_6 = Text(
-    name="h2_6",
-    content="Navigate",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-a_9 = Text(
-    name="a_9",
-    content="Dashboard",
-    description="Text element",
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard"}
-)
-a_10 = Text(
-    name="a_10",
-    content="Books",
-    description="Text element",
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/books", "aria-current": "page"}
-)
-a_11 = Text(
-    name="a_11",
-    content="Members",
-    description="Text element",
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/members"}
-)
-a_12 = Text(
-    name="a_12",
-    content="Loans",
-    description="Text element",
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/loans"}
-)
-a_13 = Text(
-    name="a_13",
-    content="Librarians",
-    description="Text element",
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/librarians"}
-)
-div_14 = ViewContainer(
-    name="div_14",
-    description="div container",
-    view_elements={a_9, a_10, a_11, a_12, a_13},
-    component_id="container_div_14",
-    tag_name="div",
-    display_order=1,
-    css_classes=["app-rail"]
-)
-section_9 = ViewContainer(
-    name="section_9",
-    description="section container",
-    view_elements={h2_6, div_14},
-    component_id="container_section_9",
-    tag_name="section",
-    display_order=1,
-    css_classes=["app-workspace"]
-)
-h2_7 = Text(
-    name="h2_7",
-    content="Collection register",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-p_7 = Text(
-    name="p_7",
-    content="Select a record to edit its details. Use the table controls to add or remove books.",
+p_17 = Text(
+    name="p_17",
+    content="Review and manage book reservations, including their reservation date and status.",
     description="Text element",
     tag_name="p",
     display_order=1
 )
-section_10 = ViewContainer(
-    name="section_10",
-    description="section container",
-    view_elements={h2_7, p_7},
-    component_id="container_section_10",
-    tag_name="section",
+th = Text(
+    name="th",
+    content="Member",
+    description="Text element",
+    tag_name="th",
+    display_order=0
+)
+th_2 = Text(
+    name="th_2",
+    content="Book",
+    description="Text element",
+    tag_name="th",
+    display_order=1
+)
+th_3 = Text(
+    name="th_3",
+    content="reservationDate",
+    description="Text element",
+    tag_name="th",
+    display_order=2
+)
+th_4 = Text(
+    name="th_4",
+    content="status",
+    description="Text element",
+    tag_name="th",
+    display_order=3
+)
+tr = ViewContainer(
+    name="tr",
+    description="tr container",
+    view_elements={th, th_2, th_3, th_4},
+    component_id="container_tr",
+    tag_name="tr",
+    display_order=0
+)
+thead = ViewContainer(
+    name="thead",
+    description="thead container",
+    view_elements={tr},
+    component_id="container_thead",
+    tag_name="thead",
+    display_order=0
+)
+td = Text(
+    name="td",
+    content="Member name",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_2 = Text(
+    name="td_2",
+    content="Book title",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_3 = Text(
+    name="td_3",
+    content="2026-04-12",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+td_4 = Text(
+    name="td_4",
+    content="pending",
+    description="Text element",
+    tag_name="td",
+    display_order=3
+)
+tr_2 = ViewContainer(
+    name="tr_2",
+    description="tr container",
+    view_elements={td, td_2, td_3, td_4},
+    component_id="container_tr_2",
+    tag_name="tr",
+    display_order=0
+)
+td_5 = Text(
+    name="td_5",
+    content="Member name",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_6 = Text(
+    name="td_6",
+    content="Book title",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_7 = Text(
+    name="td_7",
+    content="2026-04-14",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+td_8 = Text(
+    name="td_8",
+    content="fulfilled",
+    description="Text element",
+    tag_name="td",
+    display_order=3
+)
+tr_3 = ViewContainer(
+    name="tr_3",
+    description="tr container",
+    view_elements={td_5, td_6, td_7, td_8},
+    component_id="container_tr_3",
+    tag_name="tr",
+    display_order=1
+)
+td_9 = Text(
+    name="td_9",
+    content="Member name",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_10 = Text(
+    name="td_10",
+    content="Book title",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_11 = Text(
+    name="td_11",
+    content="2026-04-16",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+td_12 = Text(
+    name="td_12",
+    content="cancelled",
+    description="Text element",
+    tag_name="td",
+    display_order=3
+)
+tr_4 = ViewContainer(
+    name="tr_4",
+    description="tr container",
+    view_elements={td_9, td_10, td_11, td_12},
+    component_id="container_tr_4",
+    tag_name="tr",
+    display_order=2
+)
+td_13 = Text(
+    name="td_13",
+    content="Member name",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_14 = Text(
+    name="td_14",
+    content="Book title",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_15 = Text(
+    name="td_15",
+    content="2026-04-18",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+td_16 = Text(
+    name="td_16",
+    content="pending",
+    description="Text element",
+    tag_name="td",
+    display_order=3
+)
+tr_5 = ViewContainer(
+    name="tr_5",
+    description="tr container",
+    view_elements={td_13, td_14, td_15, td_16},
+    component_id="container_tr_5",
+    tag_name="tr",
+    display_order=3
+)
+tbody = ViewContainer(
+    name="tbody",
+    description="tbody container",
+    view_elements={tr_2, tr_3, tr_4, tr_5},
+    component_id="container_tbody",
+    tag_name="tbody",
+    display_order=1
+)
+table = ViewContainer(
+    name="table",
+    description="table component",
+    view_elements={thead, tbody},
+    tag_name="table",
+    display_order=0,
+    css_classes=["ds-table"]
+)
+component_27 = ViewContainer(
+    name="Component_27",
+    description=" component",
+    view_elements={table},
     display_order=2,
-    css_classes=["app-feature"]
-)
-table_book_books_col_0 = FieldColumn(label="Title", field=Book_title)
-table_book_books_col_1 = FieldColumn(label="Author", field=Book_author)
-table_book_books_col_2 = FieldColumn(label="ISBN", field=Book_ISBN)
-table_book_books_col_3 = FieldColumn(label="Publication year", field=Book_publicationYear)
-table_book_books_col_4 = FieldColumn(label="Copies available", field=Book_copiesAvailable)
-table_book_books = Table(
-    name="table_book_books",
-    title="Book inventory",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=True,
-    columns=[table_book_books_col_0, table_book_books_col_1, table_book_books_col_2, table_book_books_col_3, table_book_books_col_4],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-book-books",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Book inventory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "c0759f9c-2a20-4557-8e8a-110e8ea37410", "columns": "[{\"field\": \"title\", \"label\": \"Title\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"author\", \"label\": \"Author\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"ISBN\", \"label\": \"ISBN\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"publicationYear\", \"label\": \"Publication year\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"copiesAvailable\", \"label\": \"Copies available\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-book-books", "data-method-buttons": ""}
-)
-table_book_books_binding = None
-try:
-    table_book_books_binding = build_data_binding(domain_model, "Book", name="BookDataBinding")
-except NameError:
-    pass
-table_book_books.data_binding = table_book_books_binding
-div_15 = ViewContainer(
-    name="div_15",
-    description="div container",
-    view_elements={table_book_books},
-    component_id="container_div_15",
-    tag_name="div",
-    display_order=0,
     css_classes=["ds-card"]
 )
-section_11 = ViewContainer(
-    name="section_11",
+section_26 = ViewContainer(
+    name="section_26",
     description="section container",
-    view_elements={div_15},
-    component_id="container_section_11",
+    view_elements={h1_6, p_17, component_27},
+    component_id="container_section_26",
     tag_name="section",
-    display_order=3,
+    display_order=0,
     css_classes=["ds-section"]
 )
-h2_8 = Text(
-    name="h2_8",
-    content="Working with availability",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-span_2 = Text(
-    name="span_2",
-    content="Enter a whole number of zero or more for available copies. Review related lending records on the",
-    description="Text element",
-    styling=Styling(size=Size(margin_right="0.25em"), color=Color(color_palette="default")),
-    tag_name="span",
-    display_order=0
-)
-a_14 = Text(
-    name="a_14",
-    content="Loans",
-    description="Text element",
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/loans"}
-)
-span_3 = Text(
-    name="span_3",
-    content="page before removing a title.",
-    description="Text element",
-    styling=Styling(size=Size(margin_left="0.25em"), color=Color(color_palette="default")),
-    tag_name="span",
-    display_order=2
-)
-div_16 = ViewContainer(
-    name="div_16",
-    description="div container",
-    view_elements={span_2, a_14, span_3},
-    component_id="container_div_16",
-    tag_name="div",
-    display_order=1
-)
-section_12 = ViewContainer(
-    name="section_12",
-    description="section container",
-    view_elements={h2_8, div_16},
-    component_id="container_section_12",
-    tag_name="section",
-    display_order=4,
-    css_classes=["app-note"]
-)
-main_2 = ViewContainer(
-    name="main_2",
+izh3rh = ViewContainer(
+    name="izh3rh",
     description="main container",
-    view_elements={section_8, section_9, section_10, section_11, section_12},
+    view_elements={section_26},
     styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_2",
+    component_id="izh3rh",
     tag_name="main",
     display_order=1,
-    css_classes=["assistant-main"]
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "izh3rh"}
 )
-wrapper_2.view_elements = {nav_2, main_2}
+i3lqxj.view_elements = {i41f7j, izh3rh}
 
 
-# Screen: wrapper_3
-wrapper_3 = Screen(name="wrapper_3", description="Members", view_elements=set(), route_path="/members", screen_size="Medium")
-wrapper_3_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_3_styling_pos = Position()
-wrapper_3_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_3_styling = Styling(size=wrapper_3_styling_size, position=wrapper_3_styling_pos, color=wrapper_3_styling_color)
-wrapper_3.styling = wrapper_3_styling
-wrapper_3.component_id = "page-members"
-text_3 = Text(
-    name="text_3",
+# Screen: i5yr9h
+i5yr9h = Screen(name="i5yr9h", description="Loans", view_elements=set(), route_path="/loans", screen_size="Medium")
+i5yr9h_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+i5yr9h_styling_pos = Position()
+i5yr9h_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+i5yr9h_styling = Styling(size=i5yr9h_styling_size, position=i5yr9h_styling_pos, color=i5yr9h_styling_color)
+i5yr9h.styling = i5yr9h_styling
+i5yr9h.component_id = "page-loans"
+iuhk0r = Text(
+    name="iuhk0r",
     content="Library Loans Admin",
     description="Text element",
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
+    component_id="iuhk0r",
+    display_order=0,
+    custom_attributes={"id": "iuhk0r"}
 )
-link_11 = Link(
-    name="link_11",
+ipx40i = Link(
+    name="ipx40i",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ipx40i",
     tag_name="a",
     display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "ipx40i"}
 )
-link_12 = Link(
-    name="link_12",
+iakdxm = Link(
+    name="iakdxm",
     description="Link element",
     label="Books",
     url="/books",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="iakdxm",
     tag_name="a",
     display_order=1,
-    custom_attributes={"href": "/books", "data-navigate-to": "books"}
+    custom_attributes={"href": "/books", "data-navigate-to": "books", "id": "iakdxm"}
 )
-link_13 = Link(
-    name="link_13",
-    description="Link element",
-    label="Members",
-    url="/members",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/members", "data-navigate-to": "members"}
-)
-link_14 = Link(
-    name="link_14",
-    description="Link element",
-    label="Loans",
-    url="/loans",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/loans", "data-navigate-to": "loans"}
-)
-link_15 = Link(
-    name="link_15",
-    description="Link element",
-    label="Librarians",
-    url="/librarians",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians"}
-)
-component_3 = ViewContainer(
-    name="Component_3",
-    description=" component",
-    view_elements={link_11, link_12, link_13, link_14, link_15},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
-)
-component_3_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_3.layout = component_3_layout
-nav_3 = ViewContainer(
-    name="nav_3",
-    description="nav container",
-    view_elements={text_3, component_3},
-    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_3",
-    tag_name="nav",
-    display_order=0,
-    css_classes=["assistant-nav-header"]
-)
-nav_3_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_3.layout = nav_3_layout
-h1_3 = Text(
-    name="h1_3",
-    content="Members",
-    description="Text element",
-    tag_name="h1",
-    display_order=0
-)
-p_8 = Text(
-    name="p_8",
-    content="Membership register",
-    description="Text element",
-    tag_name="p",
-    display_order=1,
-    css_classes=["app-kicker"]
-)
-p_9 = Text(
-    name="p_9",
-    content="Keep contact details and membership dates together in one searchable table.",
-    description="Text element",
-    tag_name="p",
-    display_order=2
-)
-span_4 = Text(
-    name="span_4",
-    content="Use Add in the table to create a member",
-    description="Text element",
-    tag_name="span",
-    display_order=0,
-    css_classes=["app-chip"]
-)
-div_17 = ViewContainer(
-    name="div_17",
-    description="div container",
-    view_elements={span_4},
-    component_id="container_div_17",
-    tag_name="div",
-    display_order=3,
-    css_classes=["app-actions"]
-)
-section_13 = ViewContainer(
-    name="section_13",
-    description="section container",
-    view_elements={h1_3, p_8, p_9, div_17},
-    component_id="container_section_13",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-intro"]
-)
-h2_9 = Text(
-    name="h2_9",
-    content="Navigate",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-a_15 = Text(
-    name="a_15",
-    content="Dashboard",
-    description="Text element",
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard"}
-)
-a_16 = Text(
-    name="a_16",
-    content="Books",
-    description="Text element",
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/books"}
-)
-a_17 = Text(
-    name="a_17",
-    content="Members",
-    description="Text element",
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/members", "aria-current": "page"}
-)
-a_18 = Text(
-    name="a_18",
-    content="Loans",
-    description="Text element",
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/loans"}
-)
-a_19 = Text(
-    name="a_19",
-    content="Librarians",
-    description="Text element",
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/librarians"}
-)
-div_18 = ViewContainer(
-    name="div_18",
-    description="div container",
-    view_elements={a_15, a_16, a_17, a_18, a_19},
-    component_id="container_div_18",
-    tag_name="div",
-    display_order=1,
-    css_classes=["app-rail"]
-)
-section_14 = ViewContainer(
-    name="section_14",
-    description="section container",
-    view_elements={h2_9, div_18},
-    component_id="container_section_14",
-    tag_name="section",
-    display_order=1,
-    css_classes=["app-workspace"]
-)
-h2_10 = Text(
-    name="h2_10",
-    content="Membership records",
-    description="Text element",
-    tag_name="h2",
-    display_order=0
-)
-p_10 = Text(
-    name="p_10",
-    content="Add members or select an existing entry to update its contact information.",
-    description="Text element",
-    tag_name="p",
-    display_order=1
-)
-section_15 = ViewContainer(
-    name="section_15",
-    description="section container",
-    view_elements={h2_10, p_10},
-    component_id="container_section_15",
-    tag_name="section",
-    display_order=2,
-    css_classes=["app-feature"]
-)
-table_member_members_col_0 = FieldColumn(label="Name", field=Person_name)
-table_member_members_col_1 = FieldColumn(label="Email", field=Person_email)
-table_member_members_col_2 = FieldColumn(label="Membership date", field=Member_membershipDate)
-table_member_members = Table(
-    name="table_member_members",
-    title="Member directory",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=True,
-    columns=[table_member_members_col_0, table_member_members_col_1, table_member_members_col_2],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-member-members",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Member directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "51de4dfc-9428-4155-9a5d-48f87576fb4e", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"membershipDate\", \"label\": \"Membership date\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-member-members", "data-method-buttons": ""}
-)
-table_member_members_binding = None
-try:
-    table_member_members_binding = build_data_binding(domain_model, "Member", name="MemberDataBinding")
-except NameError:
-    pass
-table_member_members.data_binding = table_member_members_binding
-div_19 = ViewContainer(
-    name="div_19",
-    description="div container",
-    view_elements={table_member_members},
-    component_id="container_div_19",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-card"]
-)
-section_16 = ViewContainer(
-    name="section_16",
-    description="section container",
-    view_elements={div_19},
-    component_id="container_section_16",
-    tag_name="section",
-    display_order=3,
-    css_classes=["app-workspace"]
-)
-main_3 = ViewContainer(
-    name="main_3",
-    description="main container",
-    view_elements={section_13, section_14, section_15, section_16},
-    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_3",
-    tag_name="main",
-    display_order=1,
-    css_classes=["assistant-main"]
-)
-wrapper_3.view_elements = {nav_3, main_3}
-
-
-# Screen: wrapper_4
-wrapper_4 = Screen(name="wrapper_4", description="Loans", view_elements=set(), route_path="/loans", screen_size="Medium")
-wrapper_4_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_4_styling_pos = Position()
-wrapper_4_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_4_styling = Styling(size=wrapper_4_styling_size, position=wrapper_4_styling_pos, color=wrapper_4_styling_color)
-wrapper_4.styling = wrapper_4_styling
-wrapper_4.component_id = "page-loans"
-text_4 = Text(
-    name="text_4",
-    content="Library Loans Admin",
-    description="Text element",
-    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
-)
-link_16 = Link(
-    name="link_16",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
-)
-link_17 = Link(
-    name="link_17",
-    description="Link element",
-    label="Books",
-    url="/books",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/books", "data-navigate-to": "books"}
-)
-link_18 = Link(
-    name="link_18",
+i8vgzh = Link(
+    name="i8vgzh",
     description="Link element",
     label="Members",
     url="/members",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i8vgzh",
     tag_name="a",
     display_order=2,
-    custom_attributes={"href": "/members", "data-navigate-to": "members"}
+    custom_attributes={"href": "/members", "data-navigate-to": "members", "id": "i8vgzh"}
 )
-link_19 = Link(
-    name="link_19",
+iax9e8 = Link(
+    name="iax9e8",
     description="Link element",
     label="Loans",
     url="/loans",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="iax9e8",
     tag_name="a",
     display_order=3,
-    custom_attributes={"href": "/loans", "data-navigate-to": "loans"}
+    custom_attributes={"href": "/loans", "data-navigate-to": "loans", "id": "iax9e8"}
 )
-link_20 = Link(
-    name="link_20",
+i4mnyd = Link(
+    name="i4mnyd",
     description="Link element",
     label="Librarians",
     url="/librarians",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i4mnyd",
     tag_name="a",
     display_order=4,
-    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians"}
+    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians", "id": "i4mnyd"}
 )
-component_4 = ViewContainer(
-    name="Component_4",
+i43gsh = Link(
+    name="i43gsh",
+    description="Link element",
+    label="Reservations",
+    url="/reservations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i43gsh",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/reservations", "data-navigate-to": "reservations", "id": "i43gsh"}
+)
+il17go = ViewContainer(
+    name="il17go",
     description=" component",
-    view_elements={link_16, link_17, link_18, link_19, link_20},
+    view_elements={ipx40i, iakdxm, i8vgzh, iax9e8, i4mnyd, i43gsh},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
+    component_id="il17go",
+    display_order=1,
+    custom_attributes={"id": "il17go"}
 )
-component_4_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_4.layout = component_4_layout
-nav_4 = ViewContainer(
-    name="nav_4",
+il17go_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+il17go.layout = il17go_layout
+isojwe = ViewContainer(
+    name="isojwe",
     description="nav container",
-    view_elements={text_4, component_4},
+    view_elements={iuhk0r, il17go},
     styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_4",
+    component_id="isojwe",
     tag_name="nav",
     display_order=0,
-    css_classes=["assistant-nav-header"]
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "isojwe"}
 )
-nav_4_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_4.layout = nav_4_layout
+isojwe_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+isojwe.layout = isojwe_layout
 h1_4 = Text(
     name="h1_4",
     content="Loans",
@@ -1370,27 +641,25 @@ p_12 = Text(
     tag_name="p",
     display_order=2
 )
-span_5 = Text(
-    name="span_5",
+span_3 = Text(
+    name="span_3",
     content="Use Add in the table to record a loan",
     description="Text element",
     tag_name="span",
     display_order=0,
     css_classes=["app-chip"]
 )
-div_20 = ViewContainer(
-    name="div_20",
-    description="div container",
-    view_elements={span_5},
-    component_id="container_div_20",
-    tag_name="div",
+component_20 = ViewContainer(
+    name="Component_20",
+    description=" component",
+    view_elements={span_3},
     display_order=3,
     css_classes=["app-actions"]
 )
 section_17 = ViewContainer(
     name="section_17",
     description="section container",
-    view_elements={h1_4, p_11, p_12, div_20},
+    view_elements={h1_4, p_11, p_12, component_20},
     component_id="container_section_17",
     tag_name="section",
     display_order=0,
@@ -1443,19 +712,17 @@ a_24 = Text(
     display_order=4,
     custom_attributes={"href": "/librarians"}
 )
-div_21 = ViewContainer(
-    name="div_21",
-    description="div container",
+component_21 = ViewContainer(
+    name="Component_21",
+    description=" component",
     view_elements={a_20, a_21, a_22, a_23, a_24},
-    component_id="container_div_21",
-    tag_name="div",
     display_order=1,
     css_classes=["app-rail"]
 )
 section_18 = ViewContainer(
     name="section_18",
     description="section container",
-    view_elements={h2_11, div_21},
+    view_elements={h2_11, component_21},
     component_id="container_section_18",
     tag_name="section",
     display_order=1,
@@ -1490,17 +757,17 @@ table_loan_loans_col_2 = FieldColumn(label="Return date", field=Loan_returnDate)
 table_loan_loans = Table(
     name="table_loan_loans",
     title="Loan records",
+    primary_color="#2c3e50",
     show_header=True,
     striped_rows=False,
     show_pagination=True,
     rows_per_page=5,
     action_buttons=True,
     columns=[table_loan_loans_col_0, table_loan_loans_col_1, table_loan_loans_col_2],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
     component_id="table-loan-loans",
     display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Loan records", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a", "columns": "[{\"field\": \"loanDate\", \"label\": \"Loan date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"dueDate\", \"label\": \"Due date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"returnDate\", \"label\": \"Return date\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-loan-loans", "data-method-buttons": ""}
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Loan records", "data-source": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"loanDate\", \"label\": \"Loan date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"dueDate\", \"label\": \"Due date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"returnDate\", \"label\": \"Return date\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-loan-loans", "data-method-buttons": ""}
 )
 table_loan_loans_binding = None
 try:
@@ -1508,19 +775,17 @@ try:
 except NameError:
     pass
 table_loan_loans.data_binding = table_loan_loans_binding
-div_22 = ViewContainer(
-    name="div_22",
-    description="div container",
+component_22 = ViewContainer(
+    name="Component_22",
+    description=" component",
     view_elements={table_loan_loans},
-    component_id="container_div_22",
-    tag_name="div",
     display_order=0,
     css_classes=["ds-card"]
 )
 section_20 = ViewContainer(
     name="section_20",
     description="section container",
-    view_elements={div_22},
+    view_elements={component_22},
     component_id="container_section_20",
     tag_name="section",
     display_order=3,
@@ -1533,13 +798,15 @@ h2_13 = Text(
     tag_name="h2",
     display_order=0
 )
-span_6 = Text(
-    name="span_6",
+ip9fc2 = Text(
+    name="ip9fc2",
     content="A blank return date indicates that no return has been recorded. Select a loan in the table to edit its dates; consult",
     description="Text element",
     styling=Styling(size=Size(margin_right="0.25em"), color=Color(color_palette="default")),
+    component_id="ip9fc2",
     tag_name="span",
-    display_order=0
+    display_order=0,
+    custom_attributes={"id": "ip9fc2"}
 )
 a_25 = Text(
     name="a_25",
@@ -1549,130 +816,1323 @@ a_25 = Text(
     display_order=1,
     custom_attributes={"href": "/books"}
 )
-span_7 = Text(
-    name="span_7",
+ioe519 = Text(
+    name="ioe519",
     content="for available copies.",
     description="Text element",
     styling=Styling(size=Size(margin_left="0.25em"), color=Color(color_palette="default")),
+    component_id="ioe519",
     tag_name="span",
-    display_order=2
+    display_order=2,
+    custom_attributes={"id": "ioe519"}
 )
-div_23 = ViewContainer(
-    name="div_23",
-    description="div container",
-    view_elements={span_6, a_25, span_7},
-    component_id="container_div_23",
-    tag_name="div",
+component_23 = ViewContainer(
+    name="Component_23",
+    description=" component",
+    view_elements={ip9fc2, a_25, ioe519},
     display_order=1
 )
 section_21 = ViewContainer(
     name="section_21",
     description="section container",
-    view_elements={h2_13, div_23},
+    view_elements={h2_13, component_23},
     component_id="container_section_21",
     tag_name="section",
     display_order=4,
     css_classes=["app-note"]
 )
-main_4 = ViewContainer(
-    name="main_4",
+idu0hk = ViewContainer(
+    name="idu0hk",
     description="main container",
     view_elements={section_17, section_18, section_19, section_20, section_21},
     styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_4",
+    component_id="idu0hk",
     tag_name="main",
     display_order=1,
-    css_classes=["assistant-main"]
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "idu0hk"}
 )
-wrapper_4.view_elements = {nav_4, main_4}
+i5yr9h.view_elements = {isojwe, idu0hk}
 
 
-# Screen: wrapper_5
-wrapper_5 = Screen(name="wrapper_5", description="Librarians", view_elements=set(), route_path="/librarians", screen_size="Medium")
-wrapper_5_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_5_styling_pos = Position()
-wrapper_5_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_5_styling = Styling(size=wrapper_5_styling_size, position=wrapper_5_styling_pos, color=wrapper_5_styling_color)
-wrapper_5.styling = wrapper_5_styling
-wrapper_5.component_id = "page-librarians"
-text_5 = Text(
-    name="text_5",
+# Screen: iihet
+iihet = Screen(name="iihet", description="Dashboard", view_elements=set(), is_main_page=True, route_path="/dashboard", screen_size="Medium")
+iihet_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+iihet_styling_pos = Position()
+iihet_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+iihet_styling = Styling(size=iihet_styling_size, position=iihet_styling_pos, color=iihet_styling_color)
+iihet.styling = iihet_styling
+iihet.component_id = "page-dashboard"
+i75u7 = Text(
+    name="i75u7",
     content="Library Loans Admin",
     description="Text element",
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
+    component_id="i75u7",
+    display_order=0,
+    custom_attributes={"id": "i75u7"}
 )
-link_21 = Link(
-    name="link_21",
+iyc9f = Link(
+    name="iyc9f",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="iyc9f",
     tag_name="a",
     display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "iyc9f"}
 )
-link_22 = Link(
-    name="link_22",
+ietqr = Link(
+    name="ietqr",
     description="Link element",
     label="Books",
     url="/books",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ietqr",
     tag_name="a",
     display_order=1,
-    custom_attributes={"href": "/books", "data-navigate-to": "books"}
+    custom_attributes={"href": "/books", "data-navigate-to": "books", "id": "ietqr"}
 )
-link_23 = Link(
-    name="link_23",
+ilpym = Link(
+    name="ilpym",
     description="Link element",
     label="Members",
     url="/members",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ilpym",
     tag_name="a",
     display_order=2,
-    custom_attributes={"href": "/members", "data-navigate-to": "members"}
+    custom_attributes={"href": "/members", "data-navigate-to": "members", "id": "ilpym"}
 )
-link_24 = Link(
-    name="link_24",
+ix4fj = Link(
+    name="ix4fj",
     description="Link element",
     label="Loans",
     url="/loans",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ix4fj",
     tag_name="a",
     display_order=3,
-    custom_attributes={"href": "/loans", "data-navigate-to": "loans"}
+    custom_attributes={"href": "/loans", "data-navigate-to": "loans", "id": "ix4fj"}
 )
-link_25 = Link(
-    name="link_25",
+i0j3d = Link(
+    name="i0j3d",
     description="Link element",
     label="Librarians",
     url="/librarians",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i0j3d",
     tag_name="a",
     display_order=4,
-    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians"}
+    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians", "id": "i0j3d"}
+)
+i5dj1 = Link(
+    name="i5dj1",
+    description="Link element",
+    label="Reservations",
+    url="/reservations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i5dj1",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/reservations", "data-navigate-to": "reservations", "id": "i5dj1"}
+)
+i6bvj = ViewContainer(
+    name="i6bvj",
+    description=" component",
+    view_elements={iyc9f, ietqr, ilpym, ix4fj, i0j3d, i5dj1},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="i6bvj",
+    display_order=1,
+    custom_attributes={"id": "i6bvj"}
+)
+i6bvj_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+i6bvj.layout = i6bvj_layout
+iar5l = ViewContainer(
+    name="iar5l",
+    description="nav container",
+    view_elements={i75u7, i6bvj},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="iar5l",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "iar5l"}
+)
+iar5l_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+iar5l.layout = iar5l_layout
+h1 = Text(
+    name="h1",
+    content="Library Loans Admin",
+    description="Text element",
+    tag_name="h1",
+    display_order=0
+)
+p = Text(
+    name="p",
+    content="Operations overview",
+    description="Text element",
+    tag_name="p",
+    display_order=1,
+    css_classes=["app-kicker"]
+)
+p_2 = Text(
+    name="p_2",
+    content="Review the collection, membership and lending activity from one workspace.",
+    description="Text element",
+    tag_name="p",
+    display_order=2
+)
+a = Text(
+    name="a",
+    content="Record loan",
+    description="Text element",
+    tag_name="a",
+    display_order=0,
+    css_classes=["app-action"],
+    custom_attributes={"href": "/loans"}
+)
+a_2 = Text(
+    name="a_2",
+    content="Manage books",
+    description="Text element",
+    tag_name="a",
+    display_order=1,
+    css_classes=["app-action", "app-action-secondary"],
+    custom_attributes={"href": "/books"}
+)
+a_3 = Text(
+    name="a_3",
+    content="Manage members",
+    description="Text element",
+    tag_name="a",
+    display_order=2,
+    css_classes=["app-action", "app-action-secondary"],
+    custom_attributes={"href": "/members"}
+)
+component = ViewContainer(
+    name="Component",
+    description=" component",
+    view_elements={a, a_2, a_3},
+    display_order=3,
+    css_classes=["app-actions"]
+)
+section = ViewContainer(
+    name="section",
+    description="section container",
+    view_elements={h1, p, p_2, component},
+    component_id="container_section",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-intro"]
+)
+h2 = Text(
+    name="h2",
+    content="Workspace",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+a_4 = Text(
+    name="a_4",
+    content="Dashboard",
+    description="Text element",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "aria-current": "page"}
+)
+a_5 = Text(
+    name="a_5",
+    content="Books",
+    description="Text element",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/books"}
+)
+a_6 = Text(
+    name="a_6",
+    content="Members",
+    description="Text element",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/members"}
+)
+a_7 = Text(
+    name="a_7",
+    content="Loans",
+    description="Text element",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/loans"}
+)
+a_8 = Text(
+    name="a_8",
+    content="Librarians",
+    description="Text element",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/librarians"}
+)
+component_3 = ViewContainer(
+    name="Component_3",
+    description=" component",
+    view_elements={a_4, a_5, a_6, a_7, a_8},
+    display_order=0,
+    css_classes=["app-rail"]
+)
+p_3 = Text(
+    name="p_3",
+    content="Use the navigation to open a record table and manage its entries.",
+    description="Text element",
+    tag_name="p",
+    display_order=0
+)
+component_4 = ViewContainer(
+    name="Component_4",
+    description=" component",
+    view_elements={p_3},
+    display_order=1,
+    css_classes=["app-panel"]
+)
+component_2 = ViewContainer(
+    name="Component_2",
+    description=" component",
+    view_elements={component_3, component_4},
+    display_order=1,
+    css_classes=["app-layout"]
+)
+section_2 = ViewContainer(
+    name="section_2",
+    description="section container",
+    view_elements={h2, component_2},
+    component_id="container_section_2",
+    tag_name="section",
+    display_order=1,
+    css_classes=["app-workspace"]
+)
+h2_2 = Text(
+    name="h2_2",
+    content="Lending at a glance",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+p_4 = Text(
+    name="p_4",
+    content="Collection and loan figures below are drawn from the library records.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+section_3 = ViewContainer(
+    name="section_3",
+    description="section container",
+    view_elements={h2_2, p_4},
+    component_id="container_section_3",
+    tag_name="section",
+    display_order=2,
+    css_classes=["app-feature"]
+)
+h2_3 = Text(
+    name="h2_3",
+    content="Books in the collection",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+ieon7 = MetricCard(
+    name="ieon7",
+    metric_title="Book records",
+    format="number",
+    value_color="#2c3e50",
+    value_size=32,
+    show_trend=False,
+    positive_color="#27ae60",
+    negative_color="#e74c3c",
+    primary_color="#2c3e50",
+    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
+    component_id="ieon7",
+    display_order=0,
+    css_classes=["metric-card-component"],
+    custom_attributes={"metric-title": "Book records", "data-source": "c0759f9c-2a20-4557-8e8a-110e8ea37410", "data-field": "", "aggregation": "count", "data-endpoint": "", "format": "number", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "id": "ieon7"}
+)
+ieon7_binding = None
+try:
+    ieon7_binding = build_data_binding(domain_model, "Book", name="Book_records_binding", aggregation="count")
+except NameError:
+    pass
+ieon7.data_binding = ieon7_binding
+component_7 = ViewContainer(
+    name="Component_7",
+    description=" component",
+    view_elements={ieon7},
+    display_order=1,
+    css_classes=["ds-card"]
+)
+component_6 = ViewContainer(
+    name="Component_6",
+    description=" component",
+    view_elements={h2_3, component_7},
+    display_order=0,
+    css_classes=["app-workspace"]
+)
+h2_4 = Text(
+    name="h2_4",
+    content="Registered members",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+i4dtu = MetricCard(
+    name="i4dtu",
+    metric_title="Members",
+    format="number",
+    value_color="#2c3e50",
+    value_size=32,
+    show_trend=False,
+    positive_color="#27ae60",
+    negative_color="#e74c3c",
+    primary_color="#2c3e50",
+    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
+    component_id="i4dtu",
+    display_order=0,
+    css_classes=["metric-card-component"],
+    custom_attributes={"metric-title": "Members", "data-source": "51de4dfc-9428-4155-9a5d-48f87576fb4e", "data-field": "", "aggregation": "count", "data-endpoint": "", "format": "number", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "id": "i4dtu"}
+)
+i4dtu_binding = None
+try:
+    i4dtu_binding = build_data_binding(domain_model, "Member", name="Members_binding", aggregation="count")
+except NameError:
+    pass
+i4dtu.data_binding = i4dtu_binding
+component_9 = ViewContainer(
+    name="Component_9",
+    description=" component",
+    view_elements={i4dtu},
+    display_order=1,
+    css_classes=["ds-card"]
+)
+component_8 = ViewContainer(
+    name="Component_8",
+    description=" component",
+    view_elements={h2_4, component_9},
+    display_order=1,
+    css_classes=["app-workspace"]
 )
 component_5 = ViewContainer(
     name="Component_5",
     description=" component",
-    view_elements={link_21, link_22, link_23, link_24, link_25},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
+    view_elements={component_6, component_8},
+    display_order=0,
+    css_classes=["ds-grid-2"]
 )
-component_5_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_5.layout = component_5_layout
-nav_5 = ViewContainer(
-    name="nav_5",
+section_4 = ViewContainer(
+    name="section_4",
+    description="section container",
+    view_elements={component_5},
+    component_id="container_section_4",
+    tag_name="section",
+    display_order=3,
+    css_classes=["ds-section"]
+)
+igckw_series_0_binding = None
+try:
+    igckw_series_0_binding = build_data_binding(domain_model, "Book", label_field="publicationYear", data_field="copiesAvailable", name="BookDataBinding", aggregation="sum")
+except NameError:
+    pass
+igckw_series_0_styling_size = Size()
+igckw_series_0_styling_pos = Position()
+igckw_series_0_styling_color = Color(background_color="#3498db", bar_color="#3498db", color_palette="default", primary_color="#3498db")
+igckw_series_0_styling = Styling(size=igckw_series_0_styling_size, position=igckw_series_0_styling_pos, color=igckw_series_0_styling_color)
+igckw_series_0 = Series(name="Copies_available", label="Copies available", data_binding=igckw_series_0_binding, styling=igckw_series_0_styling)
+igckw = BarChart(
+    name="igckw",
+    series=[igckw_series_0],
+    title="Available copies by publication year",
+    bar_width=30,
+    orientation="vertical",
+    show_grid=True,
+    show_legend=True,
+    show_tooltip=True,
+    stacked=False,
+    animate=True,
+    legend_position="top",
+    grid_color="#e0e0e0",
+    bar_gap=4,
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="400px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    component_id="igckw",
+    display_order=0,
+    css_classes=["bar-chart-component"],
+    custom_attributes={"chart-title": "Available copies by publication year", "data-endpoint": "", "bar-width": "30", "orientation": "vertical", "show-grid": "true", "show-legend": "true", "stacked": "false", "series": "[{\"name\": \"Copies available\", \"data-source\": \"c0759f9c-2a20-4557-8e8a-110e8ea37410\", \"color\": \"#3498db\", \"data\": [{\"name\": \"1999\", \"value\": 24, \"color\": null}, {\"name\": \"2005\", \"value\": 48, \"color\": null}, {\"name\": \"2018\", \"value\": 112, \"color\": null}, {\"name\": \"2021\", \"value\": 68, \"color\": null}], \"label-field\": \"4e84cf42-0051-430b-ab56-5aa9a6ae9c95\", \"data-field\": \"4a789737-9e1e-4f5a-9064-d2a8a6f24359\"}]", "aggregation": "sum", "id": "igckw"}
+)
+component_10 = ViewContainer(
+    name="Component_10",
+    description=" component",
+    view_elements={igckw},
+    display_order=0,
+    css_classes=["ds-card"]
+)
+section_5 = ViewContainer(
+    name="section_5",
+    description="section container",
+    view_elements={component_10},
+    component_id="container_section_5",
+    tag_name="section",
+    display_order=4,
+    css_classes=["app-workspace"]
+)
+i376u_series_0_binding = None
+try:
+    i376u_series_0_binding = build_data_binding(domain_model, "Loan", label_field="dueDate", name="LoanDataBinding", aggregation="count")
+except NameError:
+    pass
+i376u_series_0_styling_size = Size()
+i376u_series_0_styling_pos = Position()
+i376u_series_0_styling_color = Color(background_color="#3498db", line_color="#3498db", color_palette="default", primary_color="#3498db")
+i376u_series_0_styling = Styling(size=i376u_series_0_styling_size, position=i376u_series_0_styling_pos, color=i376u_series_0_styling_color)
+i376u_series_0 = Series(name="Loans_by_due_date", label="Loans by due date", data_binding=i376u_series_0_binding, styling=i376u_series_0_styling)
+i376u = LineChart(
+    name="i376u",
+    series=[i376u_series_0],
+    title="Loans by due date",
+    line_width=2,
+    show_grid=True,
+    show_legend=True,
+    show_tooltip=True,
+    curve_type="monotone",
+    animate=True,
+    legend_position="top",
+    grid_color="#e0e0e0",
+    dot_size=5,
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="400px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    component_id="i376u",
+    display_order=0,
+    css_classes=["line-chart-component"],
+    custom_attributes={"chart-title": "Loans by due date", "aggregation": "count", "data-endpoint": "", "line-width": "2", "show-grid": "true", "show-legend": "true", "show-tooltip": "true", "curve-type": "monotone", "animate": "true", "series": "[{\"name\": \"Loans by due date\", \"data-source\": \"bc7f3145-d636-491f-a4e1-5f48ecf2c97a\", \"color\": \"#3498db\", \"data\": [{\"name\": \"2026-12-04\", \"value\": 6, \"color\": null}, {\"name\": \"2026-12-11\", \"value\": 13, \"color\": null}, {\"name\": \"2026-12-18\", \"value\": 9, \"color\": null}, {\"name\": \"2026-12-25\", \"value\": 4, \"color\": null}], \"label-field\": \"85d9130c-375c-4e1b-88c9-08c3bf14d953\"}]", "id": "i376u"}
+)
+component_11 = ViewContainer(
+    name="Component_11",
+    description=" component",
+    view_elements={i376u},
+    display_order=0,
+    css_classes=["ds-card"]
+)
+section_6 = ViewContainer(
+    name="section_6",
+    description="section container",
+    view_elements={component_11},
+    component_id="container_section_6",
+    tag_name="section",
+    display_order=5,
+    css_classes=["app-workspace"]
+)
+h2_5 = Text(
+    name="h2_5",
+    content="Loan register",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+table_loan_dashboard_col_0 = FieldColumn(label="Loan date", field=Loan_loanDate)
+table_loan_dashboard_col_1 = FieldColumn(label="Due date", field=Loan_dueDate)
+table_loan_dashboard_col_2 = FieldColumn(label="Return date", field=Loan_returnDate)
+table_loan_dashboard = Table(
+    name="table_loan_dashboard",
+    title="Loan register overview",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=False,
+    columns=[table_loan_dashboard_col_0, table_loan_dashboard_col_1, table_loan_dashboard_col_2],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-loan-dashboard",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Loan register overview", "data-source": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "false", "columns": "[{\"field\": \"loanDate\", \"label\": \"Loan date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"dueDate\", \"label\": \"Due date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"returnDate\", \"label\": \"Return date\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-loan-dashboard", "data-method-buttons": ""}
+)
+table_loan_dashboard_binding = None
+try:
+    table_loan_dashboard_binding = build_data_binding(domain_model, "Loan", name="LoanDataBinding")
+except NameError:
+    pass
+table_loan_dashboard.data_binding = table_loan_dashboard_binding
+component_12 = ViewContainer(
+    name="Component_12",
+    description=" component",
+    view_elements={table_loan_dashboard},
+    display_order=1,
+    css_classes=["ds-card"]
+)
+section_7 = ViewContainer(
+    name="section_7",
+    description="section container",
+    view_elements={h2_5, component_12},
+    component_id="container_section_7",
+    tag_name="section",
+    display_order=6,
+    css_classes=["app-workspace"]
+)
+ibfnv = ViewContainer(
+    name="ibfnv",
+    description="main container",
+    view_elements={section, section_2, section_3, section_4, section_5, section_6, section_7},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="ibfnv",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "ibfnv"}
+)
+iihet.view_elements = {iar5l, ibfnv}
+
+
+# Screen: ipteg
+ipteg = Screen(name="ipteg", description="Books", view_elements=set(), route_path="/books", screen_size="Medium")
+ipteg_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+ipteg_styling_pos = Position()
+ipteg_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+ipteg_styling = Styling(size=ipteg_styling_size, position=ipteg_styling_pos, color=ipteg_styling_color)
+ipteg.styling = ipteg_styling
+ipteg.component_id = "page-books"
+ikizj = Text(
+    name="ikizj",
+    content="Library Loans Admin",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
+    component_id="ikizj",
+    display_order=0,
+    custom_attributes={"id": "ikizj"}
+)
+icu8j = Link(
+    name="icu8j",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="icu8j",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "icu8j"}
+)
+ia76i = Link(
+    name="ia76i",
+    description="Link element",
+    label="Books",
+    url="/books",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="ia76i",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/books", "data-navigate-to": "books", "id": "ia76i"}
+)
+ieq4f = Link(
+    name="ieq4f",
+    description="Link element",
+    label="Members",
+    url="/members",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ieq4f",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/members", "data-navigate-to": "members", "id": "ieq4f"}
+)
+io4n3 = Link(
+    name="io4n3",
+    description="Link element",
+    label="Loans",
+    url="/loans",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="io4n3",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/loans", "data-navigate-to": "loans", "id": "io4n3"}
+)
+ild5v = Link(
+    name="ild5v",
+    description="Link element",
+    label="Librarians",
+    url="/librarians",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ild5v",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians", "id": "ild5v"}
+)
+ire28 = Link(
+    name="ire28",
+    description="Link element",
+    label="Reservations",
+    url="/reservations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ire28",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/reservations", "data-navigate-to": "reservations", "id": "ire28"}
+)
+iy458 = ViewContainer(
+    name="iy458",
+    description=" component",
+    view_elements={icu8j, ia76i, ieq4f, io4n3, ild5v, ire28},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="iy458",
+    display_order=1,
+    custom_attributes={"id": "iy458"}
+)
+iy458_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+iy458.layout = iy458_layout
+i17dl = ViewContainer(
+    name="i17dl",
     description="nav container",
-    view_elements={text_5, component_5},
+    view_elements={ikizj, iy458},
     styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_5",
+    component_id="i17dl",
     tag_name="nav",
     display_order=0,
-    css_classes=["assistant-nav-header"]
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "i17dl"}
 )
-nav_5_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_5.layout = nav_5_layout
+i17dl_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+i17dl.layout = i17dl_layout
+h1_2 = Text(
+    name="h1_2",
+    content="Books",
+    description="Text element",
+    tag_name="h1",
+    display_order=0
+)
+p_5 = Text(
+    name="p_5",
+    content="Collection management",
+    description="Text element",
+    tag_name="p",
+    display_order=1,
+    css_classes=["app-kicker"]
+)
+p_6 = Text(
+    name="p_6",
+    content="Maintain titles, bibliographic details and available-copy counts.",
+    description="Text element",
+    tag_name="p",
+    display_order=2
+)
+span = Text(
+    name="span",
+    content="Use Add in the table to create a book",
+    description="Text element",
+    tag_name="span",
+    display_order=0,
+    css_classes=["app-chip"]
+)
+component_13 = ViewContainer(
+    name="Component_13",
+    description=" component",
+    view_elements={span},
+    display_order=3,
+    css_classes=["app-actions"]
+)
+section_8 = ViewContainer(
+    name="section_8",
+    description="section container",
+    view_elements={h1_2, p_5, p_6, component_13},
+    component_id="container_section_8",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-intro"]
+)
+h2_6 = Text(
+    name="h2_6",
+    content="Navigate",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+a_9 = Text(
+    name="a_9",
+    content="Dashboard",
+    description="Text element",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard"}
+)
+a_10 = Text(
+    name="a_10",
+    content="Books",
+    description="Text element",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/books", "aria-current": "page"}
+)
+a_11 = Text(
+    name="a_11",
+    content="Members",
+    description="Text element",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/members"}
+)
+a_12 = Text(
+    name="a_12",
+    content="Loans",
+    description="Text element",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/loans"}
+)
+a_13 = Text(
+    name="a_13",
+    content="Librarians",
+    description="Text element",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/librarians"}
+)
+component_14 = ViewContainer(
+    name="Component_14",
+    description=" component",
+    view_elements={a_9, a_10, a_11, a_12, a_13},
+    display_order=1,
+    css_classes=["app-rail"]
+)
+section_9 = ViewContainer(
+    name="section_9",
+    description="section container",
+    view_elements={h2_6, component_14},
+    component_id="container_section_9",
+    tag_name="section",
+    display_order=1,
+    css_classes=["app-workspace"]
+)
+h2_7 = Text(
+    name="h2_7",
+    content="Collection register",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+p_7 = Text(
+    name="p_7",
+    content="Select a record to edit its details. Use the table controls to add or remove books.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+section_10 = ViewContainer(
+    name="section_10",
+    description="section container",
+    view_elements={h2_7, p_7},
+    component_id="container_section_10",
+    tag_name="section",
+    display_order=2,
+    css_classes=["app-feature"]
+)
+table_book_books_col_0 = FieldColumn(label="Title", field=Book_title)
+table_book_books_col_1 = FieldColumn(label="Author", field=Book_author)
+table_book_books_col_2 = FieldColumn(label="ISBN", field=Book_ISBN)
+table_book_books_col_3 = FieldColumn(label="Publication year", field=Book_publicationYear)
+table_book_books_col_4 = FieldColumn(label="Copies available", field=Book_copiesAvailable)
+table_book_books = Table(
+    name="table_book_books",
+    title="Book inventory",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=True,
+    columns=[table_book_books_col_0, table_book_books_col_1, table_book_books_col_2, table_book_books_col_3, table_book_books_col_4],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-book-books",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Book inventory", "data-source": "c0759f9c-2a20-4557-8e8a-110e8ea37410", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"title\", \"label\": \"Title\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"author\", \"label\": \"Author\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"ISBN\", \"label\": \"ISBN\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"publicationYear\", \"label\": \"Publication year\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"copiesAvailable\", \"label\": \"Copies available\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-book-books", "data-method-buttons": ""}
+)
+table_book_books_binding = None
+try:
+    table_book_books_binding = build_data_binding(domain_model, "Book", name="BookDataBinding")
+except NameError:
+    pass
+table_book_books.data_binding = table_book_books_binding
+component_15 = ViewContainer(
+    name="Component_15",
+    description=" component",
+    view_elements={table_book_books},
+    display_order=0,
+    css_classes=["ds-card"]
+)
+section_11 = ViewContainer(
+    name="section_11",
+    description="section container",
+    view_elements={component_15},
+    component_id="container_section_11",
+    tag_name="section",
+    display_order=3,
+    css_classes=["ds-section"]
+)
+h2_8 = Text(
+    name="h2_8",
+    content="Working with availability",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+i072tb = Text(
+    name="i072tb",
+    content="Enter a whole number of zero or more for available copies. Review related lending records on the",
+    description="Text element",
+    styling=Styling(size=Size(margin_right="0.25em"), color=Color(color_palette="default")),
+    component_id="i072tb",
+    tag_name="span",
+    display_order=0,
+    custom_attributes={"id": "i072tb"}
+)
+a_14 = Text(
+    name="a_14",
+    content="Loans",
+    description="Text element",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/loans"}
+)
+i69elc = Text(
+    name="i69elc",
+    content="page before removing a title.",
+    description="Text element",
+    styling=Styling(size=Size(margin_left="0.25em"), color=Color(color_palette="default")),
+    component_id="i69elc",
+    tag_name="span",
+    display_order=2,
+    custom_attributes={"id": "i69elc"}
+)
+component_16 = ViewContainer(
+    name="Component_16",
+    description=" component",
+    view_elements={i072tb, a_14, i69elc},
+    display_order=1
+)
+section_12 = ViewContainer(
+    name="section_12",
+    description="section container",
+    view_elements={h2_8, component_16},
+    component_id="container_section_12",
+    tag_name="section",
+    display_order=4,
+    css_classes=["app-note"]
+)
+iz1ch = ViewContainer(
+    name="iz1ch",
+    description="main container",
+    view_elements={section_8, section_9, section_10, section_11, section_12},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="iz1ch",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "iz1ch"}
+)
+ipteg.view_elements = {i17dl, iz1ch}
+
+
+# Screen: iuakfg
+iuakfg = Screen(name="iuakfg", description="Members", view_elements=set(), route_path="/members", screen_size="Medium")
+iuakfg_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+iuakfg_styling_pos = Position()
+iuakfg_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+iuakfg_styling = Styling(size=iuakfg_styling_size, position=iuakfg_styling_pos, color=iuakfg_styling_color)
+iuakfg.styling = iuakfg_styling
+iuakfg.component_id = "page-members"
+imzcc6 = Text(
+    name="imzcc6",
+    content="Library Loans Admin",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
+    component_id="imzcc6",
+    display_order=0,
+    custom_attributes={"id": "imzcc6"}
+)
+invj4u = Link(
+    name="invj4u",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="invj4u",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "invj4u"}
+)
+ixowch = Link(
+    name="ixowch",
+    description="Link element",
+    label="Books",
+    url="/books",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ixowch",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/books", "data-navigate-to": "books", "id": "ixowch"}
+)
+ivaz59 = Link(
+    name="ivaz59",
+    description="Link element",
+    label="Members",
+    url="/members",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="ivaz59",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/members", "data-navigate-to": "members", "id": "ivaz59"}
+)
+iyrs1n = Link(
+    name="iyrs1n",
+    description="Link element",
+    label="Loans",
+    url="/loans",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="iyrs1n",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/loans", "data-navigate-to": "loans", "id": "iyrs1n"}
+)
+idz273 = Link(
+    name="idz273",
+    description="Link element",
+    label="Librarians",
+    url="/librarians",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="idz273",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians", "id": "idz273"}
+)
+ivn9rx = Link(
+    name="ivn9rx",
+    description="Link element",
+    label="Reservations",
+    url="/reservations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ivn9rx",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/reservations", "data-navigate-to": "reservations", "id": "ivn9rx"}
+)
+ir3yp5 = ViewContainer(
+    name="ir3yp5",
+    description=" component",
+    view_elements={invj4u, ixowch, ivaz59, iyrs1n, idz273, ivn9rx},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="ir3yp5",
+    display_order=1,
+    custom_attributes={"id": "ir3yp5"}
+)
+ir3yp5_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+ir3yp5.layout = ir3yp5_layout
+ismm2q = ViewContainer(
+    name="ismm2q",
+    description="nav container",
+    view_elements={imzcc6, ir3yp5},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="ismm2q",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "ismm2q"}
+)
+ismm2q_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+ismm2q.layout = ismm2q_layout
+h1_3 = Text(
+    name="h1_3",
+    content="Members",
+    description="Text element",
+    tag_name="h1",
+    display_order=0
+)
+p_8 = Text(
+    name="p_8",
+    content="Membership register",
+    description="Text element",
+    tag_name="p",
+    display_order=1,
+    css_classes=["app-kicker"]
+)
+p_9 = Text(
+    name="p_9",
+    content="Keep contact details and membership dates together in one searchable table.",
+    description="Text element",
+    tag_name="p",
+    display_order=2
+)
+span_2 = Text(
+    name="span_2",
+    content="Use Add in the table to create a member",
+    description="Text element",
+    tag_name="span",
+    display_order=0,
+    css_classes=["app-chip"]
+)
+component_17 = ViewContainer(
+    name="Component_17",
+    description=" component",
+    view_elements={span_2},
+    display_order=3,
+    css_classes=["app-actions"]
+)
+section_13 = ViewContainer(
+    name="section_13",
+    description="section container",
+    view_elements={h1_3, p_8, p_9, component_17},
+    component_id="container_section_13",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-intro"]
+)
+h2_9 = Text(
+    name="h2_9",
+    content="Navigate",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+a_15 = Text(
+    name="a_15",
+    content="Dashboard",
+    description="Text element",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard"}
+)
+a_16 = Text(
+    name="a_16",
+    content="Books",
+    description="Text element",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/books"}
+)
+a_17 = Text(
+    name="a_17",
+    content="Members",
+    description="Text element",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/members", "aria-current": "page"}
+)
+a_18 = Text(
+    name="a_18",
+    content="Loans",
+    description="Text element",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/loans"}
+)
+a_19 = Text(
+    name="a_19",
+    content="Librarians",
+    description="Text element",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/librarians"}
+)
+component_18 = ViewContainer(
+    name="Component_18",
+    description=" component",
+    view_elements={a_15, a_16, a_17, a_18, a_19},
+    display_order=1,
+    css_classes=["app-rail"]
+)
+section_14 = ViewContainer(
+    name="section_14",
+    description="section container",
+    view_elements={h2_9, component_18},
+    component_id="container_section_14",
+    tag_name="section",
+    display_order=1,
+    css_classes=["app-workspace"]
+)
+h2_10 = Text(
+    name="h2_10",
+    content="Membership records",
+    description="Text element",
+    tag_name="h2",
+    display_order=0
+)
+p_10 = Text(
+    name="p_10",
+    content="Add members or select an existing entry to update its contact information.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+section_15 = ViewContainer(
+    name="section_15",
+    description="section container",
+    view_elements={h2_10, p_10},
+    component_id="container_section_15",
+    tag_name="section",
+    display_order=2,
+    css_classes=["app-feature"]
+)
+table_member_members_col_0 = FieldColumn(label="Name", field=Person_name)
+table_member_members_col_1 = FieldColumn(label="Email", field=Person_email)
+table_member_members_col_2 = FieldColumn(label="Membership date", field=Member_membershipDate)
+table_member_members = Table(
+    name="table_member_members",
+    title="Member directory",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=True,
+    columns=[table_member_members_col_0, table_member_members_col_1, table_member_members_col_2],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-member-members",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Member directory", "data-source": "51de4dfc-9428-4155-9a5d-48f87576fb4e", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"membershipDate\", \"label\": \"Membership date\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-member-members", "data-method-buttons": ""}
+)
+table_member_members_binding = None
+try:
+    table_member_members_binding = build_data_binding(domain_model, "Member", name="MemberDataBinding")
+except NameError:
+    pass
+table_member_members.data_binding = table_member_members_binding
+component_19 = ViewContainer(
+    name="Component_19",
+    description=" component",
+    view_elements={table_member_members},
+    display_order=0,
+    css_classes=["ds-card"]
+)
+section_16 = ViewContainer(
+    name="section_16",
+    description="section container",
+    view_elements={component_19},
+    component_id="container_section_16",
+    tag_name="section",
+    display_order=3,
+    css_classes=["app-workspace"]
+)
+iiz4bj = ViewContainer(
+    name="iiz4bj",
+    description="main container",
+    view_elements={section_13, section_14, section_15, section_16},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="iiz4bj",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "iiz4bj"}
+)
+iuakfg.view_elements = {ismm2q, iiz4bj}
+
+
+# Screen: iwvuxg
+iwvuxg = Screen(name="iwvuxg", description="Librarians", view_elements=set(), route_path="/librarians", screen_size="Medium")
+iwvuxg_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+iwvuxg_styling_pos = Position()
+iwvuxg_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+iwvuxg_styling = Styling(size=iwvuxg_styling_size, position=iwvuxg_styling_pos, color=iwvuxg_styling_color)
+iwvuxg.styling = iwvuxg_styling
+iwvuxg.component_id = "page-librarians"
+ilem16 = Text(
+    name="ilem16",
+    content="Library Loans Admin",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
+    component_id="ilem16",
+    display_order=0,
+    custom_attributes={"id": "ilem16"}
+)
+ia52v2 = Link(
+    name="ia52v2",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ia52v2",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "ia52v2"}
+)
+i66vlz = Link(
+    name="i66vlz",
+    description="Link element",
+    label="Books",
+    url="/books",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i66vlz",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/books", "data-navigate-to": "books", "id": "i66vlz"}
+)
+iwkfc4 = Link(
+    name="iwkfc4",
+    description="Link element",
+    label="Members",
+    url="/members",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="iwkfc4",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/members", "data-navigate-to": "members", "id": "iwkfc4"}
+)
+ih7lcd = Link(
+    name="ih7lcd",
+    description="Link element",
+    label="Loans",
+    url="/loans",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ih7lcd",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/loans", "data-navigate-to": "loans", "id": "ih7lcd"}
+)
+i18gq3 = Link(
+    name="i18gq3",
+    description="Link element",
+    label="Librarians",
+    url="/librarians",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="i18gq3",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/librarians", "data-navigate-to": "librarians", "id": "i18gq3"}
+)
+irh58m = Link(
+    name="irh58m",
+    description="Link element",
+    label="Reservations",
+    url="/reservations",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="irh58m",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/reservations", "data-navigate-to": "reservations", "id": "irh58m"}
+)
+iwv9ph = ViewContainer(
+    name="iwv9ph",
+    description=" component",
+    view_elements={ia52v2, i66vlz, iwkfc4, ih7lcd, i18gq3, irh58m},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="iwv9ph",
+    display_order=1,
+    custom_attributes={"id": "iwv9ph"}
+)
+iwv9ph_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+iwv9ph.layout = iwv9ph_layout
+igf8n8 = ViewContainer(
+    name="igf8n8",
+    description="nav container",
+    view_elements={ilem16, iwv9ph},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="igf8n8",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "igf8n8"}
+)
+igf8n8_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+igf8n8.layout = igf8n8_layout
 h1_5 = Text(
     name="h1_5",
     content="Librarians",
@@ -1695,27 +2155,25 @@ p_15 = Text(
     tag_name="p",
     display_order=2
 )
-span_8 = Text(
-    name="span_8",
+span_4 = Text(
+    name="span_4",
     content="Use Add in the table to create a librarian",
     description="Text element",
     tag_name="span",
     display_order=0,
     css_classes=["app-chip"]
 )
-div_24 = ViewContainer(
-    name="div_24",
-    description="div container",
-    view_elements={span_8},
-    component_id="container_div_24",
-    tag_name="div",
+component_24 = ViewContainer(
+    name="Component_24",
+    description=" component",
+    view_elements={span_4},
     display_order=3,
     css_classes=["app-actions"]
 )
 section_22 = ViewContainer(
     name="section_22",
     description="section container",
-    view_elements={h1_5, p_14, p_15, div_24},
+    view_elements={h1_5, p_14, p_15, component_24},
     component_id="container_section_22",
     tag_name="section",
     display_order=0,
@@ -1768,19 +2226,17 @@ a_30 = Text(
     display_order=4,
     custom_attributes={"href": "/librarians", "aria-current": "page"}
 )
-div_25 = ViewContainer(
-    name="div_25",
-    description="div container",
+component_25 = ViewContainer(
+    name="Component_25",
+    description=" component",
     view_elements={a_26, a_27, a_28, a_29, a_30},
-    component_id="container_div_25",
-    tag_name="div",
     display_order=1,
     css_classes=["app-rail"]
 )
 section_23 = ViewContainer(
     name="section_23",
     description="section container",
-    view_elements={h2_14, div_25},
+    view_elements={h2_14, component_25},
     component_id="container_section_23",
     tag_name="section",
     display_order=1,
@@ -1815,17 +2271,17 @@ table_librarian_librarians_col_2 = FieldColumn(label="Employee id", field=Librar
 table_librarian_librarians = Table(
     name="table_librarian_librarians",
     title="Librarian directory",
+    primary_color="#2c3e50",
     show_header=True,
     striped_rows=False,
     show_pagination=True,
     rows_per_page=5,
     action_buttons=True,
     columns=[table_librarian_librarians_col_0, table_librarian_librarians_col_1, table_librarian_librarians_col_2],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
     component_id="table-librarian-librarians",
     display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Librarian directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "735e0859-b196-4c52-88f0-f59c8a50612a", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"employeeId\", \"label\": \"Employee id\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-librarian-librarians", "data-method-buttons": ""}
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Librarian directory", "data-source": "735e0859-b196-4c52-88f0-f59c8a50612a", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"employeeId\", \"label\": \"Employee id\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-librarian-librarians", "data-method-buttons": ""}
 )
 table_librarian_librarians_binding = None
 try:
@@ -1833,39 +2289,38 @@ try:
 except NameError:
     pass
 table_librarian_librarians.data_binding = table_librarian_librarians_binding
-div_26 = ViewContainer(
-    name="div_26",
-    description="div container",
+component_26 = ViewContainer(
+    name="Component_26",
+    description=" component",
     view_elements={table_librarian_librarians},
-    component_id="container_div_26",
-    tag_name="div",
     display_order=0,
     css_classes=["ds-card"]
 )
 section_25 = ViewContainer(
     name="section_25",
     description="section container",
-    view_elements={div_26},
+    view_elements={component_26},
     component_id="container_section_25",
     tag_name="section",
     display_order=3,
     css_classes=["app-workspace"]
 )
-main_5 = ViewContainer(
-    name="main_5",
+ik56fw = ViewContainer(
+    name="ik56fw",
     description="main container",
     view_elements={section_22, section_23, section_24, section_25},
     styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_5",
+    component_id="ik56fw",
     tag_name="main",
     display_order=1,
-    css_classes=["assistant-main"]
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "ik56fw"}
 )
-wrapper_5.view_elements = {nav_5, main_5}
+iwvuxg.view_elements = {igf8n8, ik56fw}
 
 gui_module = Module(
     name="GUI_Module",
-    screens={wrapper, wrapper_2, wrapper_3, wrapper_4, wrapper_5}
+    screens={i3lqxj, i5yr9h, iihet, ipteg, iuakfg, iwvuxg}
 )
 
 # GUI Model

@@ -9,6 +9,7 @@ from sql_alchemy import *
 from database import get_db, integrity_error_detail
 from auth import require_librarian
 from loan_availability import loan_holds_a_copy, release_copy, reserve_copy
+from reservation_availability import find_pending_reservation, fulfil_reservation
 from bal_stdlib import *
 
 logger = logging.getLogger(__name__)
@@ -131,7 +132,12 @@ async def create_loan(loan_data: LoanCreate, database: Session = Depends(get_db)
         raise HTTPException(status_code=400, detail="Member ID is required")
 
     # A loan that is already returned holds no copy, so it costs no availability.
-    if loan_data.returnDate is None:
+    # A member who was waiting for this title collects it here: the copy the
+    # reservation held leaves the shelf with them, so it is not taken twice.
+    waiting = find_pending_reservation(database, related_book.id, related_member.id)
+    if waiting is not None:
+        fulfil_reservation(database, related_book.id, related_member.id)
+    elif loan_data.returnDate is None:
         reserve_copy(database, related_book)
 
     db_loan = Loan(
@@ -171,7 +177,14 @@ async def bulk_create_loan(items: list[LoanCreate], database: Session = Depends(
                 raise ValueError(f"Member with id {item_data.member} not found")
 
             if item_data.returnDate is None:
-                reserve_copy(database, related_book)
+                # A member who was waiting for this title collects it here: the
+                # copy the reservation held leaves the shelf with them, so it
+                # is not taken twice.
+                waiting = find_pending_reservation(database, related_book.id, related_member.id)
+                if waiting is not None:
+                    fulfil_reservation(database, related_book.id, related_member.id)
+                else:
+                    reserve_copy(database, related_book)
 
             db_loan = Loan(
                 dueDate=item_data.dueDate,                loanDate=item_data.loanDate,                returnDate=item_data.returnDate,                book_id=item_data.book,                member_id=item_data.member            )

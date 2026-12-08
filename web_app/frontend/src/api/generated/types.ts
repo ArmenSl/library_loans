@@ -10,6 +10,9 @@
 /** The genre a book may carry: the model's Genre enumeration. */
 export type Genre = "novel" | "science" | "history" | "children" | "other";
 
+/** The state a reservation may be in: the model's ReservationStatus enumeration. */
+export type ReservationStatus = "pending" | "fulfilled" | "cancelled";
+
 /** Book as every read returns it. */
 export interface Book {
   id: number;
@@ -31,6 +34,7 @@ export interface BookCreate {
   genre?: Genre | null;
   loans?: number[] | null;
   managers?: number[] | null;
+  reservation?: number[] | null;
 }
 
 /** Book with its related records (GET /book/?detailed=true). */
@@ -116,6 +120,7 @@ export interface MemberCreate {
   name: string;
   membershipDate: string;
   loans?: number[] | null;
+  reservation?: number[] | null;
 }
 
 /** Member with its related records (GET /member/?detailed=true). */
@@ -147,4 +152,35 @@ export interface PersonCreate {
 export interface PersonSearch {
   email?: string;
   name?: string;
+}
+
+/** Reservation as every read returns it. */
+export interface Reservation {
+  id: number;
+  reservationDate: string;
+  status: ReservationStatus;
+  book_id: number;
+  member_id: number;
+}
+
+/** The body that creates or updates Reservation (PUT replaces every field). */
+export interface ReservationCreate {
+  reservationDate: string;
+  status: ReservationStatus;
+  book: number;
+  member: number;
+}
+
+/** Reservation with its related records (GET /reservation/?detailed=true). */
+export interface ReservationDetailed extends Reservation {
+  book: Book | null;
+  member: Member | null;
+}
+
+/** Filters of GET /reservation/search/: text matches a substring, any other value exactly. */
+export interface ReservationSearch {
+  status?: ReservationStatus;
+  book?: number;
+  member?: number;
+  reservationDate?: string;
 }

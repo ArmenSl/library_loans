@@ -70,6 +70,16 @@ const Librarians: React.FC = () => {
         <a id="link_25" style={{
             "padding": "8px 16px",
             "fontSize": "0.9rem",
+            "fontWeight": "500",
+            "textDecoration": "none",
+            "transition": "all 0.2s",
+            "background": "transparent",
+            "color": "#5f6c66",
+            "borderRadius": "4px"
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/reservations"); }} href="/reservations" {...{"data-navigate-to": "reservations"}}>{"Reservations"}</a>
+        <a id="link_26" style={{
+            "padding": "8px 16px",
+            "fontSize": "0.9rem",
             "fontWeight": "600",
             "textDecoration": "none",
             "transition": "all 0.2s",
@@ -95,6 +105,7 @@ const Librarians: React.FC = () => {
           <div id="a_27" {...{"href": "/books"}}>{"Books"}</div>
           <div id="a_28" {...{"href": "/members"}}>{"Members"}</div>
           <div id="a_29" {...{"href": "/loans"}}>{"Loans"}</div>
+          <div id="a_31" {...{"href": "/reservations"}}>{"Reservations"}</div>
           <div id="a_30" {...{"href": "/librarians", "aria-current": "page"}}>{"Librarians"}</div>
         </div>
       </section>

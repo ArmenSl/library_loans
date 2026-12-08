@@ -1,0 +1,30 @@
+/* Rules added on top of the design system (src/design.css).
+   Every colour comes from a --ds-* variable of the design; nothing here
+   invents a new palette. */
+
+/* A notice that reports a failure (a refused write, an unreachable backend).
+   The design's own .ds-notice is the teal, informational variant. */
+.ds-notice-error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  background-color: rgba(220, 38, 38, 0.12);
+  border-left: 4px solid var(--ds-danger, #dc2626);
+  border-radius: 4px;
+  color: var(--ds-text);
+  font-size: 0.9375rem;
+}
+
+/* The notice a screen shows after a write it made. */
+.app-notice-error {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 32px;
+}
+
+.app-notice-error p {
+  color: var(--ds-muted);
+  line-height: 1.6;
+  max-width: 680px;
+}

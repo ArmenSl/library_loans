@@ -76,6 +76,16 @@ const Loans: React.FC = () => {
             "background": "transparent",
             "color": "#5f6c66",
             "borderRadius": "4px"
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/reservations"); }} href="/reservations" {...{"data-navigate-to": "reservations"}}>{"Reservations"}</a>
+        <a id="link_21" style={{
+            "padding": "8px 16px",
+            "fontSize": "0.9rem",
+            "fontWeight": "500",
+            "textDecoration": "none",
+            "transition": "all 0.2s",
+            "background": "transparent",
+            "color": "#5f6c66",
+            "borderRadius": "4px"
           }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/librarians"); }} href="/librarians" {...{"data-navigate-to": "librarians"}}>{"Librarians"}</a>
       </div>
     </nav>
@@ -95,6 +105,7 @@ const Loans: React.FC = () => {
           <div id="a_21" {...{"href": "/books"}}>{"Books"}</div>
           <div id="a_22" {...{"href": "/members"}}>{"Members"}</div>
           <div id="a_23" {...{"href": "/loans", "aria-current": "page"}}>{"Loans"}</div>
+          <div id="a_32" {...{"href": "/reservations"}}>{"Reservations"}</div>
           <div id="a_24" {...{"href": "/librarians"}}>{"Librarians"}</div>
         </div>
       </section>

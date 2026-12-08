@@ -18,9 +18,21 @@ class Genre(Enum):
     children = "children"
     other = "other"
 
+class ReservationStatus(Enum):
+    pending = "pending"
+    fulfilled = "fulfilled"
+    cancelled = "cancelled"
+
 ############################################
 # Classes are defined here
 ############################################
+class ReservationCreate(BaseModel):
+    reservationDate: date
+    status: ReservationStatus
+    book: int  # N:1 Relationship (mandatory)
+    member: int  # N:1 Relationship (mandatory)
+
+
 class PersonCreate(ABC, BaseModel):
     email: str
     name: str
@@ -37,6 +49,7 @@ class PersonCreate(ABC, BaseModel):
 class MemberCreate(PersonCreate):
     membershipDate: date
     loans: Optional[List[int]] = None  # 1:N Relationship
+    reservation: Optional[List[int]] = None  # 1:N Relationship
 
 
 class LoanCreate(BaseModel):
@@ -82,6 +95,7 @@ class BookCreate(BaseModel):
     # created without one is an "other".
     genre: Genre = Genre.other
     loans: Optional[List[int]] = None  # 1:N Relationship
+    reservation: Optional[List[int]] = None  # 1:N Relationship
     managers: Optional[List[int]] = None  # N:M Relationship (optional)
 
     @field_validator('author', 'ISBN', 'title')

@@ -9,6 +9,7 @@ from sql_alchemy import *
 from database import get_db, integrity_error_detail
 from auth import require_librarian
 from loan_availability import count_outstanding_loans, move_loan_to_book
+from reservation_availability import count_pending_reservations
 from bal_stdlib import *
 
 logger = logging.getLogger(__name__)
@@ -266,17 +267,20 @@ async def update_book(book_id: int, book_data: BookCreate, database: Session = D
     setattr(db_book, 'title', book_data.title)
     setattr(db_book, 'genre', book_data.genre.value)
     # The copies the librarian declares are the stock of the title; the copies
-    # that are out on loan are not on the shelf, so they come off it.
+    # that are out on loan and the ones held by a waiting reservation are not
+    # on the shelf, so they come off it.
     outstanding = count_outstanding_loans(database, db_book.id)
-    if book_data.copiesAvailable < outstanding:
+    reserved = count_pending_reservations(database, db_book.id)
+    away = outstanding + reserved
+    if book_data.copiesAvailable < away:
         raise HTTPException(
             status_code=409,
             detail=(
                 f"Cannot stock \"{db_book.title}\" with {book_data.copiesAvailable} copies: "
-                f"{outstanding} are out on loan."
+                f"{outstanding} are out on loan and {reserved} are reserved."
             ),
         )
-    setattr(db_book, 'copiesAvailable', book_data.copiesAvailable - outstanding)
+    setattr(db_book, 'copiesAvailable', book_data.copiesAvailable - away)
     if book_data.loans is not None:
         requested_loans = set(book_data.loans)
         current_loans = {
@@ -339,6 +343,11 @@ def book_delete_conflict(db_book, deleting=None, wholes=()):
         remaining = 0
         if related not in deleting and remaining < 1:
             return "Loan " + str(getattr(related, 'id')) + " requires at least 1 book"
+    related_reservations = db_book.reservation
+    for related in (list(related_reservations) if isinstance(related_reservations, list) else [item for item in [related_reservations] if item is not None]):
+        remaining = 0
+        if related not in deleting and remaining < 1:
+            return "Reservation " + str(getattr(related, 'id')) + " requires at least 1 book"
     return None
 
 

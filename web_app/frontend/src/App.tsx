@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard";
 import Books from "./pages/Books";
 import Members from "./pages/Members";
 import Loans from "./pages/Loans";
+import Reservations from "./pages/Reservations";
 import Librarians from "./pages/Librarians";
 
 /** The screens of the app, in the order the navigation shows them. */
@@ -14,6 +15,7 @@ const NAV_ITEMS = [
   { to: "/books", label: "Books" },
   { to: "/members", label: "Members" },
   { to: "/loans", label: "Loans" },
+  { to: "/reservations", label: "Reservations" },
   { to: "/librarians", label: "Librarians" },
 ];
 
@@ -66,6 +68,7 @@ function App() {
               <Route path="/books" element={<Books />} />
               <Route path="/members" element={<Members />} />
               <Route path="/loans" element={<Loans />} />
+              <Route path="/reservations" element={<Reservations />} />
               <Route path="/librarians" element={<Librarians />} />
               <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />

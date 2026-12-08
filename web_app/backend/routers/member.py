@@ -37,6 +37,12 @@ def get_all_member(detailed: bool = False, database: Session = Depends(get_db)) 
                 related_loan_dict = related_loan_obj.__dict__.copy()
                 related_loan_dict.pop('_sa_instance_state', None)
                 item_dict['loans'].append(related_loan_dict)
+            related_reservation_list = database.query(Reservation).filter(Reservation.member_id == db_member.id).all()
+            item_dict['reservation'] = []
+            for related_reservation_obj in related_reservation_list:
+                related_reservation_dict = related_reservation_obj.__dict__.copy()
+                related_reservation_dict.pop('_sa_instance_state', None)
+                item_dict['reservation'].append(related_reservation_dict)
 
             result.append(item_dict)
         return result
@@ -70,9 +76,10 @@ def get_paginated_member(skip: int = 0, limit: int = 100, detailed: bool = False
     result = []
     for db_member in member_list:
         loans_ids = database.query(Loan.id).filter(Loan.member_id == db_member.id).all()
+        reservation_ids = database.query(Reservation.id).filter(Reservation.member_id == db_member.id).all()
         item_data = {
             "member": db_member,
-            "loans_ids": [x[0] for x in loans_ids]        }
+            "loans_ids": [x[0] for x in loans_ids],            "reservation_ids": [x[0] for x in reservation_ids]        }
         result.append(item_data)
     return {
         "total": total,
@@ -105,9 +112,10 @@ async def get_member(member_id: int, database: Session = Depends(get_db)) -> Mem
         raise HTTPException(status_code=404, detail="Member not found")
 
     loans_ids = database.query(Loan.id).filter(Loan.member_id == db_member.id).all()
+    reservation_ids = database.query(Reservation.id).filter(Reservation.member_id == db_member.id).all()
     response_data = {
         "member": db_member,
-        "loans_ids": [x[0] for x in loans_ids]}
+        "loans_ids": [x[0] for x in loans_ids],        "reservation_ids": [x[0] for x in reservation_ids]}
     return response_data
 
 
@@ -135,14 +143,27 @@ async def create_member(member_data: MemberCreate, database: Session = Depends(g
             {Loan.member_id: db_member.id}, synchronize_session=False
         )
         database.flush()
+    if member_data.reservation:
+        # Validate that all Reservation IDs exist
+        for related_reservation_id in member_data.reservation:
+            related_reservation = database.query(Reservation).filter(Reservation.id == related_reservation_id).first()
+            if not related_reservation:
+                raise HTTPException(status_code=400, detail=f"Reservation with id {related_reservation_id} not found")
+
+        # Update the related entities with the new foreign key
+        database.query(Reservation).filter(Reservation.id.in_(member_data.reservation)).update(
+            {Reservation.member_id: db_member.id}, synchronize_session=False
+        )
+        database.flush()
 
 
 
 
     loans_ids = database.query(Loan.id).filter(Loan.member_id == db_member.id).all()
+    reservation_ids = database.query(Reservation.id).filter(Reservation.member_id == db_member.id).all()
     response_data = {
         "member": db_member,
-        "loans_ids": [x[0] for x in loans_ids]    }
+        "loans_ids": [x[0] for x in loans_ids],        "reservation_ids": [x[0] for x in reservation_ids]    }
     database.commit()
     database.refresh(db_member)
     return response_data
@@ -151,7 +172,7 @@ async def create_member(member_data: MemberCreate, database: Session = Depends(g
 @router.post("/member/bulk/", response_model=None, tags=["Member"])
 async def bulk_create_member(items: list[MemberCreate], database: Session = Depends(get_db), acting: Librarian = Depends(require_librarian)) -> dict:
     """Create multiple Member entities at once"""
-    if any(getattr(item, field, None) for item in items for field in ['loans']):
+    if any(getattr(item, field, None) for item in items for field in ['loans', 'reservation']):
         raise HTTPException(status_code=422, detail="Bulk creation of Member with relationships is not supported; use POST /member/ to validate and persist its relationships")
     created_items = []
     errors = []
@@ -241,13 +262,32 @@ async def update_member(member_id: int, member_data: MemberCreate, database: Ses
             database.query(Loan).filter(Loan.id.in_(loans_to_attach)).update(
                 {Loan.member_id: db_member.id}, synchronize_session=False
             )
+    if member_data.reservation is not None:
+        requested_reservation = set(member_data.reservation)
+        current_reservation = {
+            getattr(item, 'id')
+            for item in database.query(Reservation).filter(Reservation.member_id == db_member.id).all()
+        }
+        reservation_to_detach = current_reservation - requested_reservation
+        if reservation_to_detach:
+            raise HTTPException(status_code=409, detail="Reservation " + ", ".join(str(item) for item in sorted(reservation_to_detach)) + " requires a member: reassign it instead of removing it")
+        reservation_to_attach = requested_reservation - current_reservation
+        for related_reservation_id in reservation_to_attach:
+            related_reservation = database.query(Reservation).filter(Reservation.id == related_reservation_id).first()
+            if not related_reservation:
+                raise HTTPException(status_code=400, detail="Reservation with id " + str(related_reservation_id) + " not found")
+        if reservation_to_attach:
+            database.query(Reservation).filter(Reservation.id.in_(reservation_to_attach)).update(
+                {Reservation.member_id: db_member.id}, synchronize_session=False
+            )
     database.commit()
     database.refresh(db_member)
 
     loans_ids = database.query(Loan.id).filter(Loan.member_id == db_member.id).all()
+    reservation_ids = database.query(Reservation.id).filter(Reservation.member_id == db_member.id).all()
     response_data = {
         "member": db_member,
-        "loans_ids": [x[0] for x in loans_ids]    }
+        "loans_ids": [x[0] for x in loans_ids],        "reservation_ids": [x[0] for x in reservation_ids]    }
     return response_data
 
 
@@ -264,6 +304,11 @@ def member_delete_conflict(db_member, deleting=None, wholes=()):
         remaining = 0
         if related not in deleting and remaining < 1:
             return "Loan " + str(getattr(related, 'id')) + " requires at least 1 member"
+    related_reservation = db_member.reservation
+    for related in (list(related_reservation) if isinstance(related_reservation, list) else [item for item in [related_reservation] if item is not None]):
+        remaining = 0
+        if related not in deleting and remaining < 1:
+            return "Reservation " + str(getattr(related, 'id')) + " requires at least 1 member"
     return None
 
 
@@ -300,6 +345,21 @@ async def get_loans_of_member(member_id: int, database: Session = Depends(get_db
         "member_id": member_id,
         "loans_count": len(loans_list),
         "loans": loans_list
+    }
+
+@router.get("/member/{member_id}/reservation/", response_model=None, tags=["Member Relationships"])
+async def get_reservation_of_member(member_id: int, database: Session = Depends(get_db)):
+    """Get all Reservation entities related to this Member through reservation"""
+    db_member = database.query(Member).filter(Member.id == member_id).first()
+    if db_member is None:
+        raise HTTPException(status_code=404, detail="Member not found")
+
+    reservation_list = database.query(Reservation).filter(Reservation.member_id == member_id).all()
+
+    return {
+        "member_id": member_id,
+        "reservation_count": len(reservation_list),
+        "reservation": reservation_list
     }
 
 

@@ -164,6 +164,11 @@ export const bookApi = {
       list: async (book_id: number): Promise<T.Loan[]> =>
         (await apiRequest<{ loans: T.Loan[] }>("GET", `/book/${apiSegment(book_id)}/loans/`)).loans,
     },
+    reservation: {
+      /** GET /book/{book_id}/reservation/: the related Reservation records. */
+      list: async (book_id: number): Promise<T.Reservation[]> =>
+        (await apiRequest<{ reservation: T.Reservation[] }>("GET", `/book/${apiSegment(book_id)}/reservation/`)).reservation,
+    },
   },
 };
 
@@ -288,6 +293,11 @@ export const memberApi = {
       list: async (member_id: number): Promise<T.Loan[]> =>
         (await apiRequest<{ loans: T.Loan[] }>("GET", `/member/${apiSegment(member_id)}/loans/`)).loans,
     },
+    reservation: {
+      /** GET /member/{member_id}/reservation/: the related Reservation records. */
+      list: async (member_id: number): Promise<T.Reservation[]> =>
+        (await apiRequest<{ reservation: T.Reservation[] }>("GET", `/member/${apiSegment(member_id)}/reservation/`)).reservation,
+    },
   },
 };
 
@@ -315,6 +325,44 @@ export const personApi = {
   /** DELETE /person/bulk/ */
   bulkDelete: (ids: number[]): Promise<ApiBulkDeleteResult<number>> =>
     apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/person/bulk/", { body: ids }),
+};
+
+/** The Reservation routes (/reservation/). */
+export const reservationApi = {
+  /** GET /reservation/ */
+  list: (): Promise<T.Reservation[]> => apiRequest<T.Reservation[]>("GET", "/reservation/"),
+  /** GET /reservation/?detailed=true: each record with its related records. */
+  listDetailed: (): Promise<T.ReservationDetailed[]> =>
+    apiRequest<T.ReservationDetailed[]>("GET", "/reservation/", { query: { detailed: true } }),
+  /** GET /reservation/count/ */
+  count: async (): Promise<number> => (await apiRequest<{ count: number }>("GET", "/reservation/count/")).count,
+  /** GET /reservation/paginated/: `limit` records from `skip` on (defaults 0 and 100). */
+  page: (query: { skip?: number; limit?: number } = {}): Promise<ApiPage<T.Reservation>> =>
+    apiRequest<ApiPage<T.Reservation>>("GET", "/reservation/paginated/", { query: { skip: query.skip, limit: query.limit } }),
+  /** GET /reservation/search/ */
+  search: (filters: T.ReservationSearch): Promise<T.Reservation[]> =>
+    apiRequest<T.Reservation[]>("GET", "/reservation/search/", { query: filters }),
+  /** GET /reservation/{reservation_id}/ */
+  get: async (reservation_id: number): Promise<T.Reservation> =>
+    (await apiRequest<{ reservation: T.Reservation }>("GET", `/reservation/${apiSegment(reservation_id)}/`)).reservation,
+  /** POST /reservation/ */
+  create: async (body: T.ReservationCreate): Promise<T.Reservation> =>
+    apiRequest<T.Reservation>("POST", `/reservation/`, { body }),
+  /** POST /reservation/bulk/ */
+  bulkCreate: (items: T.ReservationCreate[]): Promise<ApiBulkCreateResult<number>> =>
+    apiRequest<ApiBulkCreateResult<number>>("POST", "/reservation/bulk/", { body: items }),
+  /** PUT /reservation/{reservation_id}/: replaces every field. */
+  update: async (reservation_id: number, body: T.ReservationCreate): Promise<T.Reservation> =>
+    apiRequest<T.Reservation>("PUT", `/reservation/${apiSegment(reservation_id)}/`, { body }),
+  /** DELETE /reservation/{reservation_id}/: returns the deleted record. */
+  delete: (reservation_id: number): Promise<T.Reservation> =>
+    apiRequest<T.Reservation>("DELETE", `/reservation/${apiSegment(reservation_id)}/`),
+  /** DELETE /reservation/bulk/ */
+  bulkDelete: (ids: number[]): Promise<ApiBulkDeleteResult<number>> =>
+    apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/reservation/bulk/", { body: ids }),
+  /** POST /reservation/{reservation_id}/cancel/: gives the reservation up. */
+  cancel: (reservation_id: number): Promise<T.Reservation> =>
+    apiRequest<T.Reservation>("POST", `/reservation/${apiSegment(reservation_id)}/cancel/`),
 };
 
 /** The routes every generated backend has. */

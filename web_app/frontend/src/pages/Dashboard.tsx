@@ -78,6 +78,16 @@ const Dashboard: React.FC = () => {
             "background": "transparent",
             "color": "#5f6c66",
             "borderRadius": "4px"
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/reservations"); }} href="/reservations" {...{"data-navigate-to": "reservations"}}>{"Reservations"}</a>
+        <a id="link_6" style={{
+            "padding": "8px 16px",
+            "fontSize": "0.9rem",
+            "fontWeight": "500",
+            "textDecoration": "none",
+            "transition": "all 0.2s",
+            "background": "transparent",
+            "color": "#5f6c66",
+            "borderRadius": "4px"
           }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/librarians"); }} href="/librarians" {...{"data-navigate-to": "librarians"}}>{"Librarians"}</a>
       </div>
     </nav>
@@ -90,6 +100,7 @@ const Dashboard: React.FC = () => {
           <div id="a" className="app-action" {...{"href": "/loans"}}>{"Record loan"}</div>
           <div id="a_2" className="app-action app-action-secondary" {...{"href": "/books"}}>{"Manage books"}</div>
           <div id="a_3" className="app-action app-action-secondary" {...{"href": "/members"}}>{"Manage members"}</div>
+          <div id="a_32" className="app-action app-action-secondary" {...{"href": "/reservations"}}>{"Manage reservations"}</div>
         </div>
       </section>
       <section id="container_section_2" className="app-workspace">
@@ -100,7 +111,8 @@ const Dashboard: React.FC = () => {
             <div id="a_5" {...{"href": "/books"}}>{"Books"}</div>
             <div id="a_6" {...{"href": "/members"}}>{"Members"}</div>
             <div id="a_7" {...{"href": "/loans"}}>{"Loans"}</div>
-            <div id="a_8" {...{"href": "/librarians"}}>{"Librarians"}</div>
+            <div id="a_8" {...{"href": "/reservations"}}>{"Reservations"}</div>
+            <div id="a_31" {...{"href": "/librarians"}}>{"Librarians"}</div>
           </div>
           <div id="container_div_4" className="app-panel">
             <p id="p_3">{"Use the navigation to open a record table and manage its entries."}</p>
@@ -141,6 +153,21 @@ const Dashboard: React.FC = () => {
                   "negativeColor": "#e74c3c",
                   "value": 0
                 }} dataBinding={{"entity": "Member", "endpoint": "/member/", "row_key_fields": ["id"], "aggregation": "count"}} />
+            </div>
+          </div>
+          <div id="container_div_32" className="app-workspace">
+            <h2 id="h2_32">{"Reservations"}</h2>
+            <div id="container_div_33" className="ds-card">
+              <MetricCardBlock id="metric_card_reservations" className="metric-card-component" styles={{"width": "100%", "margin": "8px 0", "minHeight": "140px"}} metric={{
+                  "metricTitle": "Reservations",
+                  "format": "number",
+                  "valueColor": "#2c3e50",
+                  "valueSize": 32,
+                  "showTrend": false,
+                  "positiveColor": "#27ae60",
+                  "negativeColor": "#e74c3c",
+                  "value": 0
+                }} dataBinding={{"entity": "Reservation", "endpoint": "/reservation/", "row_key_fields": ["id"], "aggregation": "count"}} />
             </div>
           </div>
         </div>

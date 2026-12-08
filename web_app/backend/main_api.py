@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 from pydantic_classes import *
 from sql_alchemy import *
 from database import get_db, integrity_error_detail
+from routers import reservation as reservation_router
 from routers import person as person_router
 from routers import member as member_router
 from routers import loan as loan_router
@@ -26,6 +27,8 @@ app = FastAPI(
     redoc_url="/redoc",
     openapi_tags=[
         {"name": "System", "description": "System health and statistics"},
+        {"name": "Reservation", "description": "Operations for Reservation entities"},
+        {"name": "Reservation Relationships", "description": "Manage Reservation relationships"},
         {"name": "Person", "description": "Operations for Person entities"},
         {"name": "Member", "description": "Operations for Member entities"},
         {"name": "Member Relationships", "description": "Manage Member relationships"},
@@ -145,6 +148,7 @@ async def http_exception_handler(request: Request, exc: HTTPException):
 #
 ############################################
 
+app.include_router(reservation_router.router)
 app.include_router(person_router.router)
 app.include_router(member_router.router)
 app.include_router(loan_router.router)
@@ -196,12 +200,25 @@ def health_check(database: Session = Depends(get_db)):
 def get_statistics(database: Session = Depends(get_db)):
     """Get database statistics for all entities"""
     stats = {}
+    stats["reservation_count"] = database.query(Reservation).count()
     stats["person_count"] = database.query(Person).count()
     stats["member_count"] = database.query(Member).count()
     stats["loan_count"] = database.query(Loan).count()
     stats["librarian_count"] = database.query(Librarian).count()
     stats["book_count"] = database.query(Book).count()
     stats["total_entities"] = sum(stats.values())
+    # The reservations split by state: how many titles are still waited for,
+    # how many were handed over and how many were given up. The column holds
+    # the plain word of the state, so the comparison uses the word itself.
+    stats["reservation_pending_count"] = (
+        database.query(Reservation).filter(Reservation.status == ReservationStatus.pending.value).count()
+    )
+    stats["reservation_fulfilled_count"] = (
+        database.query(Reservation).filter(Reservation.status == ReservationStatus.fulfilled.value).count()
+    )
+    stats["reservation_cancelled_count"] = (
+        database.query(Reservation).filter(Reservation.status == ReservationStatus.cancelled.value).count()
+    )
     return stats
 
 
