@@ -1,0 +1,53 @@
+{
+  "project": {
+    "id": "c3cac08f-c1c9-4bff-b36e-94a9b7184fac",
+    "type": "Project",
+    "schemaVersion": 6,
+    "name": "library_loans",
+    "description": "",
+    "owner": "BESSER User",
+    "createdAt": "2026-12-08T13:52:11.861Z",
+    "currentDiagramType": "ClassDiagram",
+    "currentDiagramIndices": {
+      "ClassDiagram": 0,
+      "ObjectDiagram": 0,
+      "StateMachineDiagram": 0,
+      "AgentDiagram": 0,
+      "ComponentDiagram": 0,
+      "DeploymentDiagram": 0,
+      "UserDiagram": 0,
+      "GUINoCodeDiagram": 0,
+      "KnowledgeGraphDiagram": 0,
+      "QuantumCircuitDiagram": 0,
+      "NNDiagram": 0,
+      "BPMN": 0
+    },
+    "diagrams": {},
+    "settings": {
+      "defaultDiagramType": "ClassDiagram",
+      "autoSave": true,
+      "collaborationEnabled": false,
+      "perspectives": {
+        "ClassDiagram": true,
+        "ObjectDiagram": true,
+        "StateMachineDiagram": true,
+        "AgentDiagram": true,
+        "UserDiagram": true,
+        "GUINoCodeDiagram": true,
+        "QuantumCircuitDiagram": true,
+        "NNDiagram": true,
+        "BPMN": true,
+        "ComponentDiagram": true,
+        "DeploymentDiagram": true,
+        "KnowledgeGraphDiagram": true
+      },
+      "preferredInterface": "agent",
+      "traceabilityEnabled": false
+    }
+  },
+  "exportedAt": "2026-12-08T13:52:16.556Z",
+  "version": "2.0.0",
+  "editorVersion": "8.11.0",
+  "besserVersion": "8.11.0",
+  "besserBuild": "7732389f426f7afb25ff78ccbfd3d5ee528f62df"
+}

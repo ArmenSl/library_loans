@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "projectId": "c3cac08f-c1c9-4bff-b36e-94a9b7184fac",
+  "projectName": "library_loans",
+  "name_is_default": false,
+  "model": "buml/diagrams.json",
+  "diagrams": [],
+  "buml_sources_built": false,
+  "buml_export_error": "ValueError"
+}
