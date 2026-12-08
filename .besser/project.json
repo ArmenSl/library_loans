@@ -4,7 +4,27 @@
   "projectName": "library_loans",
   "name_is_default": false,
   "model": "buml/diagrams.json",
-  "diagrams": [],
-  "buml_sources_built": false,
-  "buml_export_error": "ValueError"
+  "diagrams": [
+    {
+      "type": "ClassDiagram",
+      "id": "fd5a64ab-0883-41dd-a873-c8454e901fc0",
+      "title": "Class Diagram",
+      "sha256": "sha256:8cb59586545e9a66b61be26694665852b317676ce13afcc3fd5d5208d1d69959",
+      "buml_source": "buml/domain_model.py"
+    },
+    {
+      "type": "GUINoCodeDiagram",
+      "id": "bcedcf5d-0b4f-435b-a148-3fa38b856dfe",
+      "title": "GUI Diagram",
+      "sha256": "sha256:95b988dbf8a69a66e9a791423e8cef9f98e640aadad73fee64dab75537074449",
+      "buml_source": "buml/gui_model.py"
+    }
+  ],
+  "buml_sources_built": true,
+  "run_model": {
+    "run_id": "7fcbbddd1a9945d8a4393d653254275b",
+    "source": "editor_export",
+    "matches_run": true,
+    "differing_diagrams": []
+  }
 }

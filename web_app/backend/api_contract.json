@@ -1,0 +1,1710 @@
+{
+  "contract_version": 1,
+  "model": "Class_Diagram",
+  "base_url": {
+    "env": "VITE_API_URL",
+    "default": "http://localhost:8000"
+  },
+  "trailing_slash": true,
+  "errors": [
+    {
+      "status": "4xx/5xx raised by a route",
+      "body": {
+        "error": "str",
+        "message": "str | object",
+        "detail": "str | object"
+      }
+    },
+    {
+      "status": "422 request validation",
+      "body": {
+        "detail": "[{loc: (str | int)[], msg: str, type: str}]"
+      }
+    },
+    {
+      "status": "500 unhandled exception",
+      "body": "text: Internal Server Error"
+    }
+  ],
+  "enums": {},
+  "links": {},
+  "entities": [
+    {
+      "name": "Book",
+      "path": "/book/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "book_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "ISBN",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "author",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "copiesAvailable",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "publicationYear",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "ISBN",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "author",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "copiesAvailable",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "publicationYear",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "loans",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "managers",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "managers",
+          "type": "Librarian",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "loans",
+          "type": "Loan",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "librarian_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "loans_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Librarian",
+      "path": "/librarian/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "librarian_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "employeeId",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "employeeId",
+          "type": "str",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "managedBooks",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "managedBooks",
+          "type": "Book",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "book_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Loan",
+      "path": "/loan/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "loan_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "dueDate",
+          "type": "date",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "loanDate",
+          "type": "date",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "returnDate",
+          "type": "date",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "book_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "member_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "dueDate",
+          "type": "date",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "loanDate",
+          "type": "date",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "returnDate",
+          "type": "date",
+          "many": false,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "book",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "member",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        }
+      ],
+      "detailed": [
+        {
+          "name": "book",
+          "type": "Book",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "member",
+          "type": "Member",
+          "many": false,
+          "nullable": true
+        }
+      ],
+      "record_ids": []
+    },
+    {
+      "name": "Member",
+      "path": "/member/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "member_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "membershipDate",
+          "type": "date",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "membershipDate",
+          "type": "date",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "loans",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "loans",
+          "type": "Loan",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "loans_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Person",
+      "path": "/person/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "person_id",
+          "type": "int"
+        }
+      ],
+      "abstract": true,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "type",
+          "type": "str",
+          "many": false,
+          "nullable": true
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        }
+      ],
+      "detailed": [],
+      "record_ids": []
+    }
+  ],
+  "routes": [
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/book/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Book",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/book/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/book/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Book"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/book/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "ISBN",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "author",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "copiesAvailable",
+          "type": "int",
+          "default": null,
+          "match": "equals"
+        },
+        {
+          "name": "publicationYear",
+          "type": "int",
+          "default": null,
+          "match": "equals"
+        },
+        {
+          "name": "title",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Book"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/book/{book_id}/",
+      "path_params": [
+        {
+          "name": "book_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Book",
+        "key": "book"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/book/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Book"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Book",
+        "key": "book"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/book/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Book"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/book/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/book/{book_id}/",
+      "path_params": [
+        {
+          "name": "book_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Book"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Book",
+        "key": "book"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/book/{book_id}/",
+      "path_params": [
+        {
+          "name": "book_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Book"
+      }
+    },
+    {
+      "entity": "Book",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/book/{book_id}/managers/{librarian_id}/",
+      "path_params": [
+        {
+          "name": "book_id",
+          "type": "int"
+        },
+        {
+          "name": "librarian_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managers",
+      "target": "Librarian"
+    },
+    {
+      "entity": "Book",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/book/{book_id}/managers/{librarian_id}/",
+      "path_params": [
+        {
+          "name": "book_id",
+          "type": "int"
+        },
+        {
+          "name": "librarian_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managers",
+      "target": "Librarian"
+    },
+    {
+      "entity": "Book",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/book/{book_id}/managers/",
+      "path_params": [
+        {
+          "name": "book_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Librarian",
+        "key": "managers",
+        "owner_key": "book_id"
+      },
+      "end": "managers",
+      "target": "Librarian"
+    },
+    {
+      "entity": "Book",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/book/{book_id}/loans/",
+      "path_params": [
+        {
+          "name": "book_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Loan",
+        "key": "loans",
+        "owner_key": "book_id"
+      },
+      "end": "loans",
+      "target": "Loan"
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/librarian/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Librarian",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/librarian/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/librarian/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Librarian"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/librarian/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "employeeId",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Librarian"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/librarian/{librarian_id}/",
+      "path_params": [
+        {
+          "name": "librarian_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Librarian",
+        "key": "librarian"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/librarian/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Librarian"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Librarian",
+        "key": "librarian"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/librarian/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Librarian"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/librarian/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/librarian/{librarian_id}/",
+      "path_params": [
+        {
+          "name": "librarian_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Librarian"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Librarian",
+        "key": "librarian"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/librarian/{librarian_id}/",
+      "path_params": [
+        {
+          "name": "librarian_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Librarian"
+      }
+    },
+    {
+      "entity": "Librarian",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/librarian/{librarian_id}/managedBooks/{book_id}/",
+      "path_params": [
+        {
+          "name": "librarian_id",
+          "type": "int"
+        },
+        {
+          "name": "book_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managedBooks",
+      "target": "Book"
+    },
+    {
+      "entity": "Librarian",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/librarian/{librarian_id}/managedBooks/{book_id}/",
+      "path_params": [
+        {
+          "name": "librarian_id",
+          "type": "int"
+        },
+        {
+          "name": "book_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managedBooks",
+      "target": "Book"
+    },
+    {
+      "entity": "Librarian",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/librarian/{librarian_id}/managedBooks/",
+      "path_params": [
+        {
+          "name": "librarian_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Book",
+        "key": "managedBooks",
+        "owner_key": "librarian_id"
+      },
+      "end": "managedBooks",
+      "target": "Book"
+    },
+    {
+      "entity": "Loan",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/loan/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Loan",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Loan",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/loan/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Loan",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/loan/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Loan"
+      }
+    },
+    {
+      "entity": "Loan",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/loan/{loan_id}/",
+      "path_params": [
+        {
+          "name": "loan_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Loan",
+        "key": "loan"
+      }
+    },
+    {
+      "entity": "Loan",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/loan/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Loan"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "Loan"
+      }
+    },
+    {
+      "entity": "Loan",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/loan/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Loan"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Loan",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/loan/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Loan",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/loan/{loan_id}/",
+      "path_params": [
+        {
+          "name": "loan_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Loan"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "Loan"
+      }
+    },
+    {
+      "entity": "Loan",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/loan/{loan_id}/",
+      "path_params": [
+        {
+          "name": "loan_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Loan"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/member/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Member",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/member/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/member/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Member"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/member/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Member"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/member/{member_id}/",
+      "path_params": [
+        {
+          "name": "member_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Member",
+        "key": "member"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/member/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Member"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Member",
+        "key": "member"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/member/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Member"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/member/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/member/{member_id}/",
+      "path_params": [
+        {
+          "name": "member_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Member"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Member",
+        "key": "member"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/member/{member_id}/",
+      "path_params": [
+        {
+          "name": "member_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Member"
+      }
+    },
+    {
+      "entity": "Member",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/member/{member_id}/loans/",
+      "path_params": [
+        {
+          "name": "member_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Loan",
+        "key": "loans",
+        "owner_key": "member_id"
+      },
+      "end": "loans",
+      "target": "Loan"
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/person/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Person",
+        "detailed": null
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/person/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/person/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Person"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/person/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Person"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/person/{person_id}/",
+      "path_params": [
+        {
+          "name": "person_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Person",
+        "key": "person"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/person/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/person/{person_id}/",
+      "path_params": [
+        {
+          "name": "person_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Person"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "Person"
+      }
+    },
+    {
+      "entity": "Person",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/person/{person_id}/",
+      "path_params": [
+        {
+          "name": "person_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Person"
+      }
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "root",
+      "method": "GET",
+      "path": "/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "info"
+      }
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "health",
+      "method": "GET",
+      "path": "/health",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "health"
+      }
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "statistics",
+      "method": "GET",
+      "path": "/statistics",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "statistics"
+      }
+    }
+  ]
+}

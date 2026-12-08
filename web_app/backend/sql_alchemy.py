@@ -1,0 +1,143 @@
+import enum
+import os
+# Both spellings are bound on purpose. Generated code uses the trailing-
+# underscore aliases so a modelled class named List, Optional or DateTime
+# cannot shadow them. The PLAIN names are imported too because this file is
+# routinely edited afterwards by an LLM, which writes ordinary Python and has
+# no reason to know about the aliasing convention; without the plain names
+# such edits fail to import:
+#
+#     Mapped_[Optional[int]]        undefined name 'Optional'
+#     mapped_column(DateTime())     undefined name 'DateTime'
+#
+# so every aliased name below is bound both ways.
+from typing import List, Optional, List as List_, Optional as Optional_
+from sqlalchemy import (
+    create_engine, Enum, UniqueConstraint as _UniqueConstraint, event as _sa_event,
+    Boolean, Column, Date, DateTime, Float, ForeignKey, Integer, Interval,
+    PickleType, String, Table, Text, Time,
+    Column as Column_, ForeignKey as ForeignKey_, Table as Table_,
+    Text as Text_, Boolean as Boolean_, String as String_, Date as Date_,
+    Time as Time_, DateTime as DateTime_, Float as Float_, Integer as Integer_,
+    Interval as Interval_, PickleType as PickleType_,
+)
+from sqlalchemy.ext.declarative import AbstractConcreteBase
+from sqlalchemy.orm import (
+    column_property, DeclarativeBase, Mapped, Mapped as Mapped_, mapped_column,
+    relationship
+)
+from datetime import datetime as dt_datetime, time as dt_time, date as dt_date, timedelta as dt_timedelta
+from uuid import uuid4 as _uuid4
+
+
+def _new_str_id() -> str:
+    """Server-side surrogate for string primary keys named ``id``.
+
+    A string PK has no autoincrement; without a default every INSERT dies
+    on NOT NULL (the id is in nobody's hands: create schemas rightly
+    exclude the server-owned ``id``, so the server must mint it).
+    """
+    return _uuid4().hex
+
+
+def _configure_sqlite_engine(engine):
+    """Enforce declared foreign keys on every SQLite connection."""
+    if engine.dialect.name == "sqlite":
+        @_sa_event.listens_for(engine, "connect")
+        def _enable_foreign_keys(connection, _record):
+            previous_autocommit = getattr(connection, "autocommit", None)
+            if previous_autocommit is not None:
+                connection.autocommit = True
+            cursor = connection.cursor()
+            try:
+                cursor.execute("PRAGMA foreign_keys=ON")
+            finally:
+                cursor.close()
+                if previous_autocommit is not None:
+                    connection.autocommit = previous_autocommit
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+
+# Tables definition for many-to-many relationships
+managedbooks = Table_(
+    "managedbooks",
+    Base.metadata,
+    Column_("managedBooks", ForeignKey_("book.id"), primary_key=True),
+    Column_("managers", ForeignKey_("librarian.id"), primary_key=True),
+)
+
+# Tables definition
+class Person(AbstractConcreteBase, Base):
+    strict_attrs = True
+    id: Mapped_[int] = mapped_column(primary_key=True)
+    name: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+    email: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+
+class Member(Person):
+    __tablename__ = "member"
+    id: Mapped_[int] = mapped_column(primary_key=True)
+    membershipDate: Mapped_[dt_date] = mapped_column(Date_)
+    __mapper_args__ = {
+        "polymorphic_identity": "member",
+        "concrete": True,
+    }
+
+class Loan(Base):
+    __tablename__ = "loan"
+    id: Mapped_[int] = mapped_column(primary_key=True)
+    loanDate: Mapped_[dt_date] = mapped_column(Date_)
+    dueDate: Mapped_[dt_date] = mapped_column(Date_)
+    returnDate: Mapped_[Optional_[dt_date]] = mapped_column(Date_, nullable=True)
+    book_id: Mapped_[int] = mapped_column(ForeignKey_("book.id"))
+    member_id: Mapped_[int] = mapped_column(ForeignKey_("member.id"))
+
+class Librarian(Person):
+    __tablename__ = "librarian"
+    id: Mapped_[int] = mapped_column(primary_key=True)
+    employeeId: Mapped_[Optional_[str]] = mapped_column(Text_().with_variant(String_(4000), "oracle"), nullable=True)
+    __mapper_args__ = {
+        "polymorphic_identity": "librarian",
+        "concrete": True,
+    }
+
+class Book(Base):
+    __tablename__ = "book"
+    id: Mapped_[int] = mapped_column(primary_key=True)
+    title: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+    author: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+    ISBN: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+    publicationYear: Mapped_[int] = mapped_column(Integer_)
+    copiesAvailable: Mapped_[int] = mapped_column(Integer_)
+
+
+#--- Relationships of the member table
+Member.loans: Mapped_[List_["Loan"]] = relationship("Loan", back_populates="member", foreign_keys=[Loan.member_id])
+
+#--- Relationships of the loan table
+
+Loan.book: Mapped_["Book"] = relationship("Book", back_populates="loans", uselist=False, foreign_keys=[Loan.book_id])
+
+Loan.member: Mapped_["Member"] = relationship("Member", back_populates="loans", uselist=False, foreign_keys=[Loan.member_id])
+
+#--- Relationships of the librarian table
+Librarian.managedBooks: Mapped_[List_["Book"]] = relationship("Book", secondary=managedbooks, back_populates="managers")
+
+#--- Relationships of the book table
+Book.loans: Mapped_[List_["Loan"]] = relationship("Loan", back_populates="book", foreign_keys=[Loan.book_id])
+Book.managers: Mapped_[List_["Librarian"]] = relationship("Librarian", secondary=managedbooks, back_populates="managedBooks")
+
+# Database connection (override the default with the DATABASE_URL environment variable)
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./data/Class_Diagram.db")  # SQLite connection
+engine = create_engine(DATABASE_URL)
+_configure_sqlite_engine(engine)
+
+if __name__ == "__main__":
+    # Create tables in the database only when this module is executed directly,
+    # so importing it never touches the database as a side effect.
+    if DATABASE_URL.startswith("sqlite"):
+        os.makedirs("data", exist_ok=True)  # folder for the default SQLite database
+    Base.metadata.create_all(engine, checkfirst=True)

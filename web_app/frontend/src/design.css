@@ -1,0 +1,85 @@
+/* A design is written against the browser's defaults, which the Tailwind reset
+   imported by index.css (layer base) removes. Restore the ones a page shows:
+   the sizes and weights of headings and the look of a plain button. The rules
+   stay in that layer, so the design's own rules and utility classes win; text
+   colour keeps inheriting, and the runtime components (.bsr-runtime: tables,
+   charts, maps, dialogs) keep their own look. */
+@layer base {
+  .app-main :is(h1, h2, h3, h4, h5, h6):not(.bsr-runtime *) {
+    font-size: revert;
+    font-weight: revert;
+  }
+  .app-main button:not(.bsr-runtime *) {
+    background-color: revert;
+    border: revert;
+    border-radius: revert;
+    padding: revert;
+  }
+}
+
+/* Design stylesheet carried over from the GUI model (GUIModel.stylesheet). */
+*{box-sizing:border-box}
+:root{--ds-primary:#0e5c43;--ds-secondary:#1f2933;--ds-accent:#14b8a6;--ds-surface:#ffffff;--ds-background:#eef1f0;--ds-text:#1f2933;--ds-muted:#5f6c66;--ds-border:#d3d9d6;--ds-radius:4px;--ds-shadow:0 1px 3px rgba(15, 42, 30, 0.12);--ds-space-md:0.75rem;--ds-space-lg:1rem;--ds-font:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;--ds-font-heading:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif}
+.ds-page{margin:0;background-color:#eef1f0;color:#1f2933;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:0.9375rem;font-weight:400;line-height:1.5;min-height:100vh}
+.ds-container{max-width:1180px;margin:0 auto;padding-left:0.75rem;padding-right:0.75rem;width:100%}
+.ds-section{padding-top:2.5rem;padding-bottom:2.5rem;padding-left:0.75rem;padding-right:0.75rem}
+.assistant-main > .ds-section{padding-top:1rem;padding-bottom:1rem}
+.ds-nav{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding-top:0.375rem;padding-bottom:0.375rem;padding-left:0.75rem;padding-right:0.75rem;background-color:#ffffff;border-bottom:1px solid #d3d9d6}
+.ds-hero{background:linear-gradient(135deg, #0e5c43 0%, #1f2933 100%);color:#ffffff;padding-top:2.5rem;padding-bottom:2.5rem;padding-left:0.75rem;padding-right:0.75rem;text-align:left}
+.ds-hero .ds-heading{color:#ffffff}
+.ds-heading{margin:0 0 0.375rem 0;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:1.625rem;font-weight:650;line-height:1.15;letter-spacing:-0.02em;color:#1f2933}
+.ds-hero h1.ds-heading, .ds-hero .ds-heading{font-size:2.25rem;font-weight:700;letter-spacing:-0.03em;line-height:1.08;max-width:22ch}
+.ds-card{background-color:#ffffff;border:1px solid #d3d9d6;border-radius:4px;padding:1rem;box-shadow:0 1px 2px rgba(31, 41, 51, 0.05), 0 4px 16px rgba(31, 41, 51, 0.06);transition:box-shadow .2s ease, transform .2s ease}
+.ds-card:hover{box-shadow:0 2px 4px rgba(31, 41, 51, 0.06), 0 12px 32px rgba(31, 41, 51, 0.1);transform:translateY(-1px)}
+.ds-grid-2{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:1rem}
+.ds-grid-3{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:1rem}
+@media (max-width: 768px){.ds-grid-2{grid-template-columns:1fr}.ds-grid-3{grid-template-columns:1fr}}
+.ds-kpi{display:flex;flex-direction:column;gap:0.25rem;background-color:#ffffff;border:1px solid #d3d9d6;border-radius:4px;padding:1rem;box-shadow:0 1px 2px rgba(31, 41, 51, 0.05), 0 4px 16px rgba(31, 41, 51, 0.06);transition:box-shadow .2s ease, transform .2s ease}
+.ds-kpi:hover{box-shadow:0 2px 4px rgba(31, 41, 51, 0.06), 0 12px 32px rgba(31, 41, 51, 0.1);transform:translateY(-1px)}
+.ds-kpi-value{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace;font-size:2.25rem;font-weight:700;line-height:1.05;letter-spacing:-0.02em;color:#0e5c43}
+.ds-kpi-label{font-size:0.8125rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#5f6c66}
+.ds-table-wrap{overflow-x:auto;background-color:#ffffff;border:1px solid #d3d9d6;border-radius:4px}
+.ds-table{width:100%;border-collapse:collapse;background-color:#ffffff;border:1px solid #d3d9d6;border-radius:4px;overflow:hidden;font-size:0.9375rem;color:#1f2933}
+.ds-table th{text-align:left;padding:0.75rem 1rem;background-color:#eef1f0;border-bottom:2px solid #d3d9d6;font-weight:600;font-size:0.8125rem;letter-spacing:0.02em;text-transform:uppercase;color:#5f6c66}
+.ds-table td{padding:0.75rem 1rem;border-bottom:1px solid #d3d9d6}
+.ds-table tbody tr:last-child td{border-bottom:none}
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:0.25rem;padding:0.625rem 1.25rem;border:1px solid #d3d9d6;border-radius:4px;background-color:#ffffff;color:#1f2933;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:0.9375rem;font-weight:600;text-decoration:none;cursor:pointer;transition:background-color .15s ease, border-color .15s ease, filter .15s ease, transform .15s ease}
+.ds-btn:hover{border-color:#5f6c66;background-color:#eef1f0}
+.ds-btn-primary{background:#0e5c43;border-color:#0e5c43;color:#ffffff}
+.ds-btn-primary:hover{filter:brightness(1.08);background:#0e5c43;border-color:#0e5c43;transform:translateY(-1px)}
+.ds-notice{display:flex;align-items:center;gap:0.375rem;padding:0.375rem 0.75rem;background-color:rgba(20, 184, 166, 0.12);border-left:4px solid #14b8a6;border-radius:4px;color:#1f2933;font-size:0.9375rem}
+.ds-badge{display:inline-block;padding:0.125rem 0.5rem;background-color:rgba(20, 184, 166, 0.12);border-radius:999px;color:#14b8a6;font-size:0.8125rem;font-weight:600}
+.ds-field{display:flex;flex-direction:column;gap:0.25rem;margin-bottom:0.75rem}
+.ds-label{font-size:0.8125rem;font-weight:600;color:#1f2933}
+.ds-input{width:100%;padding:0.5rem 0.75rem;background-color:#ffffff;border:1px solid #d3d9d6;border-radius:4px;color:#1f2933;font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:0.9375rem}
+.ds-input:focus{outline:none;border-color:#0e5c43;box-shadow:0 0 0 3px rgba(14, 92, 67, 0.15)}
+.ds-footer{background-color:#1f2933;color:#ffffff;padding:1.5rem 0.75rem;font-size:0.8125rem}
+.assistant-nav-header{background:#102b35;color:#fff;border-bottom:1px solid #244752}
+.app-intro,.app-workspace,.app-feature,.app-note{max-width:1200px;margin:0 auto;padding:30px 32px}
+.app-intro{padding-top:48px;padding-bottom:24px}
+.app-intro h1{font-family:'Fraunces',Georgia,serif;font-size:clamp(2rem,4vw,3rem);letter-spacing:-.04em;margin:0 0 10px;color:#16333c}
+.app-intro p,.app-note p{color:#617078;line-height:1.6;max-width:680px}
+.app-layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:start}
+.app-rail{background:#102b35;border-radius:18px;padding:18px;display:grid;gap:6px;position:sticky;top:20px}
+.app-rail a{color:#d5e7e6;text-decoration:none;padding:11px 13px;border-radius:10px;font-weight:600;font-size:14px}
+.app-rail a:hover,.app-rail a:focus-visible,.app-rail a[aria-current='page']{background:#24545a;color:#fff;outline:none}
+.app-panel{min-width:0}
+.app-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.app-action{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border-radius:10px;background:#116b68;color:#fff;text-decoration:none;font-weight:700;transition:background .2s,transform .2s}
+.app-action:hover,.app-action:focus-visible{background:#084d4b;transform:translateY(-2px);outline:2px solid #75c9bd;outline-offset:2px}
+.app-action-secondary{background:#e5f2ef;color:#155b59}
+.app-action-secondary:hover{background:#d1e9e3;color:#103f3e}
+.app-feature{background:linear-gradient(120deg,#12343d,#17665f);color:#fff;border-radius:20px;margin-top:16px;margin-bottom:12px}
+.app-feature h2{font-family:'Fraunces',Georgia,serif;font-size:1.8rem;margin:0 0 8px}
+.app-feature p{color:#d6eeea;margin:0;line-height:1.6}
+.app-workspace{padding-top:14px;padding-bottom:18px}
+.app-workspace h2,.app-workspace h3{color:#16333c;margin:0 0 12px}
+.app-workspace .ds-card{border:1px solid #dce8e5;box-shadow:0 12px 32px rgba(19,51,61,.055);border-radius:16px;padding:24px;overflow-x:auto}
+.app-workspace .ds-card p{color:#617078;line-height:1.55}
+.app-note{padding-top:4px;padding-bottom:34px}
+.app-note strong{color:#21464a}
+.app-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.app-kicker{text-transform:uppercase;letter-spacing:.13em;font-size:12px;font-weight:800;color:#19877c}
+.app-intro .app-kicker{margin-bottom:10px}
+.app-chip{display:inline-block;padding:7px 11px;border-radius:999px;background:#e5f2ef;color:#165c58;font-size:12px;font-weight:700}
+@media (max-width:800px){.app-layout{grid-template-columns:1fr}.app-rail{position:static;display:flex;flex-wrap:wrap}.app-rail a{padding:9px 11px}.app-split{grid-template-columns:1fr}.app-intro,.app-workspace,.app-feature,.app-note{padding-left:18px;padding-right:18px}.app-feature{margin-left:18px;margin-right:18px}}

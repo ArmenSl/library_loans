@@ -7,7 +7,7 @@
     "description": "",
     "owner": "BESSER User",
     "createdAt": "2026-12-08T13:52:11.861Z",
-    "currentDiagramType": "ClassDiagram",
+    "currentDiagramType": "GUINoCodeDiagram",
     "currentDiagramIndices": {
       "ClassDiagram": 0,
       "ObjectDiagram": 0,
@@ -22,7 +22,3748 @@
       "NNDiagram": 0,
       "BPMN": 0
     },
-    "diagrams": {},
+    "diagrams": {
+      "ClassDiagram": [
+        {
+          "id": "fd5a64ab-0883-41dd-a873-c8454e901fc0",
+          "title": "Class Diagram",
+          "model": {
+            "version": "3.0.0",
+            "type": "ClassDiagram",
+            "size": {
+              "width": 1040,
+              "height": 530
+            },
+            "interactive": {
+              "elements": {},
+              "relationships": {}
+            },
+            "elements": {
+              "bd129439-c343-4d05-92aa-096a7aa15a4e": {
+                "id": "bd129439-c343-4d05-92aa-096a7aa15a4e",
+                "name": "Person",
+                "type": "AbstractClass",
+                "owner": null,
+                "bounds": {
+                  "x": -60,
+                  "y": 217.5,
+                  "width": 220,
+                  "height": 100
+                },
+                "attributes": [
+                  "3f871593-542f-4d1a-95ca-9cc80ad9cb40",
+                  "def67981-fd04-42b7-8621-a028cdc6d8e4"
+                ],
+                "methods": []
+              },
+              "3f871593-542f-4d1a-95ca-9cc80ad9cb40": {
+                "id": "3f871593-542f-4d1a-95ca-9cc80ad9cb40",
+                "name": "name",
+                "type": "ClassAttribute",
+                "owner": "bd129439-c343-4d05-92aa-096a7aa15a4e",
+                "bounds": {
+                  "x": -59.5,
+                  "y": 268,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "def67981-fd04-42b7-8621-a028cdc6d8e4": {
+                "id": "def67981-fd04-42b7-8621-a028cdc6d8e4",
+                "name": "email",
+                "type": "ClassAttribute",
+                "owner": "bd129439-c343-4d05-92aa-096a7aa15a4e",
+                "bounds": {
+                  "x": -59.5,
+                  "y": 293,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "51de4dfc-9428-4155-9a5d-48f87576fb4e": {
+                "id": "51de4dfc-9428-4155-9a5d-48f87576fb4e",
+                "name": "Member",
+                "type": "Class",
+                "owner": null,
+                "bounds": {
+                  "x": -23.333333333333314,
+                  "y": -17.5,
+                  "width": 220,
+                  "height": 65
+                },
+                "attributes": [
+                  "a75427b2-5bbd-4475-b53b-aa0c83f77d63"
+                ],
+                "methods": []
+              },
+              "a75427b2-5bbd-4475-b53b-aa0c83f77d63": {
+                "id": "a75427b2-5bbd-4475-b53b-aa0c83f77d63",
+                "name": "membershipDate",
+                "type": "ClassAttribute",
+                "owner": "51de4dfc-9428-4155-9a5d-48f87576fb4e",
+                "bounds": {
+                  "x": -22.833333333333314,
+                  "y": 23,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "date",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "735e0859-b196-4c52-88f0-f59c8a50612a": {
+                "id": "735e0859-b196-4c52-88f0-f59c8a50612a",
+                "name": "Librarian",
+                "type": "Class",
+                "owner": null,
+                "bounds": {
+                  "x": -376.66666666666663,
+                  "y": -252.5,
+                  "width": 220,
+                  "height": 65
+                },
+                "attributes": [
+                  "a42aadd8-fe5f-400c-a2e0-db21fb09bab4"
+                ],
+                "methods": []
+              },
+              "a42aadd8-fe5f-400c-a2e0-db21fb09bab4": {
+                "id": "a42aadd8-fe5f-400c-a2e0-db21fb09bab4",
+                "name": "employeeId",
+                "type": "ClassAttribute",
+                "owner": "735e0859-b196-4c52-88f0-f59c8a50612a",
+                "bounds": {
+                  "x": -376.16666666666663,
+                  "y": -212,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": true,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "c0759f9c-2a20-4557-8e8a-110e8ea37410": {
+                "id": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                "name": "Book",
+                "type": "Class",
+                "owner": null,
+                "bounds": {
+                  "x": -303.33333333333326,
+                  "y": -67.5,
+                  "width": 220,
+                  "height": 165
+                },
+                "attributes": [
+                  "a617a1d5-02a3-4338-b739-07ca84024fa8",
+                  "b83d612b-d90e-478f-bc46-7683dff10b79",
+                  "58ed59f1-1430-4523-8b38-f446e9601630",
+                  "4e84cf42-0051-430b-ab56-5aa9a6ae9c95",
+                  "4a789737-9e1e-4f5a-9064-d2a8a6f24359"
+                ],
+                "methods": []
+              },
+              "a617a1d5-02a3-4338-b739-07ca84024fa8": {
+                "id": "a617a1d5-02a3-4338-b739-07ca84024fa8",
+                "name": "title",
+                "type": "ClassAttribute",
+                "owner": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                "bounds": {
+                  "x": -302.83333333333326,
+                  "y": -27,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "b83d612b-d90e-478f-bc46-7683dff10b79": {
+                "id": "b83d612b-d90e-478f-bc46-7683dff10b79",
+                "name": "author",
+                "type": "ClassAttribute",
+                "owner": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                "bounds": {
+                  "x": -302.83333333333326,
+                  "y": -2,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "58ed59f1-1430-4523-8b38-f446e9601630": {
+                "id": "58ed59f1-1430-4523-8b38-f446e9601630",
+                "name": "ISBN",
+                "type": "ClassAttribute",
+                "owner": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                "bounds": {
+                  "x": -302.83333333333326,
+                  "y": 23,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "str",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "4e84cf42-0051-430b-ab56-5aa9a6ae9c95": {
+                "id": "4e84cf42-0051-430b-ab56-5aa9a6ae9c95",
+                "name": "publicationYear",
+                "type": "ClassAttribute",
+                "owner": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                "bounds": {
+                  "x": -302.83333333333326,
+                  "y": 48,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "int",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "4a789737-9e1e-4f5a-9064-d2a8a6f24359": {
+                "id": "4a789737-9e1e-4f5a-9064-d2a8a6f24359",
+                "name": "copiesAvailable",
+                "type": "ClassAttribute",
+                "owner": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                "bounds": {
+                  "x": -302.83333333333326,
+                  "y": 73,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "int",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "bc7f3145-d636-491f-a4e1-5f48ecf2c97a": {
+                "id": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a",
+                "name": "Loan",
+                "type": "Class",
+                "owner": null,
+                "bounds": {
+                  "x": -60,
+                  "y": -302.5,
+                  "width": 220,
+                  "height": 115
+                },
+                "attributes": [
+                  "d177698d-924d-4e41-9d05-9f2d0cc6562c",
+                  "85d9130c-375c-4e1b-88c9-08c3bf14d953",
+                  "e27a5236-1639-49df-833b-07f4059d08a0"
+                ],
+                "methods": []
+              },
+              "d177698d-924d-4e41-9d05-9f2d0cc6562c": {
+                "id": "d177698d-924d-4e41-9d05-9f2d0cc6562c",
+                "name": "loanDate",
+                "type": "ClassAttribute",
+                "owner": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a",
+                "bounds": {
+                  "x": -59.5,
+                  "y": -262,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "date",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "85d9130c-375c-4e1b-88c9-08c3bf14d953": {
+                "id": "85d9130c-375c-4e1b-88c9-08c3bf14d953",
+                "name": "dueDate",
+                "type": "ClassAttribute",
+                "owner": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a",
+                "bounds": {
+                  "x": -59.5,
+                  "y": -237,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "date",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": false,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              },
+              "e27a5236-1639-49df-833b-07f4059d08a0": {
+                "id": "e27a5236-1639-49df-833b-07f4059d08a0",
+                "name": "returnDate",
+                "type": "ClassAttribute",
+                "owner": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a",
+                "bounds": {
+                  "x": -59.5,
+                  "y": -212,
+                  "width": 219,
+                  "height": 25
+                },
+                "code": "",
+                "visibility": "public",
+                "attributeType": "date",
+                "implementationType": "none",
+                "stateMachineId": "",
+                "quantumCircuitId": "",
+                "neuralNetworkId": "",
+                "isOptional": true,
+                "isDerived": false,
+                "isId": false,
+                "isExternalId": false
+              }
+            },
+            "relationships": {
+              "acd75870-c316-41ff-a388-d511ef99db8b": {
+                "id": "acd75870-c316-41ff-a388-d511ef99db8b",
+                "name": "",
+                "type": "ClassInheritance",
+                "owner": null,
+                "bounds": {
+                  "x": -395,
+                  "y": 40,
+                  "width": 458.8984375,
+                  "height": 337
+                },
+                "path": [
+                  {
+                    "x": 5,
+                    "y": 40
+                  },
+                  {
+                    "x": 5,
+                    "y": 0
+                  },
+                  {
+                    "x": 155,
+                    "y": 0
+                  },
+                  {
+                    "x": 155,
+                    "y": 317.5
+                  },
+                  {
+                    "x": 445,
+                    "y": 317.5
+                  },
+                  {
+                    "x": 445,
+                    "y": 277.5
+                  }
+                ],
+                "source": {
+                  "direction": "Up",
+                  "element": "51de4dfc-9428-4155-9a5d-48f87576fb4e",
+                  "multiplicity": "1",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Down",
+                  "element": "bd129439-c343-4d05-92aa-096a7aa15a4e",
+                  "multiplicity": "1",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "917c9dfb-4cb5-428d-9d6e-963ee55ab0f1": {
+                "id": "917c9dfb-4cb5-428d-9d6e-963ee55ab0f1",
+                "name": "",
+                "type": "ClassInheritance",
+                "owner": null,
+                "bounds": {
+                  "x": -271.66666666666663,
+                  "y": -292.5,
+                  "width": 335.56510416666663,
+                  "height": 669.5
+                },
+                "path": [
+                  {
+                    "x": 5,
+                    "y": 40
+                  },
+                  {
+                    "x": 5,
+                    "y": 0
+                  },
+                  {
+                    "x": 155,
+                    "y": 0
+                  },
+                  {
+                    "x": 155,
+                    "y": 650
+                  },
+                  {
+                    "x": 321.66666666666663,
+                    "y": 650
+                  },
+                  {
+                    "x": 321.66666666666663,
+                    "y": 610
+                  }
+                ],
+                "source": {
+                  "direction": "Up",
+                  "element": "735e0859-b196-4c52-88f0-f59c8a50612a",
+                  "multiplicity": "1",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Down",
+                  "element": "bd129439-c343-4d05-92aa-096a7aa15a4e",
+                  "multiplicity": "1",
+                  "role": "",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "34e1dd01-73f1-4d8a-ad29-076c5ece6a86": {
+                "id": "34e1dd01-73f1-4d8a-ad29-076c5ece6a86",
+                "name": "managedBooks",
+                "type": "ClassBidirectional",
+                "owner": null,
+                "bounds": {
+                  "x": -455.50260416666663,
+                  "y": -230,
+                  "width": 616.1276041666666,
+                  "height": 432
+                },
+                "path": [
+                  {
+                    "x": 78.8359375,
+                    "y": 10
+                  },
+                  {
+                    "x": 38.8359375,
+                    "y": 10
+                  },
+                  {
+                    "x": 38.8359375,
+                    "y": 82.5
+                  },
+                  {
+                    "x": 535.5026041666666,
+                    "y": 82.5
+                  },
+                  {
+                    "x": 535.5026041666666,
+                    "y": 392.5
+                  },
+                  {
+                    "x": 495.50260416666663,
+                    "y": 392.5
+                  }
+                ],
+                "source": {
+                  "direction": "Left",
+                  "element": "735e0859-b196-4c52-88f0-f59c8a50612a",
+                  "multiplicity": "0..*",
+                  "role": "managers",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Right",
+                  "element": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                  "multiplicity": "0..*",
+                  "role": "managedBooks",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "59658c62-b822-4576-90b6-7c5c59a79404": {
+                "id": "59658c62-b822-4576-90b6-7c5c59a79404",
+                "name": "member",
+                "type": "ClassBidirectional",
+                "owner": null,
+                "bounds": {
+                  "x": 4.036458333333343,
+                  "y": -187.5,
+                  "width": 92.7265625,
+                  "height": 180.5
+                },
+                "path": [
+                  {
+                    "x": 64.296875,
+                    "y": 0
+                  },
+                  {
+                    "x": 64.296875,
+                    "y": 170
+                  }
+                ],
+                "source": {
+                  "direction": "Down",
+                  "element": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a",
+                  "multiplicity": "0..*",
+                  "role": "loans",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Up",
+                  "element": "51de4dfc-9428-4155-9a5d-48f87576fb4e",
+                  "multiplicity": "1",
+                  "role": "member",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              },
+              "e13f2fe5-6722-4f85-bcac-000cbeac5539": {
+                "id": "e13f2fe5-6722-4f85-bcac-000cbeac5539",
+                "name": "book",
+                "type": "ClassBidirectional",
+                "owner": null,
+                "bounds": {
+                  "x": -234.49739583333326,
+                  "y": -187.5,
+                  "width": 312.92708333333326,
+                  "height": 130.5
+                },
+                "path": [
+                  {
+                    "x": 284.49739583333326,
+                    "y": 0
+                  },
+                  {
+                    "x": 284.49739583333326,
+                    "y": 60
+                  },
+                  {
+                    "x": 41.1640625,
+                    "y": 60
+                  },
+                  {
+                    "x": 41.1640625,
+                    "y": 120
+                  }
+                ],
+                "source": {
+                  "direction": "Down",
+                  "element": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a",
+                  "multiplicity": "0..*",
+                  "role": "loans",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "target": {
+                  "direction": "Up",
+                  "element": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                  "multiplicity": "1",
+                  "role": "book",
+                  "navigable": true,
+                  "bounds": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 0,
+                    "height": 0
+                  }
+                },
+                "isManuallyLayouted": false
+              }
+            },
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-08T13:53:04.286Z"
+        }
+      ],
+      "GUINoCodeDiagram": [
+        {
+          "id": "bcedcf5d-0b4f-435b-a148-3fa38b856dfe",
+          "title": "GUI Diagram",
+          "model": {
+            "pages": [
+              {
+                "id": "page-dashboard",
+                "name": "Dashboard",
+                "route_path": "/dashboard",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Library Loans Admin"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/books",
+                                    "data-navigate-to": "books"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Books"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/members",
+                                    "data-navigate-to": "members"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Members"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/loans",
+                                    "data-navigate-to": "loans"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Loans"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/librarians",
+                                    "data-navigate-to": "librarians"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Librarians"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Library Loans Admin",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-kicker"
+                                  },
+                                  "content": "Operations overview",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Review the collection, membership and lending activity from one workspace.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-action",
+                                        "href": "/loans"
+                                      },
+                                      "content": "Record loan",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-action app-action-secondary",
+                                        "href": "/books"
+                                      },
+                                      "content": "Manage books",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-action app-action-secondary",
+                                        "href": "/members"
+                                      },
+                                      "content": "Manage members",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Workspace",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-layout"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-rail"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "a",
+                                          "attributes": {
+                                            "href": "/dashboard",
+                                            "aria-current": "page"
+                                          },
+                                          "content": "Dashboard",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "a",
+                                          "attributes": {
+                                            "href": "/books"
+                                          },
+                                          "content": "Books",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "a",
+                                          "attributes": {
+                                            "href": "/members"
+                                          },
+                                          "content": "Members",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "a",
+                                          "attributes": {
+                                            "href": "/loans"
+                                          },
+                                          "content": "Loans",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "a",
+                                          "attributes": {
+                                            "href": "/librarians"
+                                          },
+                                          "content": "Librarians",
+                                          "type": "text",
+                                          "editable": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-panel"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "p",
+                                          "content": "Use the navigation to open a record table and manage its entries.",
+                                          "type": "text",
+                                          "editable": true
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-feature"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Lending at a glance",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Collection and loan figures below are drawn from the library records.",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "ds-section"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-grid-2"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-workspace"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "content": "Books in the collection",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "ds-card"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "Book records",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                                                "aggregation": "count"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-workspace"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "content": "Registered members",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "ds-card"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "Members",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "51de4dfc-9428-4155-9a5d-48f87576fb4e",
+                                                "aggregation": "count"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "bar-chart",
+                                      "attributes": {
+                                        "class": "bar-chart-component",
+                                        "chart-title": "Available copies by publication year",
+                                        "show-grid": "true",
+                                        "show-legend": "true",
+                                        "aggregation": "sum",
+                                        "series": "[{\"name\": \"Copies available\", \"data-source\": \"c0759f9c-2a20-4557-8e8a-110e8ea37410\", \"color\": \"#3498db\", \"data\": [{\"name\": \"1999\", \"value\": 24, \"color\": null}, {\"name\": \"2005\", \"value\": 48, \"color\": null}, {\"name\": \"2018\", \"value\": 112, \"color\": null}, {\"name\": \"2021\", \"value\": 68, \"color\": null}], \"label-field\": \"4e84cf42-0051-430b-ab56-5aa9a6ae9c95\", \"data-field\": \"4a789737-9e1e-4f5a-9064-d2a8a6f24359\"}]",
+                                        "bar-width": "30",
+                                        "orientation": "vertical",
+                                        "stacked": "false"
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "400px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "line-chart",
+                                      "attributes": {
+                                        "class": "line-chart-component",
+                                        "chart-title": "Loans by due date",
+                                        "show-grid": "true",
+                                        "show-legend": "true",
+                                        "aggregation": "count",
+                                        "series": "[{\"name\": \"Loans by due date\", \"data-source\": \"bc7f3145-d636-491f-a4e1-5f48ecf2c97a\", \"color\": \"#3498db\", \"data\": [{\"name\": \"2026-12-04\", \"value\": 6, \"color\": null}, {\"name\": \"2026-12-11\", \"value\": 13, \"color\": null}, {\"name\": \"2026-12-18\", \"value\": 9, \"color\": null}, {\"name\": \"2026-12-25\", \"value\": 4, \"color\": null}], \"label-field\": \"85d9130c-375c-4e1b-88c9-08c3bf14d953\"}]",
+                                        "line-width": "2",
+                                        "curve-type": "monotone",
+                                        "show-tooltip": "true",
+                                        "animate": "true"
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "400px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Loan register",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Loan register overview",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "false",
+                                        "rows-per-page": "5",
+                                        "data-source": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a",
+                                        "columns": "[{\"field\": \"loanDate\", \"label\": \"Loan date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"dueDate\", \"label\": \"Due date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"returnDate\", \"label\": \"Return date\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-loan-dashboard",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-books",
+                "name": "Books",
+                "route_path": "/books",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Library Loans Admin"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/books",
+                                    "data-navigate-to": "books"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Books"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/members",
+                                    "data-navigate-to": "members"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Members"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/loans",
+                                    "data-navigate-to": "loans"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Loans"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/librarians",
+                                    "data-navigate-to": "librarians"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Librarians"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Books",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-kicker"
+                                  },
+                                  "content": "Collection management",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Maintain titles, bibliographic details and available-copy counts.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "attributes": {
+                                        "class": "app-chip"
+                                      },
+                                      "content": "Use Add in the table to create a book",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Navigate",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-rail"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/dashboard"
+                                      },
+                                      "content": "Dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/books",
+                                        "aria-current": "page"
+                                      },
+                                      "content": "Books",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/members"
+                                      },
+                                      "content": "Members",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/loans"
+                                      },
+                                      "content": "Loans",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/librarians"
+                                      },
+                                      "content": "Librarians",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-feature"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Collection register",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Select a record to edit its details. Use the table controls to add or remove books.",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Book inventory",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "true",
+                                        "rows-per-page": "5",
+                                        "data-source": "c0759f9c-2a20-4557-8e8a-110e8ea37410",
+                                        "columns": "[{\"field\": \"title\", \"label\": \"Title\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"author\", \"label\": \"Author\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"ISBN\", \"label\": \"ISBN\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"publicationYear\", \"label\": \"Publication year\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"copiesAvailable\", \"label\": \"Copies available\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-book-books",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-note"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Working with availability",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "content": "Enter a whole number of zero or more for available copies. Review related lending records on the",
+                                      "style": {
+                                        "margin-right": "0.25em"
+                                      },
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/loans"
+                                      },
+                                      "content": "Loans",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "span",
+                                      "content": "page before removing a title.",
+                                      "style": {
+                                        "margin-left": "0.25em"
+                                      },
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-members",
+                "name": "Members",
+                "route_path": "/members",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Library Loans Admin"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/books",
+                                    "data-navigate-to": "books"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Books"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/members",
+                                    "data-navigate-to": "members"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Members"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/loans",
+                                    "data-navigate-to": "loans"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Loans"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/librarians",
+                                    "data-navigate-to": "librarians"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Librarians"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Members",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-kicker"
+                                  },
+                                  "content": "Membership register",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Keep contact details and membership dates together in one searchable table.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "attributes": {
+                                        "class": "app-chip"
+                                      },
+                                      "content": "Use Add in the table to create a member",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Navigate",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-rail"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/dashboard"
+                                      },
+                                      "content": "Dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/books"
+                                      },
+                                      "content": "Books",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/members",
+                                        "aria-current": "page"
+                                      },
+                                      "content": "Members",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/loans"
+                                      },
+                                      "content": "Loans",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/librarians"
+                                      },
+                                      "content": "Librarians",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-feature"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Membership records",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Add members or select an existing entry to update its contact information.",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Member directory",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "true",
+                                        "rows-per-page": "5",
+                                        "data-source": "51de4dfc-9428-4155-9a5d-48f87576fb4e",
+                                        "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"membershipDate\", \"label\": \"Membership date\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-member-members",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-loans",
+                "name": "Loans",
+                "route_path": "/loans",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Library Loans Admin"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/books",
+                                    "data-navigate-to": "books"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Books"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/members",
+                                    "data-navigate-to": "members"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Members"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/loans",
+                                    "data-navigate-to": "loans"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Loans"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/librarians",
+                                    "data-navigate-to": "librarians"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Librarians"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Loans",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-kicker"
+                                  },
+                                  "content": "Lending register",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Record borrowing dates, due dates and returns alongside the associated member and book.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "attributes": {
+                                        "class": "app-chip"
+                                      },
+                                      "content": "Use Add in the table to record a loan",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Navigate",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-rail"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/dashboard"
+                                      },
+                                      "content": "Dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/books"
+                                      },
+                                      "content": "Books",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/members"
+                                      },
+                                      "content": "Members",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/loans",
+                                        "aria-current": "page"
+                                      },
+                                      "content": "Loans",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/librarians"
+                                      },
+                                      "content": "Librarians",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-feature"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Track each loan",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Consult the return-date column to distinguish loans awaiting return from completed loans.",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Loan records",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "true",
+                                        "rows-per-page": "5",
+                                        "data-source": "bc7f3145-d636-491f-a4e1-5f48ecf2c97a",
+                                        "columns": "[{\"field\": \"loanDate\", \"label\": \"Loan date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"dueDate\", \"label\": \"Due date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"returnDate\", \"label\": \"Return date\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-loan-loans",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-note"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Return records",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "content": "A blank return date indicates that no return has been recorded. Select a loan in the table to edit its dates; consult",
+                                      "style": {
+                                        "margin-right": "0.25em"
+                                      },
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/books"
+                                      },
+                                      "content": "Books",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "span",
+                                      "content": "for available copies.",
+                                      "style": {
+                                        "margin-left": "0.25em"
+                                      },
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-librarians",
+                "name": "Librarians",
+                "route_path": "/librarians",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "Library Loans Admin"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/books",
+                                    "data-navigate-to": "books"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Books"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/members",
+                                    "data-navigate-to": "members"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Members"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/loans",
+                                    "data-navigate-to": "loans"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Loans"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/librarians",
+                                    "data-navigate-to": "librarians"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Librarians"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "content": "Librarians",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-kicker"
+                                  },
+                                  "content": "Staff directory",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Maintain staff names, contact details and employee identifiers.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "span",
+                                      "attributes": {
+                                        "class": "app-chip"
+                                      },
+                                      "content": "Use Add in the table to create a librarian",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Navigate",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-rail"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/dashboard"
+                                      },
+                                      "content": "Dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/books"
+                                      },
+                                      "content": "Books",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/members"
+                                      },
+                                      "content": "Members",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/loans"
+                                      },
+                                      "content": "Loans",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/librarians",
+                                        "aria-current": "page"
+                                      },
+                                      "content": "Librarians",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-feature"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h2",
+                                  "content": "Library staff",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Find librarian accounts and maintain the details associated with each employee.",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-workspace"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Librarian directory",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "true",
+                                        "rows-per-page": "5",
+                                        "data-source": "735e0859-b196-4c52-88f0-f59c8a50612a",
+                                        "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"employeeId\", \"label\": \"Employee id\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-librarian-librarians",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "styles": [
+              {
+                "selectors": [],
+                "selectorsAdd": "*",
+                "style": {
+                  "box-sizing": "border-box"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ":root",
+                "style": {
+                  "--ds-primary": "#0e5c43",
+                  "--ds-secondary": "#1f2933",
+                  "--ds-accent": "#14b8a6",
+                  "--ds-surface": "#ffffff",
+                  "--ds-background": "#eef1f0",
+                  "--ds-text": "#1f2933",
+                  "--ds-muted": "#5f6c66",
+                  "--ds-border": "#d3d9d6",
+                  "--ds-radius": "4px",
+                  "--ds-shadow": "0 1px 3px rgba(15, 42, 30, 0.12)",
+                  "--ds-space-md": "0.75rem",
+                  "--ds-space-lg": "1rem",
+                  "--ds-font": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "--ds-font-heading": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-page"
+                  }
+                ],
+                "style": {
+                  "margin": "0",
+                  "background-color": "#eef1f0",
+                  "color": "#1f2933",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "0.9375rem",
+                  "font-weight": "400",
+                  "line-height": "1.5",
+                  "min-height": "100vh"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-container"
+                  }
+                ],
+                "style": {
+                  "max-width": "1180px",
+                  "margin": "0 auto",
+                  "padding-left": "0.75rem",
+                  "padding-right": "0.75rem",
+                  "width": "100%"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-section"
+                  }
+                ],
+                "style": {
+                  "padding-top": "2.5rem",
+                  "padding-bottom": "2.5rem",
+                  "padding-left": "0.75rem",
+                  "padding-right": "0.75rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".assistant-main > .ds-section",
+                "style": {
+                  "padding-top": "1rem",
+                  "padding-bottom": "1rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-nav"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "justify-content": "space-between",
+                  "gap": "0.75rem",
+                  "padding-top": "0.375rem",
+                  "padding-bottom": "0.375rem",
+                  "padding-left": "0.75rem",
+                  "padding-right": "0.75rem",
+                  "background-color": "#ffffff",
+                  "border-bottom": "1px solid #d3d9d6"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-hero"
+                  }
+                ],
+                "style": {
+                  "background": "linear-gradient(135deg, #0e5c43 0%, #1f2933 100%)",
+                  "color": "#ffffff",
+                  "padding-top": "2.5rem",
+                  "padding-bottom": "2.5rem",
+                  "padding-left": "0.75rem",
+                  "padding-right": "0.75rem",
+                  "text-align": "left"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-hero .ds-heading",
+                "style": {
+                  "color": "#ffffff"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-heading"
+                  }
+                ],
+                "style": {
+                  "margin": "0 0 0.375rem 0",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "1.625rem",
+                  "font-weight": "650",
+                  "line-height": "1.15",
+                  "letter-spacing": "-0.02em",
+                  "color": "#1f2933"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-hero h1.ds-heading, .ds-hero .ds-heading",
+                "style": {
+                  "font-size": "2.25rem",
+                  "font-weight": "700",
+                  "letter-spacing": "-0.03em",
+                  "line-height": "1.08",
+                  "max-width": "22ch"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-card"
+                  }
+                ],
+                "style": {
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "padding": "1rem",
+                  "box-shadow": "0 1px 2px rgba(31, 41, 51, 0.05), 0 4px 16px rgba(31, 41, 51, 0.06)",
+                  "transition": "box-shadow .2s ease, transform .2s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-card:hover",
+                "style": {
+                  "box-shadow": "0 2px 4px rgba(31, 41, 51, 0.06), 0 12px 32px rgba(31, 41, 51, 0.1)",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-2"
+                  }
+                ],
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(2, minmax(0, 1fr))",
+                  "gap": "1rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-3"
+                  }
+                ],
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(3, minmax(0, 1fr))",
+                  "gap": "1rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-2"
+                  }
+                ],
+                "atRuleType": "media",
+                "mediaText": "(max-width: 768px)",
+                "style": {
+                  "grid-template-columns": "1fr"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-3"
+                  }
+                ],
+                "atRuleType": "media",
+                "mediaText": "(max-width: 768px)",
+                "style": {
+                  "grid-template-columns": "1fr"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "0.25rem",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "padding": "1rem",
+                  "box-shadow": "0 1px 2px rgba(31, 41, 51, 0.05), 0 4px 16px rgba(31, 41, 51, 0.06)",
+                  "transition": "box-shadow .2s ease, transform .2s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-kpi:hover",
+                "style": {
+                  "box-shadow": "0 2px 4px rgba(31, 41, 51, 0.06), 0 12px 32px rgba(31, 41, 51, 0.1)",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi-value"
+                  }
+                ],
+                "style": {
+                  "font-family": "ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace",
+                  "font-size": "2.25rem",
+                  "font-weight": "700",
+                  "line-height": "1.05",
+                  "letter-spacing": "-0.02em",
+                  "color": "#0e5c43"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi-label"
+                  }
+                ],
+                "style": {
+                  "font-size": "0.8125rem",
+                  "font-weight": "600",
+                  "letter-spacing": "0.04em",
+                  "text-transform": "uppercase",
+                  "color": "#5f6c66"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-table-wrap"
+                  }
+                ],
+                "style": {
+                  "overflow-x": "auto",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-table"
+                  }
+                ],
+                "style": {
+                  "width": "100%",
+                  "border-collapse": "collapse",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "overflow": "hidden",
+                  "font-size": "0.9375rem",
+                  "color": "#1f2933"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table th",
+                "style": {
+                  "text-align": "left",
+                  "padding": "0.75rem 1rem",
+                  "background-color": "#eef1f0",
+                  "border-bottom": "2px solid #d3d9d6",
+                  "font-weight": "600",
+                  "font-size": "0.8125rem",
+                  "letter-spacing": "0.02em",
+                  "text-transform": "uppercase",
+                  "color": "#5f6c66"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table td",
+                "style": {
+                  "padding": "0.75rem 1rem",
+                  "border-bottom": "1px solid #d3d9d6"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table tbody tr:last-child td",
+                "style": {
+                  "border-bottom": "none"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-btn"
+                  }
+                ],
+                "style": {
+                  "display": "inline-flex",
+                  "align-items": "center",
+                  "justify-content": "center",
+                  "gap": "0.25rem",
+                  "padding": "0.625rem 1.25rem",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "background-color": "#ffffff",
+                  "color": "#1f2933",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "0.9375rem",
+                  "font-weight": "600",
+                  "text-decoration": "none",
+                  "cursor": "pointer",
+                  "transition": "background-color .15s ease, border-color .15s ease, filter .15s ease, transform .15s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-btn:hover",
+                "style": {
+                  "border-color": "#5f6c66",
+                  "background-color": "#eef1f0"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-btn-primary"
+                  }
+                ],
+                "style": {
+                  "background": "#0e5c43",
+                  "border-color": "#0e5c43",
+                  "color": "#ffffff"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-btn-primary:hover",
+                "style": {
+                  "filter": "brightness(1.08)",
+                  "background": "#0e5c43",
+                  "border-color": "#0e5c43",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-notice"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "gap": "0.375rem",
+                  "padding": "0.375rem 0.75rem",
+                  "background-color": "rgba(20, 184, 166, 0.12)",
+                  "border-left": "4px solid #14b8a6",
+                  "border-radius": "4px",
+                  "color": "#1f2933",
+                  "font-size": "0.9375rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-badge"
+                  }
+                ],
+                "style": {
+                  "display": "inline-block",
+                  "padding": "0.125rem 0.5rem",
+                  "background-color": "rgba(20, 184, 166, 0.12)",
+                  "border-radius": "999px",
+                  "color": "#14b8a6",
+                  "font-size": "0.8125rem",
+                  "font-weight": "600"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-field"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "0.25rem",
+                  "margin-bottom": "0.75rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-label"
+                  }
+                ],
+                "style": {
+                  "font-size": "0.8125rem",
+                  "font-weight": "600",
+                  "color": "#1f2933"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-input"
+                  }
+                ],
+                "style": {
+                  "width": "100%",
+                  "padding": "0.5rem 0.75rem",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "color": "#1f2933",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "0.9375rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-input:focus",
+                "style": {
+                  "outline": "none",
+                  "border-color": "#0e5c43",
+                  "box-shadow": "0 0 0 3px rgba(14, 92, 67, 0.15)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-footer"
+                  }
+                ],
+                "style": {
+                  "background-color": "#1f2933",
+                  "color": "#ffffff",
+                  "padding": "1.5rem 0.75rem",
+                  "font-size": "0.8125rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".assistant-nav-header",
+                "style": {
+                  "background": "#102b35",
+                  "color": "#fff",
+                  "border-bottom": "1px solid #244752"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro,.app-workspace,.app-feature,.app-note",
+                "style": {
+                  "max-width": "1200px",
+                  "margin": "0 auto",
+                  "padding": "30px 32px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro",
+                "style": {
+                  "padding-top": "48px",
+                  "padding-bottom": "24px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro h1",
+                "style": {
+                  "font-family": "'Fraunces',Georgia,serif",
+                  "font-size": "clamp(2rem,4vw,3rem)",
+                  "letter-spacing": "-.04em",
+                  "margin": "0 0 10px",
+                  "color": "#16333c"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro p,.app-note p",
+                "style": {
+                  "color": "#617078",
+                  "line-height": "1.6",
+                  "max-width": "680px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-layout",
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "190px minmax(0,1fr)",
+                  "gap": "28px",
+                  "align-items": "start"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-rail",
+                "style": {
+                  "background": "#102b35",
+                  "border-radius": "18px",
+                  "padding": "18px",
+                  "display": "grid",
+                  "gap": "6px",
+                  "position": "sticky",
+                  "top": "20px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-rail a",
+                "style": {
+                  "color": "#d5e7e6",
+                  "text-decoration": "none",
+                  "padding": "11px 13px",
+                  "border-radius": "10px",
+                  "font-weight": "600",
+                  "font-size": "14px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-rail a:hover,.app-rail a:focus-visible,.app-rail a[aria-current='page']",
+                "style": {
+                  "background": "#24545a",
+                  "color": "#fff",
+                  "outline": "none"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-panel",
+                "style": {
+                  "min-width": "0"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-actions",
+                "style": {
+                  "display": "flex",
+                  "gap": "10px",
+                  "flex-wrap": "wrap",
+                  "margin-top": "22px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-action",
+                "style": {
+                  "display": "inline-flex",
+                  "align-items": "center",
+                  "justify-content": "center",
+                  "padding": "11px 16px",
+                  "border-radius": "10px",
+                  "background": "#116b68",
+                  "color": "#fff",
+                  "text-decoration": "none",
+                  "font-weight": "700",
+                  "transition": "background .2s,transform .2s"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-action:hover,.app-action:focus-visible",
+                "style": {
+                  "background": "#084d4b",
+                  "transform": "translateY(-2px)",
+                  "outline": "2px solid #75c9bd",
+                  "outline-offset": "2px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-action-secondary",
+                "style": {
+                  "background": "#e5f2ef",
+                  "color": "#155b59"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-action-secondary:hover",
+                "style": {
+                  "background": "#d1e9e3",
+                  "color": "#103f3e"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-feature",
+                "style": {
+                  "background": "linear-gradient(120deg,#12343d,#17665f)",
+                  "color": "#fff",
+                  "border-radius": "20px",
+                  "margin-top": "16px",
+                  "margin-bottom": "12px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-feature h2",
+                "style": {
+                  "font-family": "'Fraunces',Georgia,serif",
+                  "font-size": "1.8rem",
+                  "margin": "0 0 8px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-feature p",
+                "style": {
+                  "color": "#d6eeea",
+                  "margin": "0",
+                  "line-height": "1.6"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-workspace",
+                "style": {
+                  "padding-top": "14px",
+                  "padding-bottom": "18px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-workspace h2,.app-workspace h3",
+                "style": {
+                  "color": "#16333c",
+                  "margin": "0 0 12px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-workspace .ds-card",
+                "style": {
+                  "border": "1px solid #dce8e5",
+                  "box-shadow": "0 12px 32px rgba(19,51,61,.055)",
+                  "border-radius": "16px",
+                  "padding": "24px",
+                  "overflow-x": "auto"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-workspace .ds-card p",
+                "style": {
+                  "color": "#617078",
+                  "line-height": "1.55"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-note",
+                "style": {
+                  "padding-top": "4px",
+                  "padding-bottom": "34px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-note strong",
+                "style": {
+                  "color": "#21464a"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-split",
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(2,minmax(0,1fr))",
+                  "gap": "18px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-kicker",
+                "style": {
+                  "text-transform": "uppercase",
+                  "letter-spacing": ".13em",
+                  "font-size": "12px",
+                  "font-weight": "800",
+                  "color": "#19877c"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro .app-kicker",
+                "style": {
+                  "margin-bottom": "10px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-chip",
+                "style": {
+                  "display": "inline-block",
+                  "padding": "7px 11px",
+                  "border-radius": "999px",
+                  "background": "#e5f2ef",
+                  "color": "#165c58",
+                  "font-size": "12px",
+                  "font-weight": "700"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-layout",
+                "style": {
+                  "grid-template-columns": "1fr"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:800px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-rail",
+                "style": {
+                  "position": "static",
+                  "display": "flex",
+                  "flex-wrap": "wrap"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:800px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-rail a",
+                "style": {
+                  "padding": "9px 11px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:800px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-split",
+                "style": {
+                  "grid-template-columns": "1fr"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:800px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro,.app-workspace,.app-feature,.app-note",
+                "style": {
+                  "padding-left": "18px",
+                  "padding-right": "18px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:800px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-feature",
+                "style": {
+                  "margin-left": "18px",
+                  "margin-right": "18px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:800px)"
+              }
+            ],
+            "assets": [],
+            "symbols": [],
+            "version": "0.21.13"
+          },
+          "lastUpdate": "2026-12-08T13:53:54.779Z"
+        }
+      ]
+    },
     "settings": {
       "defaultDiagramType": "ClassDiagram",
       "autoSave": true,
@@ -42,10 +3783,233 @@
         "KnowledgeGraphDiagram": true
       },
       "preferredInterface": "agent",
-      "traceabilityEnabled": false
+      "traceabilityEnabled": false,
+      "publishAssistantConversation": true
+    },
+    "assistantConversation": {
+      "turns": [
+        {
+          "role": "user",
+          "content": "A library loans app. Librarians manage books (title, author, ISBN, publication year, copies available), members (name, email, membership date) and loans (loan date, due date, return date; a loan links one member and one book). Web interface with a table screen for each entity.",
+          "at": "2026-12-08T13:52:33.871Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Your **LibraryLoans** spec is ready \u2014 it captures **Person**, **Member**, **Librarian**, **Book**, **Loan**, with 5 relationship(s) linking them.",
+          "at": "2026-12-08T13:53:03.758Z",
+          "model": "gpt-5-mini",
+          "llmUsage": {
+            "model": "gpt-5-mini",
+            "provider": "openai",
+            "inputTokens": 23514,
+            "outputTokens": 11214,
+            "cachedTokens": 0,
+            "costUsd": 0.082319
+          }
+        },
+        {
+          "role": "user",
+          "content": "generate the application",
+          "at": "2026-12-08T13:53:20.600Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Your screens are ready. You can now review or refine your model, or continue with generating your web app. What would you like to do?",
+          "at": "2026-12-08T13:53:54.777Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I built **5** screen(s) for your app: **Dashboard**, **Books**, **Members**, **Loans**, **Librarians**. I left out the metric card **Loans without a return date**: the condition cannot be computed from the class diagram. Want me to add more screens or change the layout?",
+          "at": "2026-12-08T13:53:54.785Z"
+        },
+        {
+          "role": "assistant",
+          "content": "BESSER will generate your application from the designed specs using its built-in generators. If some of your requirements are not supported by these generators, BESSER can use an LLM to handle them.\n\nBESSER includes a free model by default, so you can generate at no cost. For higher-quality results, you can [set up your own API key](wme:add-key) and use a stronger provider or model.\n\nDo you want to continue?",
+          "at": "2026-12-08T13:53:57.607Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 5419,
+            "outputTokens": 316,
+            "cachedTokens": 4936,
+            "costUsd": 0.000256
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T13:55:56.009Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Generating your application from your specs\u2026",
+          "at": "2026-12-08T13:55:58.133Z"
+        },
+        {
+          "role": "user",
+          "content": "continue",
+          "at": "2026-12-08T13:56:13.836Z"
+        },
+        {
+          "role": "assistant",
+          "content": "BESSER will generate your application from the designed specs using its built-in generators. If some of your requirements are not supported by these generators, BESSER can use an LLM to handle them.\n\nBESSER includes a free model by default, so you can generate at no cost. For higher-quality results, you can [set up your own API key](wme:add-key) and use a stronger provider or model.\n\nDo you want to continue?",
+          "at": "2026-12-08T13:56:16.255Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Generated **70** files with BESSER's `generate_web_app` generator. **79%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T14:11:12.541Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent generation finished successfully.",
+          "at": "2026-12-08T14:11:12.552Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 5448,
+            "outputTokens": 242,
+            "cachedTokens": 4936,
+            "costUsd": 0.000222
+          }
+        }
+      ],
+      "updatedAt": "2026-12-08T14:11:14.053Z"
+    },
+    "assistantUsage": {
+      "c3cac08f-c1c9-4bff-b36e-94a9b7184fac": {
+        "turns": 3,
+        "inputTokens": 34381,
+        "outputTokens": 11772,
+        "cachedTokens": 9872,
+        "costUsd": 0.082797,
+        "unpricedTurns": 0,
+        "byModel": {
+          "gpt-6-luna": {
+            "turns": 3,
+            "inputTokens": 15968,
+            "outputTokens": 820,
+            "cachedTokens": 9872,
+            "costUsd": 0.001119,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          },
+          "gpt-5-mini": {
+            "turns": 1,
+            "inputTokens": 8487,
+            "outputTokens": 6227,
+            "cachedTokens": 0,
+            "costUsd": 0.014576,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          },
+          "gpt-6-sol": {
+            "turns": 1,
+            "inputTokens": 9926,
+            "outputTokens": 4725,
+            "cachedTokens": 0,
+            "costUsd": 0.067102,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          }
+        },
+        "updatedAt": "2026-12-08T13:56:16.255Z"
+      }
+    },
+    "attribution": {
+      "34e1dd01-73f1-4d8a-ad29-076c5ece6a86": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "3f871593-542f-4d1a-95ca-9cc80ad9cb40": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "4a789737-9e1e-4f5a-9064-d2a8a6f24359": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "4e84cf42-0051-430b-ab56-5aa9a6ae9c95": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "51de4dfc-9428-4155-9a5d-48f87576fb4e": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "58ed59f1-1430-4523-8b38-f446e9601630": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "59658c62-b822-4576-90b6-7c5c59a79404": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "735e0859-b196-4c52-88f0-f59c8a50612a": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "85d9130c-375c-4e1b-88c9-08c3bf14d953": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "917c9dfb-4cb5-428d-9d6e-963ee55ab0f1": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "a42aadd8-fe5f-400c-a2e0-db21fb09bab4": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "a617a1d5-02a3-4338-b739-07ca84024fa8": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "a75427b2-5bbd-4475-b53b-aa0c83f77d63": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "acd75870-c316-41ff-a388-d511ef99db8b": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "b83d612b-d90e-478f-bc46-7683dff10b79": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "bc7f3145-d636-491f-a4e1-5f48ecf2c97a": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "bd129439-c343-4d05-92aa-096a7aa15a4e": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "c0759f9c-2a20-4557-8e8a-110e8ea37410": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "d177698d-924d-4e41-9d05-9f2d0cc6562c": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "def67981-fd04-42b7-8621-a028cdc6d8e4": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "e13f2fe5-6722-4f85-bcac-000cbeac5539": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      },
+      "e27a5236-1639-49df-833b-07f4059d08a0": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T14:11:43Z"
+      }
     }
   },
-  "exportedAt": "2026-12-08T13:52:16.556Z",
+  "exportedAt": "2026-12-08T14:11:39.970Z",
   "version": "2.0.0",
   "editorVersion": "8.11.0",
   "besserVersion": "8.11.0",
