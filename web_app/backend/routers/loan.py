@@ -1,4 +1,5 @@
 import logging
+from datetime import date
 from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy import inspect as sa_inspect
 from sqlalchemy.exc import IntegrityError
@@ -9,6 +10,12 @@ from sql_alchemy import *
 from database import get_db, integrity_error_detail
 from auth import require_librarian
 from loan_availability import loan_holds_a_copy, release_copy, reserve_copy
+from member_loan_quota import (
+    MAX_OUTSTANDING_LOANS,
+    check_member_loan_quota,
+    count_member_outstanding_loans,
+    remaining_loan_quota,
+)
 from reservation_availability import find_pending_reservation, fulfil_reservation
 from bal_stdlib import *
 
@@ -131,6 +138,12 @@ async def create_loan(loan_data: LoanCreate, database: Session = Depends(get_db)
     else:
         raise HTTPException(status_code=400, detail="Member ID is required")
 
+    # A member may have at most MAX_OUTSTANDING_LOANS loans out at the same
+    # time. A loan that is already returned holds no copy, so it costs neither
+    # availability nor quota.
+    if loan_data.returnDate is None:
+        check_member_loan_quota(database, related_member, adding_outstanding=True)
+
     # A loan that is already returned holds no copy, so it costs no availability.
     # A member who was waiting for this title collects it here: the copy the
     # reservation held leaves the shelf with them, so it is not taken twice.
@@ -177,6 +190,9 @@ async def bulk_create_loan(items: list[LoanCreate], database: Session = Depends(
                 raise ValueError(f"Member with id {item_data.member} not found")
 
             if item_data.returnDate is None:
+                # The same limit as a single loan: a member may have at most
+                # MAX_OUTSTANDING_LOANS loans out at the same time.
+                check_member_loan_quota(database, related_member, adding_outstanding=True)
                 # A member who was waiting for this title collects it here: the
                 # copy the reservation held leaves the shelf with them, so it
                 # is not taken twice.
@@ -272,6 +288,17 @@ async def update_loan(loan_id: int, loan_data: LoanCreate, database: Session = D
     holds_copy_after = loan_data.returnDate is None
     book_changed = new_book_id != db_loan.book_id
 
+    # The member may have at most MAX_OUTSTANDING_LOANS loans out at the same
+    # time. The loan being edited is left out of its own count, so a member at
+    # the limit can still have this loan returned, or moved to another member.
+    if holds_copy_after:
+        check_member_loan_quota(
+            database,
+            related_member,
+            exclude_loan_id=db_loan.id,
+            adding_outstanding=True,
+        )
+
     if book_changed:
         # The copy follows the loan: give the old title its copy back and take
         # one off the new title.
@@ -331,6 +358,44 @@ async def delete_loan(loan_id: int, database: Session = Depends(get_db), acting:
     database.delete(db_loan)
     database.commit()
     return deleted_loan
+
+
+@router.post("/loan/{loan_id}/return/", response_model=None, tags=["Loan"])
+async def return_loan(loan_id: int, database: Session = Depends(get_db), acting: Librarian = Depends(require_librarian)) -> Loan:
+    """Record a return: the copy goes back on the shelf and the loan is closed."""
+    db_loan = database.query(Loan).filter(Loan.id == loan_id).first()
+    if db_loan is None:
+        raise HTTPException(status_code=404, detail="Loan not found")
+    if db_loan.returnDate is not None:
+        raise HTTPException(
+            status_code=409,
+            detail="This loan has already been returned.",
+        )
+    # The copy the loan held goes back on the shelf of its title.
+    db_book = database.query(Book).filter(Book.id == db_loan.book_id).first()
+    if db_book is not None:
+        release_copy(database, db_book)
+    # The return date is today, and never before the loan date.
+    today = date.today()
+    db_loan.returnDate = today if today >= db_loan.loanDate else db_loan.loanDate
+    database.commit()
+    database.refresh(db_loan)
+    return loan_with_links(db_loan)
+
+
+@router.get("/member/{member_id}/loan-quota/", response_model=None, tags=["Loan"])
+async def get_member_loan_quota(member_id: int, database: Session = Depends(get_db)) -> dict:
+    """How many loans this member has out, and how many they may still take."""
+    db_member = database.query(Member).filter(Member.id == member_id).first()
+    if db_member is None:
+        raise HTTPException(status_code=404, detail="Member not found")
+    outstanding = count_member_outstanding_loans(database, db_member.id)
+    return {
+        "member_id": db_member.id,
+        "outstanding_loans": outstanding,
+        "max_outstanding_loans": MAX_OUTSTANDING_LOANS,
+        "remaining_quota": remaining_loan_quota(database, db_member.id),
+    }
 
 
 

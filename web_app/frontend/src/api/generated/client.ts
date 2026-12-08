@@ -360,9 +360,6 @@ export const reservationApi = {
   /** DELETE /reservation/bulk/ */
   bulkDelete: (ids: number[]): Promise<ApiBulkDeleteResult<number>> =>
     apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/reservation/bulk/", { body: ids }),
-  /** POST /reservation/{reservation_id}/cancel/: gives the reservation up. */
-  cancel: (reservation_id: number): Promise<T.Reservation> =>
-    apiRequest<T.Reservation>("POST", `/reservation/${apiSegment(reservation_id)}/cancel/`),
 };
 
 /** The routes every generated backend has. */

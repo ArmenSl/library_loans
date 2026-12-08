@@ -8,6 +8,11 @@ from pydantic_classes import *
 from sql_alchemy import *
 from database import get_db, integrity_error_detail
 from auth import require_librarian
+from member_loan_quota import (
+    MAX_OUTSTANDING_LOANS,
+    count_member_outstanding_loans,
+    remaining_loan_quota,
+)
 from bal_stdlib import *
 
 logger = logging.getLogger(__name__)
@@ -44,11 +49,28 @@ def get_all_member(detailed: bool = False, database: Session = Depends(get_db)) 
                 related_reservation_dict.pop('_sa_instance_state', None)
                 item_dict['reservation'].append(related_reservation_dict)
 
+            # How much of the loan limit this member has used, so a reader of
+            # the member table sees it without a second request.
+            item_dict['outstandingLoans'] = count_member_outstanding_loans(database, db_member.id)
+            item_dict['maxOutstandingLoans'] = MAX_OUTSTANDING_LOANS
+            item_dict['remainingLoanQuota'] = remaining_loan_quota(database, db_member.id)
+
             result.append(item_dict)
         return result
     else:
         # Default: return flat entities (faster for charts/widgets without lookup columns)
-        return database.query(Member).all()
+        members = database.query(Member).all()
+        # The loan figures travel with every member: they are read-only facts
+        # about the member, never something a client sends.
+        result = []
+        for db_member in members:
+            item_dict = db_member.__dict__.copy()
+            item_dict.pop('_sa_instance_state', None)
+            item_dict['outstandingLoans'] = count_member_outstanding_loans(database, db_member.id)
+            item_dict['maxOutstandingLoans'] = MAX_OUTSTANDING_LOANS
+            item_dict['remainingLoanQuota'] = remaining_loan_quota(database, db_member.id)
+            result.append(item_dict)
+        return result
 
 
 @router.get("/member/count/", response_model=None, tags=["Member"])
@@ -113,8 +135,15 @@ async def get_member(member_id: int, database: Session = Depends(get_db)) -> Mem
 
     loans_ids = database.query(Loan.id).filter(Loan.member_id == db_member.id).all()
     reservation_ids = database.query(Reservation.id).filter(Reservation.member_id == db_member.id).all()
+    # The loan figures travel with the member: how much of the loan limit is
+    # used, and how many loans the member may still take.
+    member_dict = db_member.__dict__.copy()
+    member_dict.pop('_sa_instance_state', None)
+    member_dict['outstandingLoans'] = count_member_outstanding_loans(database, db_member.id)
+    member_dict['maxOutstandingLoans'] = MAX_OUTSTANDING_LOANS
+    member_dict['remainingLoanQuota'] = remaining_loan_quota(database, db_member.id)
     response_data = {
-        "member": db_member,
+        "member": member_dict,
         "loans_ids": [x[0] for x in loans_ids],        "reservation_ids": [x[0] for x in reservation_ids]}
     return response_data
 

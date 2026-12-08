@@ -1,7 +1,8 @@
 import React, { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TableBlock } from "../components/runtime/TableBlock";
-import { reservationApi, ApiError } from "../api/generated/client";
+import { ApiError } from "../api/generated/client";
+import { reservationActions } from "../api/actions";
 import { notifyDataChanged } from "../components/runtime/dataVersion";
 
 /** The states a reservation may be in: the model's ReservationStatus vocabulary. */
@@ -16,7 +17,7 @@ const Reservations: React.FC = () => {
   const cancelReservation = useCallback(async (row: any) => {
     setNotice(null);
     try {
-      await reservationApi.cancel(row.id);
+      await reservationActions.cancel(row.id);
       notifyDataChanged();
       setNoticeKind("info");
       setNotice(`Reservation ${row.id} was cancelled and its copy returned to the shelf.`);

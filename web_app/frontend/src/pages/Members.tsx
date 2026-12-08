@@ -142,6 +142,20 @@ const Members: React.FC = () => {
                   "field": "membershipDate",
                   "type": "date",
                   "required": true
+                },
+                {
+                  "label": "Loans out",
+                  "column_type": "field",
+                  "field": "outstandingLoans",
+                  "type": "int",
+                  "readOnly": true
+                },
+                {
+                  "label": "Remaining quota",
+                  "column_type": "field",
+                  "field": "remainingLoanQuota",
+                  "type": "int",
+                  "readOnly": true
                 }
               ],
               "formColumns": [

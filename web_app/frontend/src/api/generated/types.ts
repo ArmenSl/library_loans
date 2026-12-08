@@ -112,6 +112,12 @@ export interface Member {
   membershipDate: string;
   email: string;
   name: string;
+  /** Loans this member has out (returnDate is null). Read-only. */
+  outstandingLoans: number;
+  /** The most loans this member may have out at once. Read-only. */
+  maxOutstandingLoans: number;
+  /** How many more loans this member may take. Read-only. */
+  remainingLoanQuota: number;
 }
 
 /** The body that creates or updates Member (PUT replaces every field). */

@@ -1,9 +1,33 @@
-import React from "react";
+import React, { useCallback, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { TableBlock } from "../components/runtime/TableBlock";
+import { ApiError } from "../api/generated/client";
+import { loanActions } from "../api/actions";
+import { notifyDataChanged } from "../components/runtime/dataVersion";
 
 const Loans: React.FC = () => {
   const navigate = useNavigate();
+  const [notice, setNotice] = useState<string | null>(null);
+  const [noticeKind, setNoticeKind] = useState<"error" | "info">("info");
+
+  /** Record a return: the copy goes back on the shelf and the loan is closed. */
+  const returnLoan = useCallback(async (row: any) => {
+    setNotice(null);
+    try {
+      await loanActions.returnLoan(row.id);
+      notifyDataChanged();
+      setNoticeKind("info");
+      setNotice(`Loan ${row.id} was returned and its copy is back on the shelf.`);
+    } catch (err) {
+      setNoticeKind("error");
+      setNotice(err instanceof ApiError ? err.message : "The loan could not be returned.");
+    }
+  }, []);
+
+  const rowActions = [
+    { label: "Return", onClick: returnLoan },
+  ];
+
   return (
     <div id="page-loans" style={{
               "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
@@ -113,6 +137,11 @@ const Loans: React.FC = () => {
         <h2 id="h2_12">{"Track each loan"}</h2>
         <p id="p_13">{"Consult the return-date column to distinguish loans awaiting return from completed loans."}</p>
       </section>
+      {notice && (
+        <section className="app-notice-error">
+          <p className={noticeKind === "error" ? "ds-notice ds-notice-error" : "ds-notice"}>{notice}</p>
+        </section>
+      )}
       <section id="container_section_20" className="app-workspace">
         <div id="container_div_22" className="ds-card">
           <TableBlock id="table-loan-loans" className="table-component" styles={{"width": "100%", "margin": "12px 0", "minHeight": "300px", "borderRadius": "12px"}} title="Loan records" options={{
@@ -216,7 +245,8 @@ const Loans: React.FC = () => {
                   "type": "str",
                   "required": true
                 }
-              ]
+              ],
+              "rowActions": rowActions
             }} dataBinding={{"entity": "Loan", "endpoint": "/loan/", "row_key_fields": ["id"]}} />
         </div>
       </section>

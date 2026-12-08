@@ -74,11 +74,16 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `DELETE /loan/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
 - `PUT /loan/{loan_id}/`; body `LoanCreate` -> `Loan` record
 - `DELETE /loan/{loan_id}/` -> `Loan` record
+- `POST /loan/{loan_id}/return/` -> `Loan` record; records the return date (today) and puts the book's copy back on the shelf. Answers 409 when the loan was already returned.
+- Lending rules (all refusals answer 409 and change nothing):
+  - A member may have at most 3 loans that have not been returned (`returnDate` is null). Creating a loan, or editing one so that it counts as unreturned, is refused with 409 when the member already holds 3 such loans.
+  - Creating a loan takes one copy off the book's `copiesAvailable`; returning the loan (a return date, or `POST /loan/{loan_id}/return/`) puts it back. Editing a loan to another book moves the copy; deleting an unreturned loan puts the copy back.
+  - Creating a loan is refused with 409 when the book has no copy left (`copiesAvailable` is 0).
 
 ## Member
 
 - Primary key `id` (int); path parameter `member_id` (int).
-- Record (what reads return): `id` int, `membershipDate` date, `email` str, `name` str
+- Record (what reads return): `id` int, `membershipDate` date, `email` str, `name` str, `outstandingLoans` int (read-only), `maxOutstandingLoans` int (read-only), `remainingLoanQuota` int (read-only)
 - `MemberCreate` (POST and PUT body; PUT replaces every field): `email` (str, required), `name` (str, required), `membershipDate` (date, required), `loans` (int[], optional, nullable)
 - `?detailed=true` adds: `loans` Loan[]
 
@@ -93,6 +98,7 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `PUT /member/{member_id}/`; body `MemberCreate` -> `{"member": Member, "loans_ids": int[]}` (the record is under `"member"`)
 - `DELETE /member/{member_id}/` -> `Member` record
 - `GET /member/{member_id}/loans/` -> `{"member_id": id, "loans_count": int, "loans": Loan[]}`
+- `GET /member/{member_id}/loan-quota/` -> `{"member_id": id, "outstanding_loans": int, "max_outstanding_loans": int, "remaining_quota": int}`
 
 ## Person
 

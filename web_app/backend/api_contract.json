@@ -418,6 +418,27 @@
           "type": "str",
           "many": false,
           "nullable": false
+        },
+        {
+          "name": "outstandingLoans",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "read_only": true
+        },
+        {
+          "name": "maxOutstandingLoans",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "read_only": true
+        },
+        {
+          "name": "remainingLoanQuota",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "read_only": true
         }
       ],
       "write": [
