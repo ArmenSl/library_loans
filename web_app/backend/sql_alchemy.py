@@ -14,12 +14,13 @@ import os
 from typing import List, Optional, List as List_, Optional as Optional_
 from sqlalchemy import (
     create_engine, Enum, UniqueConstraint as _UniqueConstraint, event as _sa_event,
-    Boolean, Column, Date, DateTime, Float, ForeignKey, Integer, Interval,
-    PickleType, String, Table, Text, Time,
+    Boolean, CheckConstraint, Column, Date, DateTime, Float, ForeignKey, Integer,
+    Interval, PickleType, String, Table, Text, Time,
     Column as Column_, ForeignKey as ForeignKey_, Table as Table_,
     Text as Text_, Boolean as Boolean_, String as String_, Date as Date_,
     Time as Time_, DateTime as DateTime_, Float as Float_, Integer as Integer_,
     Interval as Interval_, PickleType as PickleType_,
+    CheckConstraint as CheckConstraint_,
 )
 from sqlalchemy.ext.declarative import AbstractConcreteBase
 from sqlalchemy.orm import (
@@ -59,6 +60,13 @@ def _configure_sqlite_engine(engine):
 
 class Base(DeclarativeBase):
     pass
+
+
+# The genres a book may carry. The vocabulary is fixed: a book is either a
+# novel, science, history, children's title, or none of those ("other").
+BOOK_GENRES = ("novel", "science", "history", "children", "other")
+# The genre a book gets when none is declared.
+BOOK_GENRE_DEFAULT = "other"
 
 
 
@@ -112,6 +120,20 @@ class Book(Base):
     ISBN: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
     publicationYear: Mapped_[int] = mapped_column(Integer_)
     copiesAvailable: Mapped_[int] = mapped_column(Integer_)
+    genre: Mapped_[str] = mapped_column(
+        Text_().with_variant(String_(4000), "oracle"),
+        nullable=False,
+        default=BOOK_GENRE_DEFAULT,
+        server_default=BOOK_GENRE_DEFAULT,
+    )
+    __table_args__ = (
+        # Only the five genres of the vocabulary are stored; the database
+        # refuses anything else, whatever the application allows through.
+        CheckConstraint_(
+            "genre IN ('novel', 'science', 'history', 'children', 'other')",
+            name="book_genre_check",
+        ),
+    )
 
 
 #--- Relationships of the member table

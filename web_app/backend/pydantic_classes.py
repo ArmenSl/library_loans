@@ -5,6 +5,8 @@ from pydantic import BaseModel, field_validator, model_validator
 
 from abc import ABC, abstractmethod
 
+from sql_alchemy import BOOK_GENRES
+
 ############################################
 # Enumerations are defined here
 ############################################
@@ -69,6 +71,9 @@ class BookCreate(BaseModel):
     ISBN: str
     publicationYear: int
     title: str
+    # The genre a book belongs to; one of the five of the vocabulary. A book
+    # created without one is an "other".
+    genre: str = "other"
     loans: Optional[List[int]] = None  # 1:N Relationship
     managers: Optional[List[int]] = None  # N:M Relationship (optional)
 
@@ -78,6 +83,16 @@ class BookCreate(BaseModel):
         """A required text attribute must not be empty or only whitespace."""
         if not v.strip():
             raise ValueError("must not be empty")
+        return v
+
+    @field_validator('genre')
+    @classmethod
+    def validate_Book_genre(cls, v):
+        """A book's genre must be one of the five of the vocabulary."""
+        if v not in BOOK_GENRES:
+            raise ValueError(
+                "must be one of " + ", ".join(BOOK_GENRES)
+            )
         return v
 
 

@@ -13,6 +13,7 @@ export interface Book {
   ISBN: string;
   author: string;
   copiesAvailable: number;
+  genre: string;
   publicationYear: number;
   title: string;
 }
@@ -24,6 +25,7 @@ export interface BookCreate {
   copiesAvailable: number;
   publicationYear: number;
   title: string;
+  genre?: string | null;
   loans?: number[] | null;
   managers?: number[] | null;
 }
@@ -39,6 +41,7 @@ export interface BookSearch {
   ISBN?: string;
   author?: string;
   copiesAvailable?: number;
+  genre?: string;
   publicationYear?: number;
   title?: string;
 }

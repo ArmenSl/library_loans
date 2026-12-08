@@ -909,7 +909,7 @@ section_11 = ViewContainer(
     component_id="container_section_11",
     tag_name="section",
     display_order=3,
-    css_classes=["app-workspace"]
+    css_classes=["ds-section"]
 )
 h2_8 = Text(
     name="h2_8",

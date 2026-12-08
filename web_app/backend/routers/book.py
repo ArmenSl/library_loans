@@ -93,6 +93,7 @@ def get_paginated_book(skip: int = 0, limit: int = 100, detailed: bool = False, 
 def search_book(
     author: str = None,
     copiesAvailable: int = None,
+    genre: str = None,
     ISBN: str = None,
     publicationYear: int = None,
     title: str = None,
@@ -105,6 +106,8 @@ def search_book(
         query = query.filter(Book.author.ilike(f"%{author}%"))
     if copiesAvailable is not None:
         query = query.filter(Book.copiesAvailable == copiesAvailable)
+    if genre is not None:
+        query = query.filter(Book.genre == genre)
     if ISBN is not None:
         query = query.filter(Book.ISBN.ilike(f"%{ISBN}%"))
     if publicationYear is not None:
@@ -143,7 +146,7 @@ async def create_book(book_data: BookCreate, database: Session = Depends(get_db)
                 raise HTTPException(status_code=404, detail=f"Librarian with ID {id} not found")
 
     db_book = Book(
-        author=book_data.author,        copiesAvailable=book_data.copiesAvailable,        ISBN=book_data.ISBN,        publicationYear=book_data.publicationYear,        title=book_data.title        )
+        author=book_data.author,        copiesAvailable=book_data.copiesAvailable,        ISBN=book_data.ISBN,        publicationYear=book_data.publicationYear,        title=book_data.title,        genre=book_data.genre        )
 
     database.add(db_book)
     database.flush()
@@ -198,7 +201,7 @@ async def bulk_create_book(items: list[BookCreate], database: Session = Depends(
             # Basic validation for each item
 
             db_book = Book(
-                author=item_data.author,                copiesAvailable=item_data.copiesAvailable,                ISBN=item_data.ISBN,                publicationYear=item_data.publicationYear,                title=item_data.title            )
+                author=item_data.author,                copiesAvailable=item_data.copiesAvailable,                ISBN=item_data.ISBN,                publicationYear=item_data.publicationYear,                title=item_data.title,                genre=item_data.genre            )
             database.add(db_book)
             database.flush()  # Get ID without committing
             created_items.append(db_book.id)
@@ -261,6 +264,7 @@ async def update_book(book_id: int, book_data: BookCreate, database: Session = D
     setattr(db_book, 'ISBN', book_data.ISBN)
     setattr(db_book, 'publicationYear', book_data.publicationYear)
     setattr(db_book, 'title', book_data.title)
+    setattr(db_book, 'genre', book_data.genre)
     # The copies the librarian declares are the stock of the title; the copies
     # that are out on loan are not on the shelf, so they come off it.
     outstanding = count_outstanding_loans(database, db_book.id)

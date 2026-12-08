@@ -3,9 +3,9 @@ import logging
 import re
 from fastapi import HTTPException
 from fastapi.exceptions import RequestValidationError
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, inspect as sa_inspect, text as sa_text
 from sqlalchemy.orm import sessionmaker
-from sql_alchemy import Base, _configure_sqlite_engine
+from sql_alchemy import Base, _configure_sqlite_engine, BOOK_GENRES, BOOK_GENRE_DEFAULT
 
 logger = logging.getLogger(__name__)
 
@@ -14,6 +14,77 @@ logger = logging.getLogger(__name__)
 #   Initialize the database
 #
 ############################################
+
+def migrate_book_genre(engine):
+    """Give every book a genre.
+
+    The genre arrived after the books did: a database created before the
+    change has a `book` table without the column, and its rows have no genre
+    to show. Adding the column with the default fills those rows with
+    "other" instead of leaving them empty (or refusing them at the check
+    constraint).
+    """
+    inspector = sa_inspect(engine)
+    if "book" not in inspector.get_table_names():
+        return
+    columns = {column["name"] for column in inspector.get_columns("book")}
+    # The genres and the default come from the model's own vocabulary, never
+    # from a request, so they can be written into the statement as they are.
+    allowed = ", ".join("'%s'" % genre for genre in BOOK_GENRES)
+    with engine.begin() as connection:
+        if "genre" not in columns:
+            logger.info("Adding the genre column to the existing book table.")
+            # SQLite does not accept a bound parameter as the default of an
+            # added column, so the default is written into the statement.
+            connection.execute(sa_text(
+                "ALTER TABLE book ADD COLUMN genre VARCHAR(4000) NOT NULL DEFAULT '%s'"
+                % BOOK_GENRE_DEFAULT
+            ))
+            # The table that predates the genre carries no check constraint
+            # either. Rebuild it around one, so the database enforces the
+            # vocabulary here as it does on a fresh database.
+            _add_book_genre_constraint(connection)
+        # Rows written before the column existed (or with an empty genre) get
+        # the default, so no book is left without one.
+        connection.execute(sa_text(
+            "UPDATE book SET genre = '%s' WHERE genre IS NULL OR genre = ''" % BOOK_GENRE_DEFAULT
+        ))
+        # Rows that carry a genre outside the vocabulary would fail the check
+        # constraint on the next write; fold them back into "other".
+        connection.execute(sa_text(
+            "UPDATE book SET genre = '%s' WHERE genre NOT IN (%s)" % (BOOK_GENRE_DEFAULT, allowed)
+        ))
+    logger.info("Every book carries a genre.")
+
+
+def _add_book_genre_constraint(connection):
+    """Rebuild the book table with the genre check constraint.
+
+    SQLite cannot add a constraint to an existing table, so the table is
+    copied into a new one that carries the constraint, the rows are moved
+    over and the old table is replaced.
+    """
+    logger.info("Adding the genre check constraint to the existing book table.")
+    connection.execute(sa_text(
+        "CREATE TABLE book_with_genre_check ("
+        " id INTEGER PRIMARY KEY, "
+        " title VARCHAR(4000) NOT NULL, "
+        " author VARCHAR(4000) NOT NULL, "
+        " \"ISBN\" VARCHAR(4000) NOT NULL, "
+        " publicationYear INTEGER NOT NULL, "
+        " copiesAvailable INTEGER NOT NULL, "
+        " genre VARCHAR(4000) NOT NULL DEFAULT '%s', "
+        " CONSTRAINT book_genre_check CHECK (genre IN (%s))"
+        ")" % (BOOK_GENRE_DEFAULT, ", ".join("'%s'" % genre for genre in BOOK_GENRES))
+    ))
+    connection.execute(sa_text(
+        "INSERT INTO book_with_genre_check "
+        "(id, title, author, \"ISBN\", publicationYear, copiesAvailable, genre) "
+        "SELECT id, title, author, \"ISBN\", publicationYear, copiesAvailable, "
+        " COALESCE(NULLIF(genre, ''), '%s') FROM book" % BOOK_GENRE_DEFAULT
+    ))
+    connection.execute(sa_text("DROP TABLE book"))
+    connection.execute(sa_text("ALTER TABLE book_with_genre_check RENAME TO book"))
 
 def init_db():
     SQLALCHEMY_DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./data/Class_Diagram.db")
@@ -33,6 +104,8 @@ def init_db():
     _configure_sqlite_engine(engine)
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
     Base.metadata.create_all(bind=engine)
+    # A database that already had books gains the genre they were missing.
+    migrate_book_genre(engine)
     seed_first_librarian(SessionLocal())
     return SessionLocal
 

@@ -26,7 +26,21 @@
       "body": "text: Internal Server Error"
     }
   ],
-  "enums": {},
+  "enums": {
+    "BookGenre": {
+      "name": "BookGenre",
+      "attribute": "genre",
+      "entity": "Book",
+      "literals": [
+        "novel",
+        "science",
+        "history",
+        "children",
+        "other"
+      ],
+      "default": "other"
+    }
+  },
   "links": {},
   "entities": [
     {
@@ -69,6 +83,12 @@
           "nullable": false
         },
         {
+          "name": "genre",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
           "name": "publicationYear",
           "type": "int",
           "many": false,
@@ -102,6 +122,13 @@
           "many": false,
           "nullable": false,
           "required": true
+        },
+        {
+          "name": "genre",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": false
         },
         {
           "name": "publicationYear",
@@ -588,6 +615,12 @@
         {
           "name": "copiesAvailable",
           "type": "int",
+          "default": null,
+          "match": "equals"
+        },
+        {
+          "name": "genre",
+          "type": "str",
           "default": null,
           "match": "equals"
         },

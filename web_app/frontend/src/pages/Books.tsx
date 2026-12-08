@@ -140,6 +140,15 @@ const Books: React.FC = () => {
                   "required": true
                 },
                 {
+                  "label": "Genre",
+                  "column_type": "field",
+                  "field": "genre",
+                  "type": "enum",
+                  "options": ["novel", "science", "history", "children", "other"],
+                  "defaultValue": "other",
+                  "required": false
+                },
+                {
                   "label": "Copies available",
                   "column_type": "field",
                   "field": "copiesAvailable",
@@ -182,6 +191,16 @@ const Books: React.FC = () => {
                   "type": "int",
                   "required": true,
                   "defaultValue": null,
+                  "nullable": false
+                },
+                {
+                  "column_type": "field",
+                  "field": "genre",
+                  "label": "genre",
+                  "type": "enum",
+                  "options": ["novel", "science", "history", "children", "other"],
+                  "required": false,
+                  "defaultValue": "other",
                   "nullable": false
                 },
                 {
